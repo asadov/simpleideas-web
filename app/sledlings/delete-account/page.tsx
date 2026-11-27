@@ -17,15 +17,16 @@ import styles from "../sledlings.module.css";
  * and UgsOnline.cs): the dialog "Delete online account?" with Cancel / Delete account / Account deletion help; the
  * result "Online account deleted. Your progress on this device is still here." (the row reads "Delete account" from
  * online/rooms 005fee30 on). Deletion removes the Unity account, Cloud Save (profile and room results), friends,
- * requests and blocks, and withdraws play data (resetAnalyticsData), but in Google-managed regions play data comes
- * back at the next launch from Google's stored answer; ad and Meta choices are not changed. "Ask to delete my play
+ * requests and blocks, and withdraws play data (resetAnalyticsData). From 1.0.1 (game commit 226a9d81, report
+ * docs/store/report-1.0.1.md) a successful deletion keeps play data off on that device in every region until an
+ * explicit opt-in in Manage privacy choices or a no-to-yes change in Google's form; ad and Meta choices are not changed. "Ask to delete my play
  * data" emails the app-instance ID(s) (subject "Sledlings play data deletion"); IDs captured at withdrawal or
  * deletion are kept on the device for 90 days, so the request also works afterwards. "Within 30 days" is our
  * commitment, as for account deletion by email.
  */
 
 const PAGE_PATH = "/sledlings/delete-account";
-const UPDATED = "2026-11-27";
+const UPDATED = "2026-11-28";
 
 const SUBJECT = { en: "Delete my Sledlings account", tr: "Sledlings hesabımı silin" };
 const mailFor = (lang: LegalLang) => (
@@ -45,7 +46,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Delete your account",
     meta: (
       <>
-        Sledlings: Kart Rush · Simple Ideas · Last updated: <time dateTime={UPDATED}>27 November 2026</time>
+        Sledlings: Kart Rush · Simple Ideas · Last updated: <time dateTime={UPDATED}>28 November 2026</time>
       </>
     ),
     intro: (
@@ -58,7 +59,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summary: [
       <>In the game: {en("Settings › Services › Privacy & data › Delete account")}.</>,
       <>By email: write to {mailFor("en")} with your name and friend code from the game.</>,
-      "Deleting removes your anonymous player account, your public profile with the results of your races in rooms, and your friends list with its requests and blocks. It also turns play data off on your device. Your single-player progress on the device stays.",
+      "Deleting removes your anonymous player account, your public profile with the results of your races in rooms, and your friends list with its requests and blocks. It also turns play data off on your device until you turn it on again. Your single-player progress on the device stays.",
       <>
         Play data that Google Analytics has already received is deleted when you ask: use{" "}
         {en("Ask to delete my play data")}, also after you have deleted your account.
@@ -145,10 +146,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>Your public profile (name, rider, vehicle and costume) and the results of your races in rooms</li>
               <li>Your friends list, with its friend requests and the players you blocked</li>
               <li>
-                Play data on your device: the game turns play data off and resets its ID. In the European Economic
-                Area, the United Kingdom and Switzerland, your answer in Google’s consent form still stands: if it
-                allowed play data, play data starts again with a new ID the next time you open the game, unless you
-                change it at {en(CHOICES_PATH)}.
+                Play data on your device: the game turns play data off and resets its ID. Play data then stays off on
+                that device, wherever you are, until you turn it on again: at {en(CHOICES_PATH)}, or, where Google’s
+                consent form is used, by changing your answer for play data there from no to yes. Opening the form and
+                leaving your earlier answer as it was keeps it off.
               </li>
             </ul>
             <h3>Not deleted with your account</h3>
@@ -196,7 +197,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Simple Ideas · Son güncelleme:{" "}
-        <time dateTime={UPDATED}>27 Kasım 2026</time>
+        <time dateTime={UPDATED}>28 Kasım 2026</time>
       </>
     ),
     intro: (
@@ -210,7 +211,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summary: [
       <>Oyunda: {en("Settings › Services › Privacy & data › Delete account")}.</>,
       <>E-postayla: oyundaki adınız ve arkadaş kodunuzla birlikte {mailFor("tr")} adresine yazın.</>,
-      "Silme işlemi anonim oyuncu hesabınızı, odalardaki yarışlarınızın sonuçlarıyla birlikte herkese açık profilinizi ve istekleri ve engellemeleriyle birlikte arkadaş listenizi kaldırır. Ayrıca cihazınızda oyun verilerini kapatır. Cihazdaki tek oyunculu ilerlemeniz kalır.",
+      "Silme işlemi anonim oyuncu hesabınızı, odalardaki yarışlarınızın sonuçlarıyla birlikte herkese açık profilinizi ve istekleri ve engellemeleriyle birlikte arkadaş listenizi kaldırır. Ayrıca cihazınızda oyun verilerini siz yeniden açana kadar kapatır. Cihazdaki tek oyunculu ilerlemeniz kalır.",
       <>
         Google Analytics’in daha önce aldığı oyun verileri siz istediğinizde silinir: hesabınızı sildikten sonra da{" "}
         {en("Ask to delete my play data")} seçeneğini kullanabilirsiniz.
@@ -304,10 +305,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>Herkese açık profiliniz (ad, karakter, araç ve kostüm) ve odalardaki yarışlarınızın sonuçları</li>
               <li>Arkadaşlık istekleri ve engellediğiniz oyuncularla birlikte arkadaş listeniz</li>
               <li>
-                Cihazınızdaki oyun verileri: oyun, oyun verilerini kapatır ve kimliğini sıfırlar. Avrupa Ekonomik Alanı,
-                Birleşik Krallık ve İsviçre’de Google’ın izin formundaki cevabınız geçerli kalır: oyun verilerine izin
-                verdiyse, siz {en(CHOICES_PATH)} yolundan değiştirmedikçe oyun verileri oyunu bir sonraki açışınızda yeni
-                bir kimlikle yeniden başlar.
+                Cihazınızdaki oyun verileri: oyun, oyun verilerini kapatır ve kimliğini sıfırlar. Oyun verileri bundan
+                sonra, nerede olursanız olun, siz yeniden açana kadar o cihazda kapalı kalır: {en(CHOICES_PATH)} yolundan
+                ya da Google’ın izin formunun kullanıldığı yerlerde oradaki oyun verileri cevabınızı hayırdan evete
+                çevirerek. Formu açıp önceki cevabınızı olduğu gibi bırakmak oyun verilerini kapalı tutar.
               </li>
             </ul>
             <h3>Hesabınızla birlikte silinmeyenler</h3>

@@ -10,7 +10,7 @@ import styles from "../sledlings.module.css";
  * Google Play, and the game itself links here: never move it without a 301. English is the default; `?lang=tr`
  * serves Turkish (for KVKK).
  *
- * Matched to the first store version, 1.0.0. Facts: Race docs/site/store-build-pages.md (the advisor, game commit
+ * Matched to the store versions 1.0.0 and 1.0.1 (the build submitted to Apple). Facts: Race docs/site/store-build-pages.md (the advisor, game commit
  * 10de45bb, 27 November 2026), checked in the game's code at 10de45bb (gpt/maps) and on online/rooms (tip 2a0158b1,
  * which sets 1.0.0 for store builds). Where the code says more than the doc, the page follows the code:
  * - Consent: Google's consent form (UMP) where Google's SDK requires it (EEA, UK, Switzerland). The game's own question
@@ -27,8 +27,11 @@ import styles from "../sledlings.module.css";
  *   ATT prompt with no screen of ours, first video only, only where personalised ads are allowed.
  * - Meta (store builds): install on both platforms, iOS also activate/deactivate (sessions); ad ID only where
  *   allowed (iOS: ATT authorised); LDU where nobody is asked; on iOS "Ask App Not to Track" stops Meta entirely.
- * - Delete account: in Google-managed regions play data comes back at the next launch from Google's stored answer
- *   (UgsOnline.WithdrawSharing → PlayDataConsent.ResolveProvider), so the page says so. Reported to the advisor.
+ * - Delete account (from 1.0.1, game commit 226a9d81 on online/rooms, report docs/store/report-1.0.1.md): a successful
+ *   deletion stores a device-local stop for play data, in every region, until an explicit local opt-in or a no-to-yes
+ *   change of the play-data answer in Google's form (PlayDataConsent.StopAfterAccountDeletion,
+ *   ApplyManagedPrivacyChoice). 1.0.0 resumed play data at the next launch in Google-managed regions; it never shipped.
+ * - 1.0.1 also logs "rewarded_result" (the coin-doubling offer: eligible, unavailable, shown, tapped, reward_granted).
  * - Room race results: Cloud Save public class (hashed seat IDs, finish order, times), so the page says "public".
  * - No account linking, no cloud backup of progress, nothing sold in store builds.
  * Unity's role, from the owner's Unity Developer Data settings (25 November 2026): see "Unity's own use of the data".
@@ -37,7 +40,7 @@ import styles from "../sledlings.module.css";
  */
 
 const PAGE_PATH = "/sledlings/privacy";
-const POLICY_EFFECTIVE = "2026-11-27";
+const POLICY_EFFECTIVE = "2026-11-28";
 
 const LINKS = {
   unity: "https://unity.com/legal/game-player-and-app-user-privacy-policy",
@@ -64,7 +67,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Privacy Policy",
     meta: (
       <>
-        Sledlings: Kart Rush · Effective date: <time dateTime={POLICY_EFFECTIVE}>27 November 2026</time>
+        Sledlings: Kart Rush · Effective date: <time dateTime={POLICY_EFFECTIVE}>28 November 2026</time>
       </>
     ),
     intro: (
@@ -211,13 +214,17 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>progress milestones, such as medals and finished worlds;</li>
               <li>settings you change and screens you open;</li>
               <li>coins you earn and spend, and on what;</li>
+              <li>
+                the offer to double a race’s coins with a video: whether it could be offered, whether it was shown and
+                tapped, and the coins it paid;
+              </li>
               <li>online steps, such as creating or joining a room, and how well the connection worked.</li>
             </ul>
             <p>
               With these events, Google Analytics uses an app-instance ID, a random ID created for the game on your
               device; on iPhone and iPad also the identifier for vendor (IDFV); and on Android, while our campaigns may
               be measured, also the device’s advertising ID. It also logs some events by itself, such as the first
-              opening, sessions, screens and app updates, and records details such as the app version, the device
+              opening, sessions, screens, ads viewed and app updates, and records details such as the app version, the device
               model, its operating system and language, and your approximate location (country, region, city). Google
               uses your IP address to work out that location and, according to Google, does not store it. We have set
               Google Analytics to keep play data for 14 months.
@@ -433,10 +440,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               To delete your account, open <strong>{DELETE_PATH}</strong> in the game, or email us. This removes your
               anonymous player account, your public profile and the race results kept with it, and your friends list
-              with its requests and blocks. It also turns play data off and resets its ID on your device. In the
-              European Economic Area, the United Kingdom and Switzerland, your answer in Google’s consent form still
-              stands: if it allowed play data, play data starts again with a new ID the next time you open the game,
-              unless you change it at <strong>{CHOICES_PATH}</strong>. Your choices for ads and Meta stay as they are.
+              with its requests and blocks. It also turns play data off on your device and resets its ID, and play data
+              then stays off on that device, wherever you are, until you turn it on again: at{" "}
+              <strong>{CHOICES_PATH}</strong>, or, where Google’s consent form is used, by changing your answer for play
+              data there from no to yes. Opening the form and leaving your earlier answer as it was keeps it off. Your
+              choices for ads and Meta stay as they are.
               Your single-player progress on the device stays. The steps are on the{" "}
               <Link href="/sledlings/delete-account">account deletion page</Link>.
             </p>
@@ -492,7 +500,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Yürürlük tarihi:{" "}
-        <time dateTime={POLICY_EFFECTIVE}>27 Kasım 2026</time>
+        <time dateTime={POLICY_EFFECTIVE}>28 Kasım 2026</time>
       </>
     ),
     intro: (
@@ -646,13 +654,17 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>madalyalar ve bitirilen dünyalar gibi ilerleme aşamaları;</li>
               <li>değiştirdiğiniz ayarlar ve açtığınız ekranlar;</li>
               <li>kazandığınız ve harcadığınız jetonlar ve neye harcadığınız;</li>
+              <li>
+                bir yarışın jetonlarını video ile ikiye katlama teklifi: teklifin sunulabilip sunulamadığı, gösterilip
+                gösterilmediği, dokunulup dokunulmadığı ve kazandırdığı jetonlar;
+              </li>
               <li>oda açmak veya bir odaya katılmak gibi çevrim içi adımlar ve bağlantının ne kadar iyi çalıştığı.</li>
             </ul>
             <p>
               Google Analytics bu olaylarla birlikte, oyun için cihazınızda oluşturulan rastgele bir kimlik olan uygulama
               örneği kimliğini (<span lang="en">app-instance ID</span>); iPhone ve iPad’de ayrıca satıcı tanımlayıcısını
               (IDFV); Android’de ise kampanyalarımızın ölçülmesine izin verildiği sürece cihazın reklam kimliğini de
-              kullanır. İlk açılış, oturumlar, ekranlar ve uygulama güncellemeleri gibi bazı olayları kendisi kaydeder;
+              kullanır. İlk açılış, oturumlar, ekranlar, görüntülenen reklamlar ve uygulama güncellemeleri gibi bazı olayları kendisi kaydeder;
               uygulama sürümü, cihaz modeli, işletim sistemi ve dili ile yaklaşık konumunuz (ülke, bölge, şehir) gibi
               bilgileri de tutar. Google bu konumu belirlemek için IP adresinizi kullanır ve Google’a göre IP adresini
               saklamaz. Google Analytics’i oyun verilerini 14 ay saklayacak şekilde ayarladık.
@@ -874,11 +886,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               Hesabınızı silmek için oyunda <strong lang="en">{DELETE_PATH}</strong> yolunu açın ya da bize e-posta
               gönderin. Bu, anonim oyuncu hesabınızı, herkese açık profilinizi ve onunla tutulan yarış sonuçlarını,
-              istekleri ve engellemeleriyle birlikte arkadaş listenizi kaldırır. Ayrıca oyun verilerini kapatır ve
-              cihazınızdaki kimliğini sıfırlar. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’de Google’ın izin
-              formundaki cevabınız geçerli kalır: oyun verilerine izin verdiyse, siz{" "}
-              <strong lang="en">{CHOICES_PATH}</strong> yolundan değiştirmedikçe oyun verileri oyunu bir sonraki
-              açışınızda yeni bir kimlikle yeniden başlar. Reklam ve Meta seçimleriniz olduğu gibi kalır. Cihazdaki tek
+              istekleri ve engellemeleriyle birlikte arkadaş listenizi kaldırır. Ayrıca cihazınızda oyun verilerini
+              kapatır ve kimliğini sıfırlar; oyun verileri bundan sonra, nerede olursanız olun, siz yeniden açana kadar
+              o cihazda kapalı kalır: <strong lang="en">{CHOICES_PATH}</strong> yolundan ya da Google’ın izin formunun
+              kullanıldığı yerlerde oradaki oyun verileri cevabınızı hayırdan evete çevirerek. Formu açıp önceki
+              cevabınızı olduğu gibi bırakmak oyun verilerini kapalı tutar. Reklam ve Meta seçimleriniz olduğu gibi
+              kalır. Cihazdaki tek
               oyunculu ilerlemeniz kalır. Adımlar{" "}
               <Link href="/sledlings/delete-account?lang=tr">hesap silme sayfasında</Link>.
             </p>

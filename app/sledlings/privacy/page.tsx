@@ -14,7 +14,6 @@ import {
   savingWays,
 } from "@/lib/sledlings-signin";
 import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams } from "../LegalDoc";
-import styles from "../sledlings.module.css";
 
 /*
  * Sledlings: Kart Rush privacy policy. This address is the game's Privacy Policy URL in App Store Connect and
@@ -53,12 +52,13 @@ import styles from "../sledlings.module.css";
  *   before it is saved; first choice free, a change 50 gems, then 7 days; a reported name can be reset to a random one.
  *   Report mail: both player IDs, the reported name and friend code, the reason, the app version.
  * - From 1.0.2 (submitted as build 65; the notes' sections 7 to 9 were added for builds 61 and later): Keep your
- *   account saves the account with Sign in with Apple, Game Center or a username and password on iPhone and iPad, and
- *   with Google Play Games or a username and password on Android (from 1.0.2 there). Which ways are named comes from
- *   lib/sledlings-signin.ts. No name or email asked from Apple, no Game Center or Play Games profile read; the username
+ *   account saves the account with Sign in with Apple, Google, Game Center or a username and password on iPhone and
+ *   iPad, and with Google Play Games, Google or a username and password on Android (from 1.0.2 there). Which ways are
+ *   named comes from lib/sledlings-signin.ts. No name or email asked from Apple, no Game Center or Play Games profile
+ *   read; Google is asked for `openid` alone (spec 7.3), and its token is passed to Unity, not kept; the username
  *   (3 to 20 characters) is private and kept by Unity, which checks the password; the game stores and logs no
- *   password. The save is backed up to a private Cloud Save entry. Sign in with Google stays in the "Planned" box:
- *   the owner said on 2 December not to add it (the game's switch is on; his word decides).
+ *   password. The save is backed up to a private Cloud Save entry. Google left the "Planned" box on 3 December, on
+ *   the owner's yes; with nothing else planned, the box is gone.
  * - Gems also buy packs of coins (section 8); coins are never sold for money. The play-data list is section 9's.
  * - From 1.0.2: the shop sells three gem packs and the Coin Doubler (App Store / Google Play); the purchase (product,
  *   price, currency) is a play-data event after consent. Deleting the account also removes the name service's record,
@@ -255,7 +255,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               {joinList(savingWays("android", "en", USERNAME_WITH), "en")}. Nothing in the game needs it. For{" "}
               {joinList(providerWays("en"), "en", "and")} we keep the provider’s identifier for your account, so that
               you can get back to it on a new device. The game asks Apple for no name and no email address, and it reads
-              no {joinList(profileWays("en"), "en")} profile.
+              no {joinList(profileWays("en"), "en")} profile. There is no sign-in with an email address.
             </p>
             {SIGN_IN.username && (
               <p>
@@ -265,6 +265,15 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 event. Your username is private: other players never see it, and it is not your name in the game. A
                 forgotten password cannot be reset, so the game asks you to add another way as well. A username cannot
                 be removed from an account; deleting the account deletes it.
+              </p>
+            )}
+            {SIGN_IN.google && (
+              <p>
+                <strong>Google.</strong> The game asks Google only to confirm who you are (an OpenID sign-in). It does
+                not ask for your name, your email address, your picture or your contacts, and Google does not send them.
+                Google gives the game a signed token with your Google account’s identifier; the game passes it to Unity,
+                which keeps that identifier with your account so that you can get back to it on a new device. The game
+                keeps the token nowhere.
               </p>
             )}
             <p>
@@ -459,28 +468,6 @@ const COPY: Record<LegalLang, LegalCopy> = {
         ),
       },
       {
-        id: "planned",
-        title: "Planned, not in the game yet",
-        body: (
-          <div className={styles.planned}>
-            <p className={styles.plannedLabel}>Planned · not live</p>
-            <p>
-              None of the following is in the game today. Before any of it is switched on, we will update this policy
-              and its effective date.
-            </p>
-            <ul>
-              <li>
-                <strong>More ways to save your account</strong>:{" "}
-                {joinList(["Sign in with Google", ...(SIGN_IN.gameCenter ? [] : ["Game Center"])], "en", "and")},
-                beside the ways described under <a href="#account">saving your progress to an account</a>. The game
-                would receive an identifier for you from that provider, never your password. It will be optional. There
-                is no sign-in with an email address.
-              </li>
-            </ul>
-          </div>
-        ),
-      },
-      {
         id: "others",
         title: "Who else handles data",
         body: (
@@ -497,8 +484,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 <strong>Google</strong> runs Google Analytics for Firebase, which receives the play data; for it, Google
                 handles the data on our behalf, as our processor. Google also runs AdMob, which shows the ads, its
                 consent form, and Google Ads, with which we measure our campaigns; for these, Google uses data under its
-                own terms. Google also runs Google Play and, on Android from version 1.0.2, Google Play Games sign-in and
-                payments on Google Play. See the <a href={LINKS.google}>Google Privacy Policy</a> and{" "}
+                own terms. Google also runs{SIGN_IN.google ? " Sign in with Google," : ""} Google Play and, on Android
+                from version 1.0.2, Google Play Games sign-in and payments on Google Play. See the <a href={LINKS.google}>Google Privacy Policy</a> and{" "}
                 <a href={LINKS.googlePartners}>how Google uses information from apps that use its services</a>.
               </li>
               <li>
@@ -786,7 +773,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               1.0.2 sürümünden itibaren {joinList(savingWays("android", "tr", USERNAME_WITH), "tr")}. Oyunda hiçbir şey
               bunu gerektirmez. {joinList(providerWays("tr"), "tr", "and")} için, yeni bir cihazda hesabınıza geri
               dönebilmeniz amacıyla sağlayıcının hesabınız için verdiği tanımlayıcıyı saklarız. Oyun Apple’dan ad veya
-              e-posta adresi istemez ve hiçbir {joinList(profileWays("tr"), "tr")} profilini okumaz.
+              e-posta adresi istemez ve hiçbir {joinList(profileWays("tr"), "tr")} profilini okumaz. E-posta adresiyle
+              giriş yoktur.
             </p>
             {SIGN_IN.username && (
               <p>
@@ -796,6 +784,15 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 yazılmaz. Kullanıcı adınız gizlidir: diğer oyuncular onu asla görmez ve oyundaki adınız değildir.
                 Unutulan bir şifre sıfırlanamaz; bu yüzden oyun sizden başka bir yol da eklemenizi ister. Kullanıcı adı
                 bir hesaptan kaldırılamaz; hesabı silmek onu da siler.
+              </p>
+            )}
+            {SIGN_IN.google && (
+              <p>
+                <strong>Google.</strong> Oyun Google’dan yalnızca kim olduğunuzu doğrulamasını ister (OpenID ile giriş).
+                Adınızı, e-posta adresinizi, fotoğrafınızı veya kişilerinizi istemez; Google bunları göndermez. Google
+                oyuna, Google hesabınızın tanımlayıcısını içeren imzalı bir belirteç verir; oyun bunu Unity’ye iletir,
+                Unity de yeni bir cihazda hesabınıza geri dönebilmeniz için bu tanımlayıcıyı hesabınızla birlikte saklar.
+                Oyun belirteci hiçbir yerde saklamaz.
               </p>
             )}
             <p>
@@ -997,28 +994,6 @@ const COPY: Record<LegalLang, LegalCopy> = {
         ),
       },
       {
-        id: "planned",
-        title: "Planlanan, henüz oyunda olmayanlar",
-        body: (
-          <div className={styles.planned}>
-            <p className={styles.plannedLabel}>Planlanan · henüz yok</p>
-            <p>
-              Aşağıdakilerin hiçbiri bugün oyunda yoktur. Herhangi biri devreye girmeden önce bu politikayı ve yürürlük
-              tarihini güncelleriz.
-            </p>
-            <ul>
-              <li>
-                <strong>Hesabınızı kaydetmenin başka yolları:</strong>{" "}
-                <a href="#account">ilerlemenizi bir hesaba kaydetmek</a> bölümünde anlatılanların yanında{" "}
-                {joinList(["Google ile Giriş Yap", ...(SIGN_IN.gameCenter ? [] : ["Game Center"])], "tr", "and")}. Oyun o
-                sağlayıcıdan sizin için bir tanımlayıcı alacak, şifrenizi asla almayacak. İsteğe bağlı olacak. E-posta
-                adresiyle giriş yoktur.
-              </li>
-            </ul>
-          </div>
-        ),
-      },
-      {
         id: "others",
         title: "Verileri başka kimler işler",
         body: (
@@ -1035,8 +1010,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 <strong>Google</strong>, oyun verilerini alan Google Analytics for Firebase’i çalıştırır; bunun için
                 Google verileri bizim adımıza, veri işleyen olarak işler. Google ayrıca reklamları gösteren AdMob’u,
                 onun izin formunu ve kampanyalarımızı ölçtüğümüz Google Ads’i çalıştırır; bunlarda Google verileri kendi
-                şartlarına göre kullanır. Google, Google Play’i ve Android’de 1.0.2 sürümünden itibaren Google Play Games
-                girişini ve Google Play’deki ödemeleri de çalıştırır. Bkz.{" "}
+                şartlarına göre kullanır. Google,{SIGN_IN.google ? " Google ile girişi," : ""} Google Play’i ve Android’de 1.0.2
+                sürümünden itibaren Google Play Games girişini ve Google Play’deki ödemeleri de çalıştırır. Bkz.{" "}
                 <a href={LINKS.google}>Google Gizlilik Politikası</a> ve{" "}
                 <a href={LINKS.googlePartners}>Google’ın, hizmetlerini kullanan uygulamalardan gelen bilgileri nasıl
                 kullandığı</a>.

@@ -34,6 +34,12 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
  *   "Privacy choices" dialog with two unticked boxes. Everywhere else play data, personalised ads and measurement of
  *   our campaigns start on (Android always; on iOS campaign measurement and the ad ID need Allow in Apple's prompt),
  *   and Meta runs under Limited Data Use. "Manage privacy choices" changes all of it (Google's form or the game's own).
+ *   Android from 1.0.2 (bundle 65, game commit 5dd133f79, PlayDataConsent.LookupRegion / RequiresAndroidOptIn /
+ *   SelectAndroidPhoneRegion): the SIM country (getSimCountryIso), else the mobile network's (getNetworkCountryIso),
+ *   replaces the Google Play country that 1.0.1 read (SledStoreRegion at 8a4cf819); the game asks if the region setting
+ *   or that country is unknown, or either is in the lists. The country stays in a local variable and only yes/no
+ *   results leave it (the opt-in and Google-region flags); nothing logs or sends it; no READ_PHONE_STATE. An earlier
+ *   choice is kept (LocalChoiceEnabled). Facts from the advisor, 3 December, checked in the code.
  * - Firebase: analytics_storage with play data; ad_storage + ad_user_data only when our campaigns may be measured;
  *   ad_personalization always denied; no user ID. Identifiers: app-instance ID; IDFV on iOS (not switched off);
  *   on Android the AD_ID permission is present and Firebase's ad ID collection is on, gated by ad_storage.
@@ -417,8 +423,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>
                 <strong>Where the game asks you itself</strong>: if your device’s region setting or your App Store or
                 Google Play country is in Türkiye or China, or in the European Economic Area, the United Kingdom or
-                Switzerland when Google’s form does not appear, or if the game cannot tell either. On iPhone and iPad
-                the game asks two questions, <strong>Share play data?</strong> and{" "}
+                Switzerland when Google’s form does not appear, or if the game cannot tell either. On Android, from
+                version 1.0.2, the game uses the country of your phone’s SIM card instead of your Google Play country,
+                or the country of the mobile network if there is no SIM. It reads that country on your device for this
+                decision only and does not send it anywhere. On Android the game also asks if it cannot tell your region
+                setting or that country, for example on a tablet that uses Wi-Fi only. A choice you have already made is
+                kept. On iPhone and iPad the game asks two questions, <strong>Share play data?</strong> and{" "}
                 <strong>Allow ads and measurement?</strong>; on Android one <strong>Privacy choices</strong> window
                 with two boxes, both unticked. Nothing starts without your yes.
               </li>
@@ -593,8 +603,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <ul>
               <li>
                 <time dateTime={POLICY_EFFECTIVE}>3 December 2026</time>, version 1.0.2: purchases in the shop, saving
-                progress to an account, names you can type, more detail on play data, and what deleting the account
-                removes.
+                progress to an account, names you can type, more detail on play data, what deleting the account
+                removes, and how the game on Android decides whether to ask you about play data and ads.
               </li>
             </ul>
           </>
@@ -940,7 +950,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>
                 <strong>Oyunun size kendisinin sorduğu yerler:</strong> cihazınızın bölge ayarı ya da App Store veya
                 Google Play ülkeniz Türkiye veya Çin ise, Google’ın formu çıkmadığında Avrupa Ekonomik Alanı, Birleşik
-                Krallık veya İsviçre ise ya da oyun ikisini de anlayamazsa. iPhone ve iPad’de oyun iki soru sorar:{" "}
+                Krallık veya İsviçre ise ya da oyun ikisini de anlayamazsa. Android’de 1.0.2 sürümünden itibaren oyun,
+                Google Play ülkeniz yerine telefonunuzdaki SIM kartın ülkesini, SIM yoksa mobil ağın ülkesini kullanır. Bu
+                ülkeyi yalnızca bu karar için cihazınızda okur ve hiçbir yere göndermez. Android’de oyun, bölge ayarınızı
+                veya bu ülkeyi anlayamazsa da sorar; örneğin yalnızca Wi-Fi kullanan bir tablette. Daha önce yaptığınız bir
+                seçim korunur. iPhone ve iPad’de oyun iki soru sorar:{" "}
                 <strong lang="en">Share play data?</strong> (oyun verilerini paylaş) ve{" "}
                 <strong lang="en">Allow ads and measurement?</strong> (reklamlara ve ölçüme izin ver); Android’de ise
                 ikisi de işaretsiz iki kutulu tek bir <strong lang="en">Privacy choices</strong> penceresi açılır. Siz
@@ -1123,7 +1137,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>
                 <time dateTime={POLICY_EFFECTIVE}>3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,
                 ilerlemenin bir hesaba kaydedilmesi, kendiniz yazabileceğiniz adlar, oyun verileri hakkında daha fazla
-                ayrıntı ve hesap silmenin kaldırdıkları.
+                ayrıntı, hesap silmenin kaldırdıkları ve Android’de oyunun oyun verileri ile reklamlar hakkında size sorup
+                sormayacağına nasıl karar verdiği.
               </li>
             </ul>
           </>

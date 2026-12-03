@@ -20,6 +20,14 @@ export const APPLE_APP_SITE_ASSOCIATION = {
       },
     ],
   },
+  /*
+   * Password AutoFill for the username-and-password way to save an account (Sledlings 1.0.2): the game's entitlement
+   * "webcredentials:www.simpleideas.net" (IosBuildPostProcess.cs, when usernamePassword is on) points here. From
+   * Race docs/site/site-update-1.0.2.md section 7.1.
+   */
+  webcredentials: {
+    apps: ["HX7YBPKH8M.com.sledlings.kartrush"],
+  },
 };
 
 /* Android App Links: https://developer.android.com/training/app-links/configure-assetlinks */

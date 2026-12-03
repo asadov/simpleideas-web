@@ -2,16 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/site";
 import type { LegalLang } from "@/lib/legal";
+import { USERNAME_YOURS, savingWays } from "@/lib/sledlings-signin";
 import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams } from "../LegalDoc";
 import styles from "../sledlings.module.css";
 
 /*
  * Sledlings: Kart Rush account deletion page. Google Play asks for this address ("Delete account URL" in Data
  * safety), and the game's delete dialog links here ("Account deletion help"): never move it without a 301. It names
- * the game and the developer as on the store listing, gives the steps in the game (Settings › Services › Privacy &
- * data › Delete account) and by email, how to have play data that Google Analytics already received deleted (Ask to
- * delete my play data), and what is deleted and what is not. English is the default; `?lang=tr` serves Turkish.
+ * the game and the developer as on the store listing, gives the steps in the game (Settings › Services › Delete
+ * account) and by email, how to have play data that Google Analytics already received deleted (Ask to delete my play
+ * data), and what is deleted and what is not. English is the default; `?lang=tr` serves Turkish.
  * Keep it in line with the privacy policy (../privacy/page.tsx), sections "analytics", "choices" and "deleting".
+ *
+ * Matched to store version 1.0.2 (submitted to Apple as build 65 on 3 December 2026; facts: Race
+ * docs/site/site-update-1.0.2.md sections 1 to 7, 2 December 2026, checked in UgsOnline.DeleteAccount on online/rooms
+ * 026514f98 and 5a44a55c1). The ways an account was saved come from lib/sledlings-signin.ts (section 7.5). The Services page has no "Privacy & data" group any more.
+ * Order: the confirmation, then the name service's record is removed (two tries; if both fail nothing is deleted and
+ * the game says "Your online account is still here. Try again."), then, for an account linked with Sign in with
+ * Apple, Apple's sheet and the revocation request, then the cloud backup, profile, room results, friends and the
+ * Unity account with its sign-in links. If the revocation fails the account is still deleted and the game says how to
+ * remove it in iOS Settings. Not seen yet on a phone in a store build (the advisor's note): the Apple sheet and
+ * deletion itself; correct this page before it goes live if the owner's phone test of build 60 differs.
  *
  * Matched to the store version 1.0.0 (game code at 10de45bb and online/rooms 2a0158b1, labels from SettingsPanel.cs
  * and UgsOnline.cs): the dialog "Delete online account?" with Cancel / Delete account / Account deletion help; the
@@ -26,27 +37,35 @@ import styles from "../sledlings.module.css";
  */
 
 const PAGE_PATH = "/sledlings/delete-account";
-const UPDATED = "2026-11-28";
+/* Publish on the day 1.0.2 is submitted: set this and the two shown dates to that day. */
+const UPDATED = "2026-12-03";
 
 const SUBJECT = { en: "Delete my Sledlings account", tr: "Sledlings hesabımı silin" };
 const mailFor = (lang: LegalLang) => (
   <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(SUBJECT[lang])}`}>{CONTACT_EMAIL}</a>
 );
 
+/* The ways an account can be saved and is removed with it, as the submitted build has them on. */
+const WAYS: Record<LegalLang, string> = {
+  en: savingWays("all", "en", USERNAME_YOURS).join(", "),
+  tr: savingWays("all", "tr", USERNAME_YOURS).join(", "),
+};
+
 /* In-game labels, as the game shows them (in English: the game is English only). */
 const en = (text: string) => <strong lang="en">{text}</strong>;
-const ASK_PATH = "Settings › Services › Privacy & data › Ask to delete my play data";
-const CHOICES_PATH = "Settings › Services › Privacy & data › Manage privacy choices";
+const ASK_PATH = "Settings › Services › Ask to delete my play data";
+const CHOICES_PATH = "Settings › Services › Manage privacy choices";
+const DELETE_PATH = "Settings › Services › Delete account";
 
 const COPY: Record<LegalLang, LegalCopy> = {
   en: {
     metaTitle: "Delete your account · Sledlings: Kart Rush",
     metaDescription:
-      "How to delete your Sledlings: Kart Rush player account and its data, in the game (Settings › Services › Privacy & data › Delete account) or by email, how to have your play data deleted, and what is deleted.",
+      "How to delete your Sledlings: Kart Rush player account and its data, in the game (Settings › Services › Delete account) or by email, how to have your play data deleted, and what is deleted.",
     title: "Delete your account",
     meta: (
       <>
-        Sledlings: Kart Rush · Simple Ideas · Last updated: <time dateTime={UPDATED}>28 November 2026</time>
+        Sledlings: Kart Rush · Simple Ideas · Last updated: <time dateTime={UPDATED}>3 December 2026</time>
       </>
     ),
     intro: (
@@ -57,9 +76,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
     ),
     summaryLabel: "In short",
     summary: [
-      <>In the game: {en("Settings › Services › Privacy & data › Delete account")}.</>,
+      <>In the game: {en(DELETE_PATH)}.</>,
       <>By email: write to {mailFor("en")} with your name and friend code from the game.</>,
-      "Deleting removes your anonymous player account, your public profile with the results of your races in rooms, and your friends list with its requests and blocks. It also turns play data off on your device until you turn it on again. Your single-player progress on the device stays.",
+      `Deleting removes your player account, your public profile with your name and the results of your races in rooms, the record our name service keeps for your name, your friends list with its requests and blocks, the cloud backup of your progress, and the ways you saved your account (${WAYS.en}). It also turns play data off on your device until you turn it on again. Your single-player progress on the device stays.`,
       <>
         Play data that Google Analytics has already received is deleted when you ask: use{" "}
         {en("Ask to delete my play data")}, also after you have deleted your account.
@@ -74,12 +93,21 @@ const COPY: Record<LegalLang, LegalCopy> = {
           <>
             <ol className={styles.steps}>
               <li>Open Sledlings: Kart Rush, go to {en("Settings")} and open the {en("Services")} tab.</li>
-              <li>Under {en("Privacy & data")}, tap {en("Delete account")}.</li>
+              <li>Under {en("Services")}, tap {en("Delete account")}.</li>
               <li>
-                The game asks {en("Delete online account?")} Tap {en("Delete account")} to confirm. When it is done,
-                the game shows {en("Online account deleted.")}
+                The game asks {en("Delete online account?")} Tap {en("Delete account")} to confirm.
               </li>
+              <li>
+                If your account is saved with Sign in with Apple, Apple asks you to confirm with your Apple account.
+                The game uses this to ask Apple to revoke its access. If that cannot be completed, the account is still
+                deleted and the game tells you how to remove the game under Sign in with Apple in iOS Settings.
+              </li>
+              <li>When it is done, the game shows {en("Online account deleted.")}</li>
             </ol>
+            <p>
+              If the game cannot reach its name service, it deletes nothing and asks you to try again. A second try
+              usually works.
+            </p>
             <p>
               The same window offers {en("Ask to delete my play data")}, if you also want the play data that Google
               Analytics already has deleted; see <a href="#play-data">the steps for your play data</a>.
@@ -142,9 +170,15 @@ const COPY: Record<LegalLang, LegalCopy> = {
           <>
             <h3>Deleted with your account</h3>
             <ul>
-              <li>Your anonymous Unity player account, with your name and friend code</li>
+              <li>Your Unity player account, with your name and friend code</li>
+              <li>The record our name service keeps for your name</li>
               <li>Your public profile (name, rider, vehicle and costume) and the results of your races in rooms</li>
               <li>Your friends list, with its friend requests and the players you blocked</li>
+              <li>The cloud backup of your progress, if you saved your progress to an account</li>
+              <li>
+                The ways you saved your account ({WAYS.en}). With Sign in with Apple, the game also asks Apple to
+                revoke its access to your Apple account.
+              </li>
               <li>
                 Play data on your device: the game turns play data off and resets its ID. Play data then stays off on
                 that device, wherever you are, until you turn it on again: at {en(CHOICES_PATH)}, or, where Google’s
@@ -166,6 +200,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>
                 Your single-player progress on the device. It stays on your device; deleting the game removes it from
                 the device.
+              </li>
+              <li>
+                Your purchases. Deleting your account does not refund them, and the Coin Doubler stays with your Apple
+                or Google account at the store.
               </li>
               <li>Crash reports. They are kept for 90 days.</li>
               <li>
@@ -192,12 +230,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
   tr: {
     metaTitle: "Hesabınızı silin · Sledlings: Kart Rush",
     metaDescription:
-      "Sledlings: Kart Rush oyuncu hesabınızı ve verilerini oyunda (Settings › Services › Privacy & data › Delete account) veya e-postayla nasıl silersiniz, oyun verilerinizi nasıl sildirirsiniz ve neler silinir.",
+      "Sledlings: Kart Rush oyuncu hesabınızı ve verilerini oyunda (Settings › Services › Delete account) veya e-postayla nasıl silersiniz, oyun verilerinizi nasıl sildirirsiniz ve neler silinir.",
     title: "Hesabınızı silin",
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Simple Ideas · Son güncelleme:{" "}
-        <time dateTime={UPDATED}>28 Kasım 2026</time>
+        <time dateTime={UPDATED}>3 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -209,9 +247,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
     ),
     summaryLabel: "Kısaca",
     summary: [
-      <>Oyunda: {en("Settings › Services › Privacy & data › Delete account")}.</>,
+      <>Oyunda: {en(DELETE_PATH)}.</>,
       <>E-postayla: oyundaki adınız ve arkadaş kodunuzla birlikte {mailFor("tr")} adresine yazın.</>,
-      "Silme işlemi anonim oyuncu hesabınızı, odalardaki yarışlarınızın sonuçlarıyla birlikte herkese açık profilinizi ve istekleri ve engellemeleriyle birlikte arkadaş listenizi kaldırır. Ayrıca cihazınızda oyun verilerini siz yeniden açana kadar kapatır. Cihazdaki tek oyunculu ilerlemeniz kalır.",
+      `Silme işlemi oyuncu hesabınızı, adınız ve odalardaki yarışlarınızın sonuçlarıyla birlikte herkese açık profilinizi, ad hizmetimizin adınız için tuttuğu kaydı, istekleri ve engellemeleriyle birlikte arkadaş listenizi, ilerlemenizin bulut yedeğini ve hesabınızı kaydettiğiniz yolları (${WAYS.tr}) kaldırır. Ayrıca cihazınızda oyun verilerini siz yeniden açana kadar kapatır. Cihazdaki tek oyunculu ilerlemeniz kalır.`,
       <>
         Google Analytics’in daha önce aldığı oyun verileri siz istediğinizde silinir: hesabınızı sildikten sonra da{" "}
         {en("Ask to delete my play data")} seçeneğini kullanabilirsiniz.
@@ -230,13 +268,24 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 {en("Services")} sekmesini açın.
               </li>
               <li>
-                {en("Privacy & data")} altında {en("Delete account")} seçeneğine dokunun.
+                {en("Services")} altında {en("Delete account")} seçeneğine dokunun.
               </li>
               <li>
                 Oyun {en("Delete online account?")} diye sorar. Onaylamak için {en("Delete account")} düğmesine
-                dokunun. İşlem bitince oyun {en("Online account deleted.")} gösterir.
+                dokunun.
               </li>
+              <li>
+                Hesabınız Apple ile Giriş Yap’a (<span lang="en">Sign in with Apple</span>) bağlıysa Apple sizden Apple
+                hesabınızla onay ister. Oyun bunu, Apple’dan erişimini iptal etmesini istemek için kullanır. Bu
+                tamamlanamazsa hesap yine de silinir ve oyun, oyunu iOS Ayarlar’ında Apple ile Giriş Yap altından nasıl
+                kaldıracağınızı söyler.
+              </li>
+              <li>İşlem bitince oyun {en("Online account deleted.")} gösterir.</li>
             </ol>
+            <p>
+              Oyun ad hizmetine ulaşamazsa hiçbir şeyi silmez ve yeniden denemenizi ister. İkinci deneme genellikle
+              başarılı olur.
+            </p>
             <p>
               Google Analytics’in daha önce aldığı oyun verilerinin de silinmesini istiyorsanız aynı pencere{" "}
               {en("Ask to delete my play data")} seçeneğini sunar; bkz.{" "}
@@ -301,9 +350,15 @@ const COPY: Record<LegalLang, LegalCopy> = {
           <>
             <h3>Hesabınızla birlikte silinenler</h3>
             <ul>
-              <li>Adınız ve arkadaş kodunuzla birlikte anonim Unity oyuncu hesabınız</li>
+              <li>Adınız ve arkadaş kodunuzla birlikte Unity oyuncu hesabınız</li>
+              <li>Ad hizmetimizin adınız için tuttuğu kayıt</li>
               <li>Herkese açık profiliniz (ad, karakter, araç ve kostüm) ve odalardaki yarışlarınızın sonuçları</li>
               <li>Arkadaşlık istekleri ve engellediğiniz oyuncularla birlikte arkadaş listeniz</li>
+              <li>İlerlemenizi bir hesaba kaydettiyseniz ilerlemenizin bulut yedeği</li>
+              <li>
+                Hesabınızı kaydettiğiniz yollar ({WAYS.tr}). Apple ile Giriş Yap’ta oyun ayrıca Apple’dan, Apple
+                hesabınıza erişimini iptal etmesini ister.
+              </li>
               <li>
                 Cihazınızdaki oyun verileri: oyun, oyun verilerini kapatır ve kimliğini sıfırlar. Oyun verileri bundan
                 sonra, nerede olursanız olun, siz yeniden açana kadar o cihazda kapalı kalır: {en(CHOICES_PATH)} yolundan
@@ -323,6 +378,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 aldıkları oyuncu hesabınıza bağlı değildir; onları kendi politikalarına göre saklarlar.
               </li>
               <li>Cihazdaki tek oyunculu ilerlemeniz. Cihazınızda kalır; oyunu sildiğinizde cihazdan da silinir.</li>
+              <li>
+                Satın almalarınız. Hesabınızı silmek bunları iade etmez; <span lang="en">Coin Doubler</span> mağazada
+                Apple veya Google hesabınızla birlikte kalır.
+              </li>
               <li>Çökme raporları. 90 gün saklanır.</li>
               <li>
                 Diğer oyuncularla ilgili bildirimler dahil bizimle yaptığınız e-posta yazışmaları;{" "}

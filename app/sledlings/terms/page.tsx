@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/site";
 import type { LegalLang } from "@/lib/legal";
+import { SIGN_IN } from "@/lib/sledlings-signin";
 import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams } from "../LegalDoc";
 
 /*
@@ -10,18 +11,25 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
  *
  * Built on the Almost in Orbit terms (../../terms/terms.tsx): same publisher identity, Türkiye law with the player's
  * mandatory consumer rules reserved, and the "If you got the game from the App Store" section with Apple's minimum
- * EULA terms. Sledlings adds online play (Online Race with other players, friend rooms), fair play, coins and the
- * optional rewarded video, and the conditional paragraph on purchases. Keep it in line with the privacy policy
- * (../privacy/page.tsx).
+ * EULA terms. Sledlings adds online play (Online Race with other players, friend rooms), names, fair play, coins,
+ * gems, purchases and the optional rewarded video. Keep it in line with the privacy policy (../privacy/page.tsx).
  *
- * Store version 1.0.0 (facts: Race docs/site/store-build-pages.md at game commit 10de45bb, "Said now for later:
- * purchases" from the owner on 27 November 2026): the first version sells nothing for money; coins are won in races
- * and by watching an optional video; a diamond shop and a gold shop are planned, so "items" already says how
- * purchases would work, without saying they are in the game.
+ * Store version 1.0.2 (submitted to Apple as build 65 on 3 December 2026; facts: Race docs/site/store-build-pages.md
+ * brought to 1.0.2 and docs/site/site-update-1.0.2.md sections 1 to 9, the advisor, 2 December 2026, online/rooms
+ * 5a44a55c1; Google Play gets 1.0.2 after the App Store): the shop sells three gem packs and the Coin Doubler through
+ * the App Store and Google Play; gems buy costume pieces and packs of coins (section 8), coins (won in races and with
+ * the optional video) buy riders, vehicles and some costume pieces, and coins are never sold for money; nothing bought
+ * is random. The game says "gems" and "coins", never "diamonds" or "gold". A player may type a name
+ * (one word, 3 to 12 letters A to Z), checked by our name service; a reported name can be replaced with a random one;
+ * the first name is free, a change costs 50 gems and is then locked for seven days (checked in the name service,
+ * tools/cloud/PlayerNames: Fee 50, Week). Keep your account (Settings › Services) backs the save up for an account
+ * saved in one of the ways in lib/sledlings-signin.ts; the username-and-password sentence shows only while that way
+ * is on. 1.0.0 sold nothing; it never reached players.
  */
 
 const PAGE_PATH = "/sledlings/terms";
-const TERMS_EFFECTIVE = "2026-11-27";
+/* Publish on the day 1.0.2 is submitted: set this, the shown dates, "Who we are" and the "Changes" entry to that day. */
+const TERMS_EFFECTIVE = "2026-12-03";
 
 const LINKS = {
   appleEula: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
@@ -38,11 +46,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
   en: {
     metaTitle: "Terms of Service · Sledlings: Kart Rush",
     metaDescription:
-      "The terms for playing Sledlings: Kart Rush on iOS and Android: your licence, online play with Online Race and friends’ rooms, fair play, coins, ads and your rights.",
+      "The terms for playing Sledlings: Kart Rush on iOS and Android: your licence, online play with Online Race and friends’ rooms, names, fair play, coins, gems and purchases, ads and your rights.",
     title: "Terms of Service",
     meta: (
       <>
-        Sledlings: Kart Rush · Effective date: <time dateTime={TERMS_EFFECTIVE}>27 November 2026</time>
+        Sledlings: Kart Rush · Effective date: <time dateTime={TERMS_EFFECTIVE}>3 December 2026</time>
       </>
     ),
     intro: (
@@ -54,9 +62,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summaryLabel: "In short",
     summary: [
       "The game is for players aged 13 and over, for personal, non-commercial use. The App Store or Google Play terms also apply.",
-      "It is free to play and sells nothing for money. Coins are won in races, or by choosing to watch a video after a race. Coins have no value outside the game.",
+      "It is free to play. Coins are won in races, or by choosing to watch a video after a race. Coins and gems have no value outside the game.",
       "Online play is optional. In Online Race you meet players you do not know: you can block, mute or report any of them. Race fair: no cheats, no programs that play for you and no modified versions of the game.",
-      "If the game sells something in a later version, payments and refunds go through Apple or Google.",
+      "The shop sells gem packs and a Coin Doubler. Payments and refunds go through Apple or Google.",
       "Nothing here takes away the consumer rights the law gives you.",
       <>Questions: {mail}</>,
     ],
@@ -72,7 +80,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               Simple Ideas (“we”, “us”). Contact: {mail}.
             </p>
             <p>
-              These terms apply when you download, install or play the game. They take effect on 27 November 2026. If
+              These terms apply when you download, install or play the game. They take effect on 3 December 2026. If
               you do not agree with them, please do not use the game.
             </p>
           </>
@@ -148,8 +156,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
           <>
             <p>
               Online play is optional. It starts the first time you press Online Race or Friends in the game, after
-              the game asks you to agree. It gives you an anonymous player account, a name made of two words from a
-              list, a friend code and a friends list.
+              the game asks you to agree. It gives you an anonymous player account and a name: two words from a list,
+              or a name you type yourself. It also gives you a friend code and a friends list.
             </p>
             <p>
               <strong>Online Race</strong> puts you in a quick race with other players who are searching at the same
@@ -168,8 +176,17 @@ const COPY: Record<LegalLang, LegalCopy> = {
               the reports we receive and may act on them as described under <a href="#fair-play">fair play</a>.
             </p>
             <p>
-              There is no chat. Players can send four fixed phrases and stickers, nothing typed. Online play needs an
-              internet connection and runs on Unity’s online services, so it may not always be available.
+              <strong>Names.</strong> A name you type is one word of 3 to 12 letters. It must not be offensive, hateful
+              or sexual, must not attack or impersonate another person, and must not pretend to be staff of the game or
+              the studio. Names are checked before they are saved. Any player can report a name from the player card.
+              We may refuse a name, or replace a name that breaks these rules with a random one, and we do not refund
+              gems spent on a name we had to replace. The first name you choose is free; a later change costs 50 gems,
+              and after a paid change you wait seven days.
+            </p>
+            <p>
+              There is no chat. Players can send four fixed phrases and emotes. The only thing you type that others see
+              is your name. Online play needs an internet connection and runs on Unity’s online services, so it may not
+              always be available.
             </p>
           </>
         ),
@@ -204,23 +221,21 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <>
             <p>
-              The game is free to play, and this version sells nothing for money. You win coins in races. After a race
-              that paid coins, you can choose to watch a short video ad to double that race’s coins; the game never
-              starts an ad by itself.
+              The game is free to play. You win coins in races. After a race that paid coins, you can choose to watch a
+              short video ad to double that race’s coins; the game never starts an ad by itself. The shop sells packs of
+              gems and a Coin Doubler, which doubles the coins of every race. Gems buy costume pieces and packs of coins.
+              Coins buy riders, vehicles and some costume pieces. Coins are never sold for money. Nothing you buy is
+              random.
             </p>
-            <ul>
-              <li>
-                Coins, medals and other in-game items are part of your licence to play, not property you own. They
-                have no value in money and cannot be exchanged for cash, or transferred or sold to another player.
-              </li>
-              <li>
-                If a later version offers purchases (for example diamonds or gold), the same applies to diamonds and to
-                what they buy. Payment, refunds and billing are then handled by the store that took the payment, Apple
-                or Google, under its own terms and policies and as the law allows. Prices are shown in the store before
-                you buy. To ask for a refund, use <a href={LINKS.appleRefund}>Apple’s refund request</a> or{" "}
-                <a href={LINKS.playRefund}>Google Play’s refund process</a>. The game never sees your payment details.
-              </li>
-            </ul>
+            <p>
+              Coins, gems and what they buy are a licence to use in the game. They have no value in money and cannot be
+              exchanged for cash, or transferred or sold to another player. Payment, refunds and billing are handled by
+              the store that took the payment, Apple or Google, under its own terms. To ask for a refund, use{" "}
+              <a href={LINKS.appleRefund}>Apple’s refund request</a> or{" "}
+              <a href={LINKS.playRefund}>Google Play’s refund process</a>. The game never sees your payment details.
+              Gems you have bought are kept in your save on your device; saving your progress to an account keeps them
+              in its backup as well.
+            </p>
             <p>
               We may change courses, items, balance and other content in updates, for example to fix problems or keep
               races fair.
@@ -233,9 +248,14 @@ const COPY: Record<LegalLang, LegalCopy> = {
         title: "Your progress",
         body: (
           <p>
-            Your single-player progress is saved on your device only. It can be lost if you delete the game, clear its
-            data or lose your device, and we cannot recover it. Your online profile, friends list and the results of
-            your races in rooms are kept with your online account until you delete it.
+            Your single-player progress is saved on your device. You can save your progress to an account in Settings ›
+            Services › Keep your account. Without it, your progress, your gems and what you bought with them are only on
+            your device; the Coin Doubler can be restored from the store. Progress kept only on your device can be lost
+            if you delete the game, clear its data or lose your device, and we cannot recover it.
+            {SIGN_IN.username &&
+              " If you use a username and password, keep the password safe and do not share it; a forgotten password cannot be reset, and we cannot recover an account whose only way in is a forgotten password."}{" "}
+            Your online profile, friends list and the results of your races in rooms are kept with your online account
+            until you delete it.
           </p>
         ),
       },
@@ -256,9 +276,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             You can stop playing at any time. You can delete your online account in the game at Settings › Services ›
-            Privacy &amp; data › Delete account, or by email; see{" "}
-            <Link href="/sledlings/delete-account">how to delete your account</Link>. If you break these terms, your
-            licence ends, and we may suspend or delete your online account.
+            Delete account, or by email; see <Link href="/sledlings/delete-account">how to delete your account</Link>.
+            Deleting your account removes the cloud backup of your progress with it. It does not refund purchases. If
+            you break these terms, your licence ends, and we may suspend or delete your online account.
           </p>
         ),
       },
@@ -310,11 +330,20 @@ const COPY: Record<LegalLang, LegalCopy> = {
         id: "changes",
         title: "Changes to these terms",
         body: (
-          <p>
-            We may update these terms, for example when the game, the store rules or the law change. The effective date
-            at the top of this page shows the current version, and updated terms apply from that date. If you do not
-            agree with a change, you can stop playing. Your rights under consumer law are not affected.
-          </p>
+          <>
+            <p>
+              We may update these terms, for example when the game, the store rules or the law change. The effective
+              date at the top of this page shows the current version, and updated terms apply from that date. If you do
+              not agree with a change, you can stop playing. Your rights under consumer law are not affected.
+            </p>
+            <ul>
+              <li>
+                <time dateTime={TERMS_EFFECTIVE}>3 December 2026</time>, version 1.0.2: purchases in the shop, saving
+                progress to an account, names you can type, packs of coins for gems, and what deleting the account
+                removes.
+              </li>
+            </ul>
+          </>
         ),
       },
       {
@@ -332,12 +361,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
   tr: {
     metaTitle: "Kullanım Şartları · Sledlings: Kart Rush",
     metaDescription:
-      "Sledlings: Kart Rush’ı iOS ve Android’de oynamanın şartları: kullanım lisansı, Online Race ve arkadaş odalarıyla çevrim içi oyun, adil oyun, jetonlar, reklamlar ve haklarınız.",
+      "Sledlings: Kart Rush’ı iOS ve Android’de oynamanın şartları: kullanım lisansı, Online Race ve arkadaş odalarıyla çevrim içi oyun, adlar, adil oyun, jetonlar, mücevherler ve satın almalar, reklamlar ve haklarınız.",
     title: "Kullanım Şartları",
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Yürürlük tarihi:{" "}
-        <time dateTime={TERMS_EFFECTIVE}>27 Kasım 2026</time>
+        <time dateTime={TERMS_EFFECTIVE}>3 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -349,9 +378,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summaryLabel: "Kısaca",
     summary: [
       "Oyun 13 yaş ve üzeri oyuncular içindir; kişisel ve ticari olmayan kullanım içindir. App Store veya Google Play şartları da geçerlidir.",
-      "Ücretsiz oynanır ve parayla hiçbir şey satmaz. Jetonlar yarışlarda ya da bir yarıştan sonra isteğe bağlı bir video izlenerek kazanılır. Jetonların oyun dışında değeri yoktur.",
+      "Ücretsiz oynanır. Jetonlar yarışlarda ya da bir yarıştan sonra isteğe bağlı bir video izlenerek kazanılır. Jetonların ve mücevherlerin oyun dışında değeri yoktur.",
       "Çevrim içi oyun isteğe bağlıdır. Online Race’te tanımadığınız oyuncularla karşılaşırsınız: herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Adil yarışın: hile, sizin yerinize oynayan programlar veya oyunun değiştirilmiş sürümleri yok.",
-      "Oyun ileriki bir sürümde bir şey satarsa ödeme ve iadeler Apple veya Google üzerinden yürür.",
+      "Mağaza mücevher (gem) paketleri ve bir Coin Doubler satar. Ödeme ve iadeler Apple veya Google üzerinden yürür.",
       "Buradaki hiçbir şey yasanın size tanıdığı tüketici haklarını ortadan kaldırmaz.",
       <>Sorularınız için: {mail}</>,
     ],
@@ -367,7 +396,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               geliştirici olan Salih Salihoğlu yayımlar (“biz”). İletişim: {mail}.
             </p>
             <p>
-              Bu şartlar oyunu indirdiğinizde, kurduğunuzda veya oynadığınızda geçerlidir ve 27 Kasım 2026’da yürürlüğe
+              Bu şartlar oyunu indirdiğinizde, kurduğunuzda veya oynadığınızda geçerlidir ve 3 Aralık 2026’da yürürlüğe
               girer. Kabul etmiyorsanız lütfen oyunu kullanmayın.
             </p>
           </>
@@ -445,8 +474,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               Çevrim içi oyun isteğe bağlıdır. Oyunda <span lang="en">Online Race</span> veya{" "}
               <span lang="en">Friends</span> düğmesine ilk bastığınızda, oyun onayınızı istedikten sonra başlar. Size
-              anonim bir oyuncu hesabı, listeden seçilen iki kelimelik bir ad, bir arkadaş kodu ve bir arkadaş listesi
-              verir.
+              anonim bir oyuncu hesabı ve bir ad verir: listeden iki kelime ya da kendiniz yazdığınız bir ad. Ayrıca bir
+              arkadaş kodu ve bir arkadaş listesi verir.
             </p>
             <p>
               <strong lang="en">Online Race</strong> sizi aynı anda arama yapan, tanımıyor olabileceğiniz oyuncularla
@@ -467,9 +496,18 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <a href="#fair-play">adil oyun</a> bölümünde anlatıldığı gibi işlem yapabiliriz.
             </p>
             <p>
-              Sohbet yoktur. Oyuncular dört hazır ifade ve çıkartma gönderebilir, yazı yazamaz. Çevrim içi oyun internet
-              bağlantısı gerektirir ve Unity’nin çevrim içi hizmetleri üzerinde çalışır; bu yüzden her zaman
-              kullanılamayabilir.
+              <strong>Adlar.</strong> Kendiniz yazdığınız bir ad, 3 ile 12 harf arası tek bir kelimedir. Saldırgan,
+              nefret içeren veya cinsel olmamalı, başka bir kişiye saldırmamalı veya onu taklit etmemeli ve oyunun ya da
+              stüdyonun ekibinden biri gibi görünmeye çalışmamalıdır. Adlar kaydedilmeden önce denetlenir. Her oyuncu
+              bir adı oyuncu kartından bildirebilir. Bir adı reddedebilir ya da bu kurallara aykırı bir adı rastgele bir
+              adla değiştirebiliriz; değiştirmek zorunda kaldığımız bir ad için harcanan mücevherleri iade etmeyiz.
+              Seçtiğiniz ilk ad ücretsizdir; sonraki bir değişiklik 50 mücevhere mal olur ve ücretli bir değişiklikten
+              sonra yedi gün beklersiniz.
+            </p>
+            <p>
+              Sohbet yoktur. Oyuncular dört hazır ifade ve <span lang="en">emote</span> (animasyonlu tepki)
+              gönderebilir. Sizin yazıp başkalarının gördüğü tek şey adınızdır. Çevrim içi oyun internet bağlantısı
+              gerektirir ve Unity’nin çevrim içi hizmetleri üzerinde çalışır; bu yüzden her zaman kullanılamayabilir.
             </p>
           </>
         ),
@@ -504,25 +542,22 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <>
             <p>
-              Oyun ücretsiz oynanır ve bu sürüm parayla hiçbir şey satmaz. Jetonları yarışlarda kazanırsınız. Jeton
-              kazandıran bir yarıştan sonra, o yarışın jetonlarını ikiye katlamak için kısa bir reklam videosu izlemeyi
-              seçebilirsiniz; oyun hiçbir reklamı kendiliğinden başlatmaz.
+              Oyun ücretsiz oynanır. Jetonları yarışlarda kazanırsınız. Jeton kazandıran bir yarıştan sonra, o yarışın
+              jetonlarını ikiye katlamak için kısa bir reklam videosu izlemeyi seçebilirsiniz; oyun hiçbir reklamı
+              kendiliğinden başlatmaz. Mağaza mücevher (<span lang="en">gem</span>) paketleri ve her yarışın jetonlarını
+              ikiye katlayan bir <span lang="en">Coin Doubler</span> satar. Mücevherlerle kostüm parçaları ve jeton
+              paketleri alınır. Jetonlarla karakterler, araçlar ve bazı kostüm parçaları alınır. Jetonlar hiçbir zaman
+              parayla satılmaz. Satın aldığınız hiçbir şey rastgele değildir.
             </p>
-            <ul>
-              <li>
-                Jetonlar, madalyalar ve diğer oyun içi öğeler sahip olduğunuz bir mülk değil, oynama lisansınızın
-                parçasıdır. Parasal değerleri yoktur; nakde çevrilemez, başka bir oyuncuya devredilemez veya
-                satılamazlar.
-              </li>
-              <li>
-                İleriki bir sürüm satın alma sunarsa (örneğin elmas veya altın), aynı kural elmaslar ve onlarla alınanlar
-                için de geçerlidir. Ödeme, iade ve faturalandırmayı o zaman ödemeyi alan mağaza, yani Apple veya Google,
-                kendi şart ve politikalarına göre ve yasanın izin verdiği ölçüde yürütür. Fiyatlar satın almadan önce
-                mağazada gösterilir. İade istemek için <a href={LINKS.appleRefund}>Apple’ın iade talebini</a> veya{" "}
-                <a href={LINKS.playRefund}>Google Play’in iade sürecini</a> kullanın. Oyun ödeme bilgilerinizi hiçbir
-                zaman görmez.
-              </li>
-            </ul>
+            <p>
+              Jetonlar, mücevherler ve onlarla alınanlar, oyunda kullanmanız için verilen bir lisanstır. Parasal
+              değerleri yoktur; nakde çevrilemez, başka bir oyuncuya devredilemez veya satılamazlar. Ödeme, iade ve
+              faturalandırmayı ödemeyi alan mağaza, yani Apple veya Google, kendi şartlarına göre yürütür. İade istemek
+              için <a href={LINKS.appleRefund}>Apple’ın iade talebini</a> veya{" "}
+              <a href={LINKS.playRefund}>Google Play’in iade sürecini</a> kullanın. Oyun ödeme bilgilerinizi hiçbir
+              zaman görmez. Satın aldığınız mücevherler cihazınızdaki kayıtta tutulur; ilerlemenizi bir hesaba
+              kaydetmek onları o hesabın yedeğinde de tutar.
+            </p>
             <p>
               Güncellemelerde parkurları, öğeleri, dengeyi ve diğer içeriği değiştirebiliriz; örneğin sorunları
               düzeltmek veya yarışları adil tutmak için.
@@ -535,9 +570,16 @@ const COPY: Record<LegalLang, LegalCopy> = {
         title: "İlerlemeniz",
         body: (
           <p>
-            Tek oyunculu ilerlemeniz yalnızca cihazınızda saklanır. Oyunu silerseniz, verilerini temizlerseniz veya
-            cihazınızı kaybederseniz kaybolabilir ve onu geri getiremeyiz. Çevrim içi profiliniz, arkadaş listeniz ve
-            odalardaki yarışlarınızın sonuçları, siz silene kadar çevrim içi hesabınızla birlikte tutulur.
+            Tek oyunculu ilerlemeniz cihazınızda saklanır. İlerlemenizi{" "}
+            <span lang="en">Settings › Services › Keep your account</span> yolundan bir hesaba kaydedebilirsiniz. Bunu
+            yapmazsanız ilerlemeniz, mücevherleriniz ve onlarla aldıklarınız yalnızca cihazınızda bulunur;{" "}
+            <span lang="en">Coin Doubler</span> mağazadan geri yüklenebilir. Yalnızca cihazınızda bulunan ilerleme,
+            oyunu silerseniz, verilerini temizlerseniz veya cihazınızı kaybederseniz kaybolabilir ve onu geri
+            getiremeyiz.
+            {SIGN_IN.username &&
+              " Kullanıcı adı ve şifre kullanıyorsanız şifrenizi güvende tutun ve kimseyle paylaşmayın; unutulan bir şifre sıfırlanamaz ve tek giriş yolu unutulmuş bir şifre olan bir hesabı geri getiremeyiz."}{" "}
+            Çevrim içi profiliniz, arkadaş listeniz ve odalardaki yarışlarınızın sonuçları, siz silene kadar çevrim içi
+            hesabınızla birlikte tutulur.
           </p>
         ),
       },
@@ -559,9 +601,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             İstediğiniz zaman oynamayı bırakabilirsiniz. Çevrim içi hesabınızı oyunda{" "}
-            <span lang="en">Settings › Services › Privacy &amp; data › Delete account</span> yolundan veya e-postayla
-            silebilirsiniz;
-            bkz. <Link href="/sledlings/delete-account?lang=tr">hesabınızı nasıl silersiniz</Link>. Bu şartları ihlal
+            <span lang="en">Settings › Services › Delete account</span> yolundan veya e-postayla silebilirsiniz; bkz.{" "}
+            <Link href="/sledlings/delete-account?lang=tr">hesabınızı nasıl silersiniz</Link>. Hesabınızı silmek,
+            ilerlemenizin bulut yedeğini de onunla birlikte kaldırır. Satın almaları iade etmez. Bu şartları ihlal
             ederseniz lisansınız sona erer; çevrim içi hesabınızı askıya alabilir veya silebiliriz.
           </p>
         ),
@@ -614,11 +656,21 @@ const COPY: Record<LegalLang, LegalCopy> = {
         id: "changes",
         title: "Bu şartlardaki değişiklikler",
         body: (
-          <p>
-            Bu şartları, örneğin oyun, mağaza kuralları veya yasalar değiştiğinde güncelleyebiliriz. Sayfanın başındaki
-            yürürlük tarihi güncel sürümü gösterir; güncellenen şartlar o tarihten itibaren geçerlidir. Bir değişikliği
-            kabul etmiyorsanız oynamayı bırakabilirsiniz. Tüketici mevzuatından doğan haklarınız etkilenmez.
-          </p>
+          <>
+            <p>
+              Bu şartları, örneğin oyun, mağaza kuralları veya yasalar değiştiğinde güncelleyebiliriz. Sayfanın
+              başındaki yürürlük tarihi güncel sürümü gösterir; güncellenen şartlar o tarihten itibaren geçerlidir. Bir
+              değişikliği kabul etmiyorsanız oynamayı bırakabilirsiniz. Tüketici mevzuatından doğan haklarınız
+              etkilenmez.
+            </p>
+            <ul>
+              <li>
+                <time dateTime={TERMS_EFFECTIVE}>3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,
+                ilerlemenin bir hesaba kaydedilmesi, kendiniz yazabileceğiniz adlar, mücevherle alınan jeton paketleri ve
+                hesap silmenin kaldırdıkları.
+              </li>
+            </ul>
+          </>
         ),
       },
       {

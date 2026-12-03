@@ -10,9 +10,12 @@ import styles from "./sledlings.module.css";
 
 /*
  * Sledlings: Kart Rush: game page and support page in one (the store listing's Support and Marketing URL).
- * Matched to the first store version, 1.0.0 (game facts: Race docs/site/store-build-pages.md and docs/store/listing.md
- * at game commit 10de45bb): seven riders and six vehicles, Online Race, rooms from Friends, one optional rewarded video
- * after a race, nothing sold. The store badges appear by themselves once SLEDLINGS_STORE (lib/site.ts) has the links.
+ * Matched to store version 1.0.2 (submitted to Apple as build 65 on 3 December 2026; game facts: Race docs/site/store-build-pages.md and
+ * docs/site/site-update-1.0.2.md, 2 December 2026, on top of docs/store/listing.md at game commit 10de45bb): seven
+ * riders and six vehicles, Online Race, rooms from Friends, one optional rewarded video after a race, a shop with gem
+ * packs (gems buy costume pieces and packs of coins; coins are never sold for money) and the Coin Doubler, nothing
+ * bought is random, an optional account that keeps progress on a new phone (the ways: lib/sledlings-signin.ts), and a
+ * name of your own for online races. The store badges appear by themselves once SLEDLINGS_STORE (lib/site.ts) has the links.
  * Public texts never say "bot" (the game's rule): a race has six racers on the grid.
  * Its privacy policy, terms of service and account deletion page live under this address
  * (/sledlings/privacy, /sledlings/terms, /sledlings/delete-account); those addresses go into App Store Connect
@@ -81,7 +84,7 @@ const SUPPORT_MAIL = `mailto:${CONTACT_EMAIL}?subject=Sledlings%3A%20Kart%20Rush
 const PAGE_URL = "https://www.simpleideas.net/sledlings";
 const TITLE = "Sledlings: Kart Rush — A kart and sled racer for iPhone and Android";
 const DESCRIPTION =
-  "Seven cute animal riders, eleven courses across five worlds, snowballs to throw, Online Race and rooms to race your friends. Free to play, and nothing is sold.";
+  "Seven cute animal riders, eleven courses across five worlds, snowballs to throw, Online Race and rooms to race your friends. Free to play, with a shop for costumes.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -179,7 +182,12 @@ export default function SledlingsPage() {
         </li>
         <li>An Adventure road of 34 stops with medals to win</li>
         <li>Free races, Online Race for a quick race with whoever is searching, and rooms to race your friends by code</li>
-        <li>Free to play, and nothing is sold. One optional video after a race doubles that race’s coins.</li>
+        <li>Choose your own name for online races</li>
+        <li>Save your progress to an account and pick it up on a new phone</li>
+        <li>
+          Free to play. A shop sells costumes for your rider, and nothing you buy is random. One optional video after a
+          race doubles that race’s coins.
+        </li>
         <li>In English</li>
       </ul>
 
@@ -240,8 +248,9 @@ export default function SledlingsPage() {
       )}
       <h3>Does it cost anything?</h3>
       <p>
-        No. Sledlings is free to play, and nothing in it is sold. You win coins in races and open riders and vehicles
-        with them.
+        Sledlings is free to play. You win coins in races and open riders and vehicles with them. The shop sells packs
+        of gems and a Coin Doubler. Gems buy costume pieces and, if you want them sooner, packs of coins. Nothing you
+        buy is random.
       </p>
       <h3>Are there ads?</h3>
       <p>
@@ -253,26 +262,28 @@ export default function SledlingsPage() {
       <p>
         No. Playing alone needs no account: your progress is saved on your device. Racing online needs no sign-up
         either: the first time you press Online Race or Friends, the game asks once and then gives you an anonymous
-        player account.
+        player account. If you want to keep your progress on a new phone, you can save it to an account at Settings ›
+        Services › Keep your account (on Android, from version 1.0.2).
       </p>
       <h3>Can I chat with other players?</h3>
       <p>
-        There is no chat. Names come from a word list, and in a room you can send four fixed phrases and emotes, nothing
-        typed. You can block, mute or report any player: tap them in a race or a room, in your friends list or in the
-        list of players you raced with.
+        There is no chat. In a room you can send four fixed phrases and emotes. The only thing you type that others see
+        is your name, which is checked before it is saved. You can block, mute or report any player: tap them in a race
+        or a room, in your friends list or in the list of players you raced with.
       </p>
       <h3>How do I delete my account?</h3>
       <p>
-        In the game at Settings › Services › Privacy &amp; data › Delete account, or by email. The steps are on the{" "}
+        In the game at Settings › Services › Delete account, or by email. The steps are on the{" "}
         <Link href="/sledlings/delete-account">account deletion page</Link>.
       </p>
       <h3>What data does the game collect?</h3>
       <p>
-        Play data about how the game is played, sent to Google Analytics without names or codes; the ad network’s data
-        for the optional video; a record of the install (and on iPhone, the app’s sessions) for Meta, to measure our
-        own ads; and crash reports. Where the law asks for it, the game asks you first, and everyone can change these
-        choices at Settings › Services › Privacy &amp; data › Manage privacy choices. Online play uses an anonymous
-        player account. The details are in the <Link href="/sledlings/privacy">privacy policy</Link>.
+        Play data about how the game is played, sent to Google Analytics without names or codes; a record of what you
+        bought in the shop; the ad network’s data for the optional video; a record of the install (and on iPhone, the
+        app’s sessions) for Meta, to measure our own ads; and crash reports. Where the law asks for it, the game asks
+        you first, and everyone can change these choices at Settings › Services › Manage privacy choices. Online play
+        uses an anonymous player account, which keeps your name, including a name you type yourself. The details are
+        in the <Link href="/sledlings/privacy">privacy policy</Link>.
       </p>
       <h3>Something is not working</h3>
       <p>

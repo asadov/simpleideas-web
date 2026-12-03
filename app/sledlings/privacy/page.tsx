@@ -2,6 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { DATA_CONTROLLER, type LegalLang } from "@/lib/legal";
+import {
+  SIGN_IN,
+  USERNAME_ANY,
+  USERNAME_OWN,
+  USERNAME_WITH,
+  USERNAME_YOURS,
+  joinList,
+  profileWays,
+  providerWays,
+  savingWays,
+} from "@/lib/sledlings-signin";
 import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams } from "../LegalDoc";
 import styles from "../sledlings.module.css";
 
@@ -10,9 +21,14 @@ import styles from "../sledlings.module.css";
  * Google Play, and the game itself links here: never move it without a 301. English is the default; `?lang=tr`
  * serves Turkish (for KVKK).
  *
- * Matched to the store versions 1.0.0 and 1.0.1 (the build submitted to Apple). Facts: Race docs/site/store-build-pages.md (the advisor, game commit
- * 10de45bb, 27 November 2026), checked in the game's code at 10de45bb (gpt/maps) and on online/rooms (tip 2a0158b1,
- * which sets 1.0.0 for store builds). Where the code says more than the doc, the page follows the code:
+ * Matched to store version 1.0.2 (iOS build 60, submitted to Apple; Google Play gets it after the App Store, so
+ * every "on Android" sentence keeps "from version 1.0.2"). Facts: Race docs/site/store-build-pages.md brought to 1.0.2
+ * and docs/site/site-update-1.0.2.md (the advisor, 2 December 2026, online/rooms 026514f98), on top of the 1.0.0 facts
+ * (game commit 10de45bb, 27 November 2026, checked at 10de45bb and online/rooms 2a0158b1). Checked in the game's code
+ * on online/rooms 026514f98: the Services page has no "Privacy & data" group any more (SettingsPanel.Spec.cs: Help &
+ * legal, Account), the name rule (NameWords.MaxChosenLength 12, at least 3; name service tools/cloud/PlayerNames:
+ * Fee 50, Week 7 days, staff words refused, NameState = name, chosen, next change, reset, receipt), the Report reasons
+ * (OnlinePanel.ReportReasons). Where the code says more than the doc, the page follows the code:
  * - Consent: Google's consent form (UMP) where Google's SDK requires it (EEA, UK, Switzerland). The game's own question
  *   where Google's form is not needed and the device region or store country is in TR/CN (or the EEA/UK/CH), or
  *   neither is known: on iOS two system alerts, "Share play data?" and "Allow ads and measurement?"; on Android one
@@ -33,14 +49,28 @@ import styles from "../sledlings.module.css";
  *   ApplyManagedPrivacyChoice). 1.0.0 resumed play data at the next launch in Google-managed regions; it never shipped.
  * - 1.0.1 also logs "rewarded_result" (the coin-doubling offer: eligible, unavailable, shown, tapped, reward_granted).
  * - Room race results: Cloud Save public class (hashed seat IDs, finish order, times), so the page says "public".
- * - No account linking, no cloud backup of progress, nothing sold in store builds.
+ * - From 1.0.2: a typed name (one word, A to Z, 3 to 12 letters) checked by our name service (Unity Cloud Code)
+ *   before it is saved; first choice free, a change 50 gems, then 7 days; a reported name can be reset to a random one.
+ *   Report mail: both player IDs, the reported name and friend code, the reason, the app version.
+ * - From 1.0.2 (submitted as build 65; the notes' sections 7 to 9 were added for builds 61 and later): Keep your
+ *   account saves the account with Sign in with Apple, Game Center or a username and password on iPhone and iPad, and
+ *   with Google Play Games or a username and password on Android (from 1.0.2 there). Which ways are named comes from
+ *   lib/sledlings-signin.ts. No name or email asked from Apple, no Game Center or Play Games profile read; the username
+ *   (3 to 20 characters) is private and kept by Unity, which checks the password; the game stores and logs no
+ *   password. The save is backed up to a private Cloud Save entry. Sign in with Google stays in the "Planned" box:
+ *   the owner said on 2 December not to add it (the game's switch is on; his word decides).
+ * - Gems also buy packs of coins (section 8); coins are never sold for money. The play-data list is section 9's.
+ * - From 1.0.2: the shop sells three gem packs and the Coin Doubler (App Store / Google Play); the purchase (product,
+ *   price, currency) is a play-data event after consent. Deleting the account also removes the name service's record,
+ *   the cloud backup and the sign-in links, and asks Apple to revoke the game's access.
  * Unity's role, from the owner's Unity Developer Data settings (25 November 2026): see "Unity's own use of the data".
  * If the game changes what it sends, update both languages, the account deletion page, the KVKK entry and
  * POLICY_EFFECTIVE.
  */
 
 const PAGE_PATH = "/sledlings/privacy";
-const POLICY_EFFECTIVE = "2026-11-28";
+/* Publish on the day 1.0.2 is submitted: set this, the two shown dates and the "Changes" entry to that day. */
+const POLICY_EFFECTIVE = "2026-12-03";
 
 const LINKS = {
   unity: "https://unity.com/legal/game-player-and-app-user-privacy-policy",
@@ -54,20 +84,22 @@ const LINKS = {
 const mail = <a href={`mailto:${CONTACT_EMAIL}?subject=Sledlings%20privacy`}>{CONTACT_EMAIL}</a>;
 
 /* In-game paths and labels, as the game shows them (in English: the game is English only). */
-const CHOICES_PATH = "Settings › Services › Privacy & data › Manage privacy choices";
-const TRACKING_PATH = "Settings › Services › Privacy & data › Tracking settings";
-const ASK_PATH = "Settings › Services › Privacy & data › Ask to delete my play data";
-const DELETE_PATH = "Settings › Services › Privacy & data › Delete account";
+const CHOICES_PATH = "Settings › Services › Manage privacy choices";
+const TRACKING_PATH = "Settings › Services › Tracking settings";
+const ASK_PATH = "Settings › Services › Ask to delete my play data";
+const DELETE_PATH = "Settings › Services › Delete account";
+const KEEP_PATH = "Settings › Services › Keep your account";
+const RESTORE_PATH = "Settings › Services";
 
 const COPY: Record<LegalLang, LegalCopy> = {
   en: {
     metaTitle: "Privacy Policy · Sledlings: Kart Rush",
     metaDescription:
-      "What Sledlings: Kart Rush does with data: an anonymous account for online play, play data in Google Analytics for Firebase, optional rewarded video ads from Google AdMob, measurement of our ads by Meta, crash reports, and your choices.",
+      "What Sledlings: Kart Rush does with data: an anonymous account for online play, names, an optional backup of your progress, purchases, play data in Google Analytics for Firebase, optional rewarded video ads from Google AdMob, measurement of our ads by Meta, crash reports, and your choices.",
     title: "Privacy Policy",
     meta: (
       <>
-        Sledlings: Kart Rush · Effective date: <time dateTime={POLICY_EFFECTIVE}>28 November 2026</time>
+        Sledlings: Kart Rush · Effective date: <time dateTime={POLICY_EFFECTIVE}>3 December 2026</time>
       </>
     ),
     intro: (
@@ -80,11 +112,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summaryLabel: "In short",
     summary: [
       "You can play alone without an account. Your progress, settings and choices stay on your device.",
-      "Online play needs no sign-up: the game asks once, then Unity creates an anonymous account for you. Other players see your name, made of two words from a list, and your rider, vehicle and costume. In Online Race you meet players you do not know, and you can block, mute or report any of them. There is no chat.",
+      "Online play needs no sign-up: the game asks once, then Unity creates an anonymous account for you. Other players see your name and your rider, vehicle and costume. The game gives you a name of two words from a list; you can keep it or type one of your own, which is checked before it is saved. In Online Race you meet players you do not know, and you can block, mute or report any of them. There is no chat.",
+      `If you want to keep your progress on a new phone, you can save it to an account: ${joinList(savingWays("ios", "en", USERNAME_OWN), "en")} (on Android, from version 1.0.2: ${joinList(savingWays("android", "en", USERNAME_ANY), "en")}). This is optional.`,
       "Play data about how the game is played goes to Google Analytics for Firebase. Where the law asks for it, the game asks you first; elsewhere it is on until you turn it off. It is never used to show or target ads.",
       "The only ad is a video you choose to watch after a race, from Google AdMob. On iPhone and iPad, Apple’s tracking prompt asks you before an ad can use your advertising identifier.",
       "Meta receives the game’s install, and on iPhone and iPad its sessions, to measure our own ads on Facebook and Instagram, only where allowed.",
-      "Crash reports go to Unity. Nothing is sold in the game.",
+      "Crash reports go to Unity. The shop sells gem packs and a Coin Doubler. Apple or Google takes the payment; we never see your card details.",
       <>
         Change your choices at <strong>{CHOICES_PATH}</strong>. Delete your account at <strong>{DELETE_PATH}</strong>{" "}
         or by email: see <Link href="/sledlings/delete-account">how to delete your account</Link>.
@@ -109,9 +142,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             You can play without an account. Your progress, your settings and your privacy choices are kept on your
-            device. Playing alone sends nothing to the online services described below. Play data, the optional ad
-            video and crash reports work in single-player races too, each under its own choice, as described in the
-            sections that follow.
+            device. Playing alone sends nothing to the online services described below, unless you have saved your
+            progress to an account: then your progress is also backed up online (see{" "}
+            <a href="#account">saving your progress to an account</a>). Play data, the optional ad video and crash
+            reports work in single-player races too, each under its own choice, as described in the sections that
+            follow.
           </p>
         ),
       },
@@ -124,15 +159,26 @@ const COPY: Record<LegalLang, LegalCopy> = {
               Online play starts the first time you press <strong>Online Race</strong> or <strong>Friends</strong>, or
               open an invite. The game first asks <strong>Play online</strong>: going online creates an anonymous
               account, and other players can see your name, rider and vehicle. When you continue, Unity Authentication
-              creates an anonymous player account for you, identified by a player ID. You do not give a name, email
-              address or password. After that, the game signs in to this account in the background, until you delete
-              it. With the account, these are kept with Unity:
+              creates an anonymous player account for you, identified by a player ID. You do not give an email address
+              or a password. After that, the game signs in to this account in the background, until you delete it.
+              With the account, these are kept with Unity:
             </p>
             <ul>
               <li>
-                <strong>Your name</strong>: two words from a fixed list, such as “Swift Otter”. You cannot type a name
-                of your own. Unity adds a few digits to it, and the name with its digits is your{" "}
-                <strong>friend code</strong>, which you can give to others so they can add you.
+                <p>
+                  <strong>Your name.</strong> The game gives you a name of two words from a fixed list, such as
+                  “Swift Otter”. You can keep it, or type a name of your own: one word, the letters A to Z, 3 to 12
+                  letters. Before a typed name is saved, our name service checks it and refuses names that are
+                  offensive or that pretend to be staff. Unity adds a few digits to your name, and the name with its
+                  digits is your <strong>friend code</strong>; the digits change when you change your name. The first
+                  name you choose is free. Changing it again costs 50 gems, and after a paid change you wait seven days
+                  before the next one.
+                </p>
+                <p>
+                  With your account, the name service keeps the name it last approved, whether you have chosen a name
+                  yet, when you may change it next, the receipt of your last change, and whether we reset your name.
+                  You can read this record from your own account; other players cannot.
+                </p>
               </li>
               <li>
                 <strong>A public profile</strong> in Unity Cloud Save: your player ID, your name, and the rider,
@@ -153,7 +199,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </ul>
             <p>
               As with any online service, Unity’s services see your device’s IP address and may work out an
-              approximate location from it. Your single-player progress is not saved online; it stays on your device.
+              approximate location from it. Your single-player progress is not saved online unless you save it to an
+              account (see <a href="#account">below</a>); otherwise it stays on your device.
             </p>
             <p>
               <strong>Version check.</strong> When you go online, the game first reads a small file from this website
@@ -179,13 +226,51 @@ const COPY: Record<LegalLang, LegalCopy> = {
               Tap a player in a race or a room, in your friends list or in the list of players you raced with to{" "}
               <strong>Block</strong>, <strong>Mute</strong> or <strong>Report</strong> them. A room’s host can also
               remove a player from that room. <strong>Report</strong> asks you for a reason, blocks and mutes the
-              player at once, and opens an email to us in your own mail app, with both players’ IDs, the reason and
-              the app version. Nothing is sent until you send that email; we then also receive your email address, and
-              use it only to handle the report.
+              player at once, and opens an email to us in your own mail app, with the reported player’s name and friend
+              code, both players’ IDs, the reason and the app version. The reasons are <strong>Offensive name</strong>,{" "}
+              <strong>Harassment</strong>, <strong>Cheating</strong> and <strong>Other conduct</strong>. Nothing is
+              sent until you send that email; we then also receive your email address, and use it only to handle the
+              report.
             </p>
             <p>
-              There is no chat. Players cannot send typed text to each other: names come from a fixed list, and the
-              only messages are four fixed phrases and a set of stickers.
+              If a reported name breaks the <Link href="/sledlings/terms#online">rules for names</Link>, we replace it
+              with a random name from the list, and that player is told the next time they open the game. We aim to
+              act on a report within one day.
+            </p>
+            <p>
+              There is no chat. Players cannot send typed text to each other. The only thing a player types that others
+              see is their name, which is checked before it is saved. Messages are fixed phrases and emotes.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "account",
+        title: "Saving your progress to an account (optional)",
+        body: (
+          <>
+            <p>
+              In <strong>{KEEP_PATH}</strong> you can save your online account in one or more ways: on iPhone and iPad{" "}
+              {joinList(savingWays("ios", "en", USERNAME_WITH), "en")}; on Android, from version 1.0.2,{" "}
+              {joinList(savingWays("android", "en", USERNAME_WITH), "en")}. Nothing in the game needs it. For{" "}
+              {joinList(providerWays("en"), "en", "and")} we keep the provider’s identifier for your account, so that
+              you can get back to it on a new device. The game asks Apple for no name and no email address, and it reads
+              no {joinList(profileWays("en"), "en")} profile.
+            </p>
+            {SIGN_IN.username && (
+              <p>
+                <strong>A username and password.</strong> You choose a username (3 to 20 characters) and a password.
+                Unity keeps the username with your account and checks your password when you sign in. The game does not
+                store your password on your device or in its own records, and it is not written to any log or analytics
+                event. Your username is private: other players never see it, and it is not your name in the game. A
+                forgotten password cannot be reset, so the game asks you to add another way as well. A username cannot
+                be removed from an account; deleting the account deletes it.
+              </p>
+            )}
+            <p>
+              Your progress is then backed up to Unity Cloud Save: medals, times, coins and gems, owned items, your
+              outfit, quests and the Coin Doubler. There is one backup per account, and only your own account can read
+              it. If the progress on your device and the backup differ, the game asks you which to keep.
             </p>
           </>
         ),
@@ -205,21 +290,39 @@ const COPY: Record<LegalLang, LegalCopy> = {
               codes, room codes, player account IDs or typed text. They are:
             </p>
             <ul>
-              <li>the game starting, with its load time and how far you have got;</li>
-              <li>the tutorial: starting it, its tips and finishing it;</li>
               <li>
-                races started and finished, with the course, the kind of race, your place and time, the rider and
-                vehicle, flips, and how smoothly the game ran;
+                the game starting, how long that took and how smoothly it ran, including a warning that the phone ran
+                low on memory;
               </li>
-              <li>progress milestones, such as medals and finished worlds;</li>
-              <li>settings you change and screens you open;</li>
-              <li>coins you earn and spend, and on what;</li>
+              <li>the tutorial and your first steps;</li>
               <li>
-                the offer to double a race’s coins with a video: whether it could be offered, whether it was shown and
-                tapped, and the coins it paid;
+                races started and finished: the course, the kind of race, your place and time, rider and vehicle, flips,
+                falls and items, and how smoothly the game ran;
               </li>
-              <li>online steps, such as creating or joining a room, and how well the connection worked.</li>
+              <li>progress on the road and milestones;</li>
+              <li>settings you change and pages you open, including which tab of the shop;</li>
+              <li>
+                coins and gems you earn and spend, what you could not afford, and the steps of a purchase (opened,
+                completed, cancelled or failed), never your payment details;
+              </li>
+              <li>costume pieces you try, buy and wear;</li>
+              <li>the rewarded video offer and whether the video played;</li>
+              <li>
+                online steps: how long finding a race took, rooms opened and joined and by which way (a code, an
+                invite, your friends list), and whether the connection held;
+              </li>
+              <li>
+                friends: a request sent, a friend added, an invite, a block, and the reason chosen for a report (never
+                who);
+              </li>
+              <li>your name: whether a name you typed was accepted (never the name itself);</li>
+              <li>saving your account: which way you chose and whether it worked (never the account).</li>
             </ul>
+            <p>
+              Google Analytics also keeps a few facts about your game with these events, such as how far you have got
+              on the road, whether you have bought something, whether your account is saved and which way you hold your
+              phone.
+            </p>
             <p>
               With these events, Google Analytics uses an app-instance ID, a random ID created for the game on your
               device; on iPhone and iPad also the identifier for vendor (IDFV); and on Android, while our campaigns may
@@ -340,13 +443,18 @@ const COPY: Record<LegalLang, LegalCopy> = {
       },
       {
         id: "purchases",
-        title: "If the game offers purchases",
+        title: "Purchases",
         body: (
           <p>
-            This version sells nothing. If a later version offers purchases, the payment is made to Apple or Google,
-            who handle the card and the receipt. We then receive a record that a purchase was made (what, when and a
-            transaction ID) and keep it with your account, so that what you bought can be restored. No card details
-            reach us. We will update this policy before that happens.
+            The shop sells three packs of gems and a Coin Doubler. Gems buy costume pieces and packs of coins. Nothing
+            you buy is random.
+            The payment is made to Apple or Google, who handle your card and the receipt; no card details reach us. The
+            game receives the store’s result of the purchase and keeps a one-way ID of each delivered purchase, so that
+            it is not credited twice. Your balances and what you bought are kept in your save on your device and, if
+            you saved your progress to an account, in its cloud backup, so they can be restored. Where you agreed to
+            play data, the purchase (which product, its price and the currency) is also recorded in Google Analytics
+            for Firebase, and may be used to measure our own campaigns under the same rules as play data.{" "}
+            <strong>Restore purchases</strong> is in <strong>{RESTORE_PATH}</strong> and in the Shop.
           </p>
         ),
       },
@@ -362,15 +470,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <strong>Linking a sign-in you already have</strong>: Sign in with Apple, Google, Game Center or Google
-                Play Games. The game would receive an identifier for you from that provider, never your password.
-                Linking will be optional. There is no sign-in with an email address.
-              </li>
-              <li>
-                <strong>A private cloud backup of your progress</strong> for players who link a sign-in: one backup
-                per account, kept with Unity, so you can restore your progress on another device. Other players will
-                not be able to read it. If the progress on your device and the backup differ, the game will ask you
-                which one to keep.
+                <strong>More ways to save your account</strong>:{" "}
+                {joinList(["Sign in with Google", ...(SIGN_IN.gameCenter ? [] : ["Game Center"])], "en", "and")},
+                beside the ways described under <a href="#account">saving your progress to an account</a>. The game
+                would receive an identifier for you from that provider, never your password. It will be optional. There
+                is no sign-in with an email address.
               </li>
             </ul>
           </div>
@@ -383,15 +487,18 @@ const COPY: Record<LegalLang, LegalCopy> = {
           <>
             <ul>
               <li>
-                <strong>Unity Technologies</strong> runs the online features (the player account, friends, rooms and
-                Cloud Save) and Unity Diagnostics. For these services Unity handles data on our behalf, as our
-                processor. See the <a href={LINKS.unity}>Unity privacy policy for game players</a>.
+                <strong>Unity Technologies</strong> runs the online features (the player account, friends, rooms, Cloud
+                Save, the name check,{SIGN_IN.username ? " the username and the password check," : ""} and the cloud
+                backup of progress for saved accounts) and Unity Diagnostics. For
+                these services Unity handles data on our behalf, as our processor. See the{" "}
+                <a href={LINKS.unity}>Unity privacy policy for game players</a>.
               </li>
               <li>
                 <strong>Google</strong> runs Google Analytics for Firebase, which receives the play data; for it, Google
                 handles the data on our behalf, as our processor. Google also runs AdMob, which shows the ads, its
                 consent form, and Google Ads, with which we measure our campaigns; for these, Google uses data under its
-                own terms. Google also runs Google Play. See the <a href={LINKS.google}>Google Privacy Policy</a> and{" "}
+                own terms. Google also runs Google Play and, on Android from version 1.0.2, Google Play Games sign-in and
+                payments on Google Play. See the <a href={LINKS.google}>Google Privacy Policy</a> and{" "}
                 <a href={LINKS.googlePartners}>how Google uses information from apps that use its services</a>.
               </li>
               <li>
@@ -399,8 +506,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 the <a href={LINKS.meta}>Meta Privacy Policy</a>.
               </li>
               <li>
-                <strong>Apple</strong> runs the App Store, the tracking prompt and its own install measurement. See
-                the <a href={LINKS.apple}>Apple Privacy Policy</a>.
+                <strong>Apple</strong> runs the App Store and its payments, Sign in with Apple,
+                {SIGN_IN.gameCenter ? " Game Center," : ""} the tracking prompt and its own install measurement. See the{" "}
+                <a href={LINKS.apple}>Apple Privacy Policy</a>.
               </li>
             </ul>
             <p>Each of them handles data under its own privacy policy.</p>
@@ -426,8 +534,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
           <>
             <ul>
               <li>
-                Online data, including your public profile and the results of your races in rooms, is kept for as long
-                as your player account exists.
+                Online data, including your public profile, the results of your races in rooms, the name service’s
+                record and the cloud backup of your progress, is kept for as long as your player account exists.
               </li>
               <li>Play data is kept by Google for 14 months.</li>
               <li>Crash reports are kept for 90 days.</li>
@@ -439,14 +547,20 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </ul>
             <p>
               To delete your account, open <strong>{DELETE_PATH}</strong> in the game, or email us. This removes your
-              anonymous player account, your public profile and the race results kept with it, and your friends list
-              with its requests and blocks. It also turns play data off on your device and resets its ID, and play data
-              then stays off on that device, wherever you are, until you turn it on again: at{" "}
-              <strong>{CHOICES_PATH}</strong>, or, where Google’s consent form is used, by changing your answer for play
-              data there from no to yes. Opening the form and leaving your earlier answer as it was keeps it off. Your
-              choices for ads and Meta stay as they are.
-              Your single-player progress on the device stays. The steps are on the{" "}
+              player account, your public profile with your name, the record the name service keeps for you, the race
+              results kept with your profile, your friends list with its requests and blocks, the cloud backup of your
+              progress, and the ways you saved your account ({savingWays("all", "en", USERNAME_YOURS).join(", ")}). If
+              your account was saved with Sign in with Apple, the game also asks Apple to revoke the game’s access to your Apple account; if that cannot
+              be completed, the game tells you how to remove it in iOS Settings. Progress on your device stays there
+              until you delete the game. Deleting your account does not refund purchases. The steps are on the{" "}
               <Link href="/sledlings/delete-account">account deletion page</Link>.
+            </p>
+            <p>
+              Deleting your account also turns play data off on your device and resets its ID, and play data then stays
+              off on that device, wherever you are, until you turn it on again: at <strong>{CHOICES_PATH}</strong>, or,
+              where Google’s consent form is used, by changing your answer for play data there from no to yes. Opening
+              the form and leaving your earlier answer as it was keeps it off. Your choices for ads and Meta stay as
+              they are.
             </p>
             <p>
               <strong>Play data Google already received</strong> is not linked to your name or player account: we can
@@ -485,9 +599,18 @@ const COPY: Record<LegalLang, LegalCopy> = {
         id: "changes",
         title: "Changes",
         body: (
-          <p>
-            If the game changes what it does with data, we will update this page and its effective date first.
-          </p>
+          <>
+            <p>
+              If the game changes what it does with data, we will update this page and its effective date first.
+            </p>
+            <ul>
+              <li>
+                <time dateTime={POLICY_EFFECTIVE}>3 December 2026</time>, version 1.0.2: purchases in the shop, saving
+                progress to an account, names you can type, more detail on play data, and what deleting the account
+                removes.
+              </li>
+            </ul>
+          </>
         ),
       },
     ],
@@ -495,12 +618,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
   tr: {
     metaTitle: "Gizlilik Politikası · Sledlings: Kart Rush",
     metaDescription:
-      "Sledlings: Kart Rush verilerle ne yapar: çevrim içi oyun için anonim bir hesap, Google Analytics for Firebase’teki oyun verileri, Google AdMob’dan isteğe bağlı ödüllü video reklamlar, reklamlarımızın Meta ile ölçülmesi, çökme raporları ve seçimleriniz.",
+      "Sledlings: Kart Rush verilerle ne yapar: çevrim içi oyun için anonim bir hesap, adlar, ilerlemenizin isteğe bağlı yedeği, satın almalar, Google Analytics for Firebase’teki oyun verileri, Google AdMob’dan isteğe bağlı ödüllü video reklamlar, reklamlarımızın Meta ile ölçülmesi, çökme raporları ve seçimleriniz.",
     title: "Gizlilik Politikası",
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Yürürlük tarihi:{" "}
-        <time dateTime={POLICY_EFFECTIVE}>28 Kasım 2026</time>
+        <time dateTime={POLICY_EFFECTIVE}>3 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -514,11 +637,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summaryLabel: "Kısaca",
     summary: [
       "Hesap olmadan tek başınıza oynayabilirsiniz. İlerlemeniz, ayarlarınız ve seçimleriniz cihazınızda kalır.",
-      "Çevrim içi oyun için kayıt gerekmez: oyun bir kez sorar, sonra Unity sizin için anonim bir hesap oluşturur. Diğer oyuncular listeden seçilen iki kelimelik adınızı, karakterinizi, aracınızı ve kostümünüzü görür. Online Race’te tanımadığınız oyuncularla karşılaşırsınız; herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Sohbet yoktur.",
+      "Çevrim içi oyun için kayıt gerekmez: oyun bir kez sorar, sonra Unity sizin için anonim bir hesap oluşturur. Diğer oyuncular adınızı, karakterinizi, aracınızı ve kostümünüzü görür. Oyun size bir listeden iki kelimelik bir ad verir; bu adı tutabilir ya da kendiniz bir ad yazabilirsiniz; yazdığınız ad kaydedilmeden önce denetlenir. Online Race’te tanımadığınız oyuncularla karşılaşırsınız; herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Sohbet yoktur.",
+      `İlerlemenizi yeni bir telefonda da sürdürmek isterseniz onu bir hesaba kaydedebilirsiniz: ${joinList(savingWays("ios", "tr", USERNAME_OWN), "tr")} (Android’de 1.0.2 sürümünden itibaren: ${joinList(savingWays("android", "tr", USERNAME_ANY), "tr")}). Bu isteğe bağlıdır.`,
       "Oyunun nasıl oynandığına dair oyun verileri Google Analytics for Firebase’e gider. Yasanın gerektirdiği yerlerde oyun önce size sorar; diğer yerlerde siz kapatana kadar açıktır. Size reklam göstermek veya reklam hedeflemek için asla kullanılmaz.",
       "Tek reklam, bir yarıştan sonra izlemeyi sizin seçtiğiniz, Google AdMob’dan gelen bir videodur. iPhone ve iPad’de bir reklamın reklam tanımlayıcınızı kullanabilmesi için önce Apple’ın izleme sorusu size sorulur.",
       "Meta, kendi reklamlarımızı Facebook ve Instagram’da ölçmek için oyunun kurulumunu, iPhone ve iPad’de ayrıca oturumlarını, yalnızca izin verilen yerlerde alır.",
-      "Çökme raporları Unity’ye gider. Oyunda hiçbir şey satılmaz.",
+      "Çökme raporları Unity’ye gider. Mağaza mücevher (gem) paketleri ve bir Coin Doubler satar. Ödemeyi Apple veya Google alır; kart bilgilerinizi hiçbir zaman görmeyiz.",
       <>
         Seçimlerinizi <strong lang="en">{CHOICES_PATH}</strong> yolundan değiştirin. Hesabınızı{" "}
         <strong lang="en">{DELETE_PATH}</strong> yolundan veya e-postayla silebilirsiniz: bkz.{" "}
@@ -544,9 +668,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             Hesap olmadan oynayabilirsiniz. İlerlemeniz, ayarlarınız ve gizlilik seçimleriniz cihazınızda saklanır.
-            Tek başınıza oynamak, aşağıda anlatılan çevrim içi hizmetlere hiçbir şey göndermez. Oyun verileri, isteğe
-            bağlı reklam videosu ve çökme raporları tek oyunculu yarışlarda da, her biri kendi seçimine bağlı olarak,
-            sonraki bölümlerde anlatıldığı gibi çalışır.
+            Tek başınıza oynamak, aşağıda anlatılan çevrim içi hizmetlere hiçbir şey göndermez; ancak ilerlemenizi bir
+            hesaba kaydettiyseniz ilerlemeniz çevrim içi olarak da yedeklenir (bkz.{" "}
+            <a href="#account">ilerlemenizi bir hesaba kaydetmek</a>). Oyun verileri, isteğe bağlı reklam videosu ve
+            çökme raporları tek oyunculu yarışlarda da, her biri kendi seçimine bağlı olarak, sonraki bölümlerde
+            anlatıldığı gibi çalışır.
           </p>
         ),
       },
@@ -560,14 +686,25 @@ const COPY: Record<LegalLang, LegalCopy> = {
               ilk bastığınızda ya da bir davet açtığınızda başlar. Oyun önce <strong lang="en">Play online</strong>{" "}
               diye sorar: çevrim içi olmak anonim bir hesap oluşturur ve diğer oyuncular adınızı, karakterinizi ve
               aracınızı görebilir. Devam ettiğinizde Unity Authentication sizin için bir oyuncu kimliğiyle tanınan
-              anonim bir oyuncu hesabı oluşturur. Ad, e-posta adresi veya şifre vermezsiniz. Bundan sonra oyun, siz
-              hesabı silene kadar bu hesaba arka planda bağlanır. Hesapla birlikte şunlar Unity’de tutulur:
+              anonim bir oyuncu hesabı oluşturur. E-posta adresi veya şifre vermezsiniz. Bundan sonra oyun, siz hesabı
+              silene kadar bu hesaba arka planda bağlanır. Hesapla birlikte şunlar Unity’de tutulur:
             </p>
             <ul>
               <li>
-                <strong>Adınız:</strong> sabit bir listeden iki kelime, örneğin <span lang="en">“Swift Otter”</span>.
-                Kendiniz bir ad yazamazsınız. Unity buna birkaç rakam ekler; rakamlarıyla birlikte bu ad, başkalarının
-                sizi eklemesi için verebileceğiniz <strong>arkadaş kodunuzdur</strong>.
+                <p>
+                  <strong>Adınız.</strong> Oyun size sabit bir listeden iki kelimelik bir ad verir, örneğin{" "}
+                  <span lang="en">“Swift Otter”</span>. Bu adı tutabilir ya da kendiniz bir ad yazabilirsiniz: tek
+                  kelime, A’dan Z’ye harfler, 3 ile 12 harf arası. Yazdığınız ad kaydedilmeden önce ad hizmetimiz onu
+                  denetler; saldırgan olan veya oyunun ekibinden biri gibi görünmeye çalışan adları reddeder. Unity
+                  adınıza birkaç rakam ekler; rakamlarıyla birlikte bu ad <strong>arkadaş kodunuzdur</strong>. Adınızı
+                  değiştirdiğinizde rakamlar da değişir. Seçtiğiniz ilk ad ücretsizdir. Sonra adınızı değiştirmek 50
+                  mücevhere mal olur ve ücretli bir değişiklikten sonra bir sonrakini yapmak için yedi gün beklersiniz.
+                </p>
+                <p>
+                  Ad hizmeti, hesabınızla birlikte en son onayladığı adı, henüz bir ad seçip seçmediğinizi, adınızı bir
+                  sonraki ne zaman değiştirebileceğinizi, son değişikliğinizin makbuzunu ve adınızı sıfırlayıp
+                  sıfırlamadığımızı tutar. Bu kaydı kendi hesabınızdan okuyabilirsiniz; diğer oyuncular okuyamaz.
+                </p>
               </li>
               <li>
                 <strong>Unity Cloud Save’de herkese açık bir profil:</strong> oyuncu kimliğiniz, adınız ve yarıştığınız
@@ -590,7 +727,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </ul>
             <p>
               Her çevrim içi hizmette olduğu gibi Unity’nin hizmetleri cihazınızın IP adresini görür ve buradan yaklaşık
-              bir konum çıkarabilir. Tek oyunculu ilerlemeniz çevrim içi kaydedilmez; cihazınızda kalır.
+              bir konum çıkarabilir. Tek oyunculu ilerlemeniz, onu bir hesaba kaydetmediğiniz sürece (bkz.{" "}
+              <a href="#account">aşağısı</a>) çevrim içi kaydedilmez; cihazınızda kalır.
             </p>
             <p>
               <strong>Sürüm kontrolü.</strong> Çevrim içi olduğunuzda oyun, sürümünün hâlâ çevrim içi yarışabildiğini
@@ -617,14 +755,53 @@ const COPY: Record<LegalLang, LegalCopy> = {
               dokunarak onu <strong lang="en">Block</strong> (engelle), <strong lang="en">Mute</strong> (sessize al)
               veya <strong lang="en">Report</strong> (bildir) seçenekleriyle yönetebilirsiniz. Oda sahibi bir oyuncuyu o
               odadan da çıkarabilir. <strong lang="en">Report</strong> sizden bir neden ister, oyuncuyu hemen engeller ve
-              sessize alır, ardından kendi e-posta uygulamanızda bize gönderilecek bir e-posta açar; içinde iki
-              oyuncunun kimliği, neden ve uygulama sürümü bulunur. Siz bu e-postayı gönderene kadar hiçbir şey
-              gönderilmez; gönderdiğinizde e-posta adresinizi de alırız ve onu yalnızca bildirimi ele almak için
-              kullanırız.
+              sessize alır, ardından kendi e-posta uygulamanızda bize gönderilecek bir e-posta açar; içinde bildirilen
+              oyuncunun adı ve arkadaş kodu, iki oyuncunun kimliği, neden ve uygulama sürümü bulunur. Nedenler{" "}
+              <strong lang="en">Offensive name</strong> (saldırgan ad), <strong lang="en">Harassment</strong> (taciz),{" "}
+              <strong lang="en">Cheating</strong> (hile) ve <strong lang="en">Other conduct</strong> (diğer
+              davranışlar) seçenekleridir. Siz bu e-postayı gönderene kadar hiçbir şey gönderilmez; gönderdiğinizde
+              e-posta adresinizi de alırız ve onu yalnızca bildirimi ele almak için kullanırız.
             </p>
             <p>
-              Sohbet yoktur. Oyuncular birbirine yazılı metin gönderemez: adlar sabit bir listeden gelir, gönderilebilen
-              tek mesajlar dört hazır ifade ve bir dizi çıkartmadır.
+              Bildirilen bir ad <Link href="/sledlings/terms?lang=tr#online">adlarla ilgili kurallara</Link> aykırıysa
+              onu listeden rastgele bir adla değiştiririz; o oyuncuya bu, oyunu bir sonraki açışında bildirilir.
+              Bildirimleri bir gün içinde ele almayı hedefliyoruz.
+            </p>
+            <p>
+              Sohbet yoktur. Oyuncular birbirine yazılı metin gönderemez. Bir oyuncunun yazıp başkalarının gördüğü tek
+              şey, kaydedilmeden önce denetlenen adıdır. Mesajlar hazır ifadelerden ve <span lang="en">emote</span>’lardan
+              (animasyonlu tepkiler) oluşur.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "account",
+        title: "İlerlemenizi bir hesaba kaydetmek (isteğe bağlı)",
+        body: (
+          <>
+            <p>
+              <strong lang="en">{KEEP_PATH}</strong> yolundan çevrim içi hesabınızı bir veya daha fazla yolla
+              kaydedebilirsiniz: iPhone ve iPad’de {joinList(savingWays("ios", "tr", USERNAME_WITH), "tr")}; Android’de
+              1.0.2 sürümünden itibaren {joinList(savingWays("android", "tr", USERNAME_WITH), "tr")}. Oyunda hiçbir şey
+              bunu gerektirmez. {joinList(providerWays("tr"), "tr", "and")} için, yeni bir cihazda hesabınıza geri
+              dönebilmeniz amacıyla sağlayıcının hesabınız için verdiği tanımlayıcıyı saklarız. Oyun Apple’dan ad veya
+              e-posta adresi istemez ve hiçbir {joinList(profileWays("tr"), "tr")} profilini okumaz.
+            </p>
+            {SIGN_IN.username && (
+              <p>
+                <strong>Kullanıcı adı ve şifre.</strong> Bir kullanıcı adı (3 ile 20 karakter arası) ve bir şifre
+                seçersiniz. Unity kullanıcı adını hesabınızla birlikte saklar ve giriş yaptığınızda şifrenizi denetler.
+                Oyun şifrenizi ne cihazınızda ne de kendi kayıtlarında saklar; şifre hiçbir günlüğe veya analitik olaya
+                yazılmaz. Kullanıcı adınız gizlidir: diğer oyuncular onu asla görmez ve oyundaki adınız değildir.
+                Unutulan bir şifre sıfırlanamaz; bu yüzden oyun sizden başka bir yol da eklemenizi ister. Kullanıcı adı
+                bir hesaptan kaldırılamaz; hesabı silmek onu da siler.
+              </p>
+            )}
+            <p>
+              Bundan sonra ilerlemeniz Unity Cloud Save’e yedeklenir: madalyalar, süreler, jetonlar ve mücevherler, sahip
+              olduğunuz öğeler, kıyafetiniz, görevler ve Coin Doubler. Hesap başına bir yedek vardır ve onu yalnızca kendi
+              hesabınız okuyabilir. Cihazınızdaki ilerleme ile yedek farklıysa oyun hangisini tutacağınızı sorar.
             </p>
           </>
         ),
@@ -645,21 +822,39 @@ const COPY: Record<LegalLang, LegalCopy> = {
               şunlardır:
             </p>
             <ul>
-              <li>oyunun açılışı; yüklenme süresi ve oyunda ne kadar ilerlediğinizle;</li>
-              <li>eğitim: başlaması, ipuçları ve bitmesi;</li>
               <li>
-                başlatılan ve bitirilen yarışlar; parkur, yarış türü, sıranız ve süreniz, karakter ve araç, taklalar ve
-                oyunun ne kadar akıcı çalıştığı;
+                oyunun açılışı, ne kadar sürdüğü ve ne kadar akıcı çalıştığı; telefonun belleğinin azaldığına dair bir
+                uyarı da dahil;
               </li>
-              <li>madalyalar ve bitirilen dünyalar gibi ilerleme aşamaları;</li>
-              <li>değiştirdiğiniz ayarlar ve açtığınız ekranlar;</li>
-              <li>kazandığınız ve harcadığınız jetonlar ve neye harcadığınız;</li>
+              <li>eğitim ve ilk adımlarınız;</li>
               <li>
-                bir yarışın jetonlarını video ile ikiye katlama teklifi: teklifin sunulabilip sunulamadığı, gösterilip
-                gösterilmediği, dokunulup dokunulmadığı ve kazandırdığı jetonlar;
+                başlatılan ve bitirilen yarışlar: parkur, yarış türü, sıranız ve süreniz, karakter ve araç, taklalar,
+                düşüşler ve öğeler ve oyunun ne kadar akıcı çalıştığı;
               </li>
-              <li>oda açmak veya bir odaya katılmak gibi çevrim içi adımlar ve bağlantının ne kadar iyi çalıştığı.</li>
+              <li>yoldaki ilerlemeniz ve ilerleme aşamaları;</li>
+              <li>değiştirdiğiniz ayarlar ve açtığınız sayfalar, mağazanın hangi sekmesi dahil;</li>
+              <li>
+                kazandığınız ve harcadığınız jetonlar ve mücevherler, almaya gücünüzün yetmediği şeyler ve bir satın
+                almanın adımları (açıldı, tamamlandı, iptal edildi veya başarısız oldu); ödeme bilgileriniz asla;
+              </li>
+              <li>denediğiniz, satın aldığınız ve giydiğiniz kostüm parçaları;</li>
+              <li>ödüllü video teklifi ve videonun oynayıp oynamadığı;</li>
+              <li>
+                çevrim içi adımlar: bir yarış bulmanın ne kadar sürdüğü, açılan ve katılınan odalar ve hangi yolla
+                katıldığınız (kod, davet, arkadaş listeniz) ve bağlantının sürüp sürmediği;
+              </li>
+              <li>
+                arkadaşlar: gönderilen bir istek, eklenen bir arkadaş, bir davet, bir engelleme ve bir bildirim için
+                seçilen neden (kimin bildirildiği asla);
+              </li>
+              <li>adınız: yazdığınız bir adın kabul edilip edilmediği (adın kendisi asla);</li>
+              <li>hesabınızı kaydetmek: hangi yolu seçtiğiniz ve işe yarayıp yaramadığı (hesabın kendisi asla).</li>
             </ul>
+            <p>
+              Google Analytics bu olaylarla birlikte oyununuzla ilgili birkaç bilgiyi de tutar; örneğin yolda ne kadar
+              ilerlediğiniz, bir şey satın alıp almadığınız, hesabınızın kayıtlı olup olmadığı ve telefonunuzu hangi
+              yönde tuttuğunuz.
+            </p>
             <p>
               Google Analytics bu olaylarla birlikte, oyun için cihazınızda oluşturulan rastgele bir kimlik olan uygulama
               örneği kimliğini (<span lang="en">app-instance ID</span>); iPhone ve iPad’de ayrıca satıcı tanımlayıcısını
@@ -785,13 +980,19 @@ const COPY: Record<LegalLang, LegalCopy> = {
       },
       {
         id: "purchases",
-        title: "Oyun satın alma sunarsa",
+        title: "Satın almalar",
         body: (
           <p>
-            Bu sürüm hiçbir şey satmaz. İleriki bir sürüm satın alma sunarsa ödeme, kartı ve makbuzu yöneten Apple’a
-            veya Google’a yapılır. Biz bir satın alma yapıldığına dair bir kayıt (ne, ne zaman ve bir işlem kimliği)
-            alır ve aldıklarınızın geri yüklenebilmesi için hesabınızla birlikte saklarız. Kart bilgileri bize hiç
-            ulaşmaz. Bu olmadan önce bu politikayı güncelleriz.
+            Mağaza üç mücevher (<span lang="en">gem</span>) paketi ve bir <span lang="en">Coin Doubler</span> satar.
+            Mücevherlerle kostüm parçaları ve jeton paketleri alınır. Satın aldığınız hiçbir şey rastgele değildir. Ödeme, kartınızı ve
+            makbuzu yöneten Apple’a veya Google’a yapılır; kart bilgileri bize hiç ulaşmaz. Oyun, mağazadan satın
+            almanın sonucunu alır ve aynı satın almanın iki kez yüklenmemesi için teslim edilen her satın almanın tek
+            yönlü (geri çözülemeyen) bir kimliğini tutar. Bakiyeleriniz ve satın aldıklarınız cihazınızdaki kayıtta ve,
+            ilerlemenizi bir hesaba kaydettiyseniz, geri yüklenebilmeleri için o hesabın bulut yedeğinde tutulur. Oyun
+            verilerine izin verdiğiniz yerlerde satın alma (hangi ürün, fiyatı ve para birimi) Google Analytics for
+            Firebase’e de kaydedilir ve oyun verileriyle aynı kurallar altında kendi kampanyalarımızı ölçmek için
+            kullanılabilir. <strong lang="en">Restore purchases</strong> (satın almaları geri yükle){" "}
+            <strong lang="en">{RESTORE_PATH}</strong> yolunda ve mağazada (<span lang="en">Shop</span>) bulunur.
           </p>
         ),
       },
@@ -807,14 +1008,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <strong>Zaten kullandığınız bir girişi bağlamak:</strong> Apple ile Giriş Yap, Google, Game Center veya
-                Google Play Games. Oyun o sağlayıcıdan sizin için bir tanımlayıcı alacak, şifrenizi asla almayacak.
-                Bağlamak isteğe bağlı olacak. E-posta adresiyle giriş yoktur.
-              </li>
-              <li>
-                <strong>İlerlemenizin buluttaki özel yedeği:</strong> giriş bağlayan oyuncular için, hesap başına bir
-                yedek. Unity’de tutulacak ve ilerlemenizi başka bir cihazda geri yüklemenizi sağlayacak. Diğer oyuncular
-                okuyamayacak. Cihazınızdaki ilerleme ile yedek farklıysa oyun hangisini tutacağınızı soracak.
+                <strong>Hesabınızı kaydetmenin başka yolları:</strong>{" "}
+                <a href="#account">ilerlemenizi bir hesaba kaydetmek</a> bölümünde anlatılanların yanında{" "}
+                {joinList(["Google ile Giriş Yap", ...(SIGN_IN.gameCenter ? [] : ["Game Center"])], "tr", "and")}. Oyun o
+                sağlayıcıdan sizin için bir tanımlayıcı alacak, şifrenizi asla almayacak. İsteğe bağlı olacak. E-posta
+                adresiyle giriş yoktur.
               </li>
             </ul>
           </div>
@@ -827,15 +1025,18 @@ const COPY: Record<LegalLang, LegalCopy> = {
           <>
             <ul>
               <li>
-                <strong>Unity Technologies</strong> çevrim içi özellikleri (oyuncu hesabı, arkadaşlar, odalar ve Cloud
-                Save) ve Unity Diagnostics’i çalıştırır. Bu hizmetler için Unity verileri bizim adımıza, veri işleyen
-                olarak işler. Bkz. <a href={LINKS.unity}>Unity’nin oyunculara yönelik gizlilik politikası</a>.
+                <strong>Unity Technologies</strong> çevrim içi özellikleri (oyuncu hesabı, arkadaşlar, odalar, Cloud
+                Save, ad denetimi,{SIGN_IN.username ? " kullanıcı adı ve şifre denetimi," : ""} kaydedilen hesaplar için
+                ilerlemenin bulut yedeği) ve Unity Diagnostics’i çalıştırır. Bu
+                hizmetler için Unity verileri bizim adımıza, veri işleyen olarak işler. Bkz.{" "}
+                <a href={LINKS.unity}>Unity’nin oyunculara yönelik gizlilik politikası</a>.
               </li>
               <li>
                 <strong>Google</strong>, oyun verilerini alan Google Analytics for Firebase’i çalıştırır; bunun için
                 Google verileri bizim adımıza, veri işleyen olarak işler. Google ayrıca reklamları gösteren AdMob’u,
                 onun izin formunu ve kampanyalarımızı ölçtüğümüz Google Ads’i çalıştırır; bunlarda Google verileri kendi
-                şartlarına göre kullanır. Google, Google Play’i de çalıştırır. Bkz.{" "}
+                şartlarına göre kullanır. Google, Google Play’i ve Android’de 1.0.2 sürümünden itibaren Google Play Games
+                girişini ve Google Play’deki ödemeleri de çalıştırır. Bkz.{" "}
                 <a href={LINKS.google}>Google Gizlilik Politikası</a> ve{" "}
                 <a href={LINKS.googlePartners}>Google’ın, hizmetlerini kullanan uygulamalardan gelen bilgileri nasıl
                 kullandığı</a>.
@@ -845,7 +1046,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 Bkz. <a href={LINKS.meta}>Meta Gizlilik Politikası</a>.
               </li>
               <li>
-                <strong>Apple</strong> App Store’u, izleme sorusunu ve kendi kurulum ölçümünü çalıştırır. Bkz.{" "}
+                <strong>Apple</strong> App Store’u ve oradaki ödemeleri, Apple ile Giriş Yap’ı,
+                {SIGN_IN.gameCenter ? " Game Center’ı," : ""} izleme sorusunu ve kendi kurulum ölçümünü çalıştırır. Bkz.{" "}
                 <a href={LINKS.apple}>Apple Gizlilik Politikası</a>.
               </li>
             </ul>
@@ -872,8 +1074,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
           <>
             <ul>
               <li>
-                Herkese açık profiliniz ve odalardaki yarışlarınızın sonuçları dahil çevrim içi veriler, oyuncu hesabınız
-                var olduğu sürece saklanır.
+                Herkese açık profiliniz, odalardaki yarışlarınızın sonuçları, ad hizmetinin kaydı ve ilerlemenizin bulut
+                yedeği dahil çevrim içi veriler, oyuncu hesabınız var olduğu sürece saklanır.
               </li>
               <li>Oyun verileri Google tarafından 14 ay saklanır.</li>
               <li>Çökme raporları 90 gün saklanır.</li>
@@ -885,15 +1087,21 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </ul>
             <p>
               Hesabınızı silmek için oyunda <strong lang="en">{DELETE_PATH}</strong> yolunu açın ya da bize e-posta
-              gönderin. Bu, anonim oyuncu hesabınızı, herkese açık profilinizi ve onunla tutulan yarış sonuçlarını,
-              istekleri ve engellemeleriyle birlikte arkadaş listenizi kaldırır. Ayrıca cihazınızda oyun verilerini
-              kapatır ve kimliğini sıfırlar; oyun verileri bundan sonra, nerede olursanız olun, siz yeniden açana kadar
-              o cihazda kapalı kalır: <strong lang="en">{CHOICES_PATH}</strong> yolundan ya da Google’ın izin formunun
-              kullanıldığı yerlerde oradaki oyun verileri cevabınızı hayırdan evete çevirerek. Formu açıp önceki
-              cevabınızı olduğu gibi bırakmak oyun verilerini kapalı tutar. Reklam ve Meta seçimleriniz olduğu gibi
-              kalır. Cihazdaki tek
-              oyunculu ilerlemeniz kalır. Adımlar{" "}
-              <Link href="/sledlings/delete-account?lang=tr">hesap silme sayfasında</Link>.
+              gönderin. Bu; oyuncu hesabınızı, adınızla birlikte herkese açık profilinizi, ad hizmetinin sizin için
+              tuttuğu kaydı, profilinizle tutulan yarış sonuçlarını, istekleri ve engellemeleriyle birlikte arkadaş
+              listenizi, ilerlemenizin bulut yedeğini ve hesabınızı kaydettiğiniz yolları (
+              {savingWays("all", "tr", USERNAME_YOURS).join(", ")}) kaldırır. Hesabınız Apple ile Giriş Yap ile
+              kaydedildiyse oyun ayrıca Apple’dan, oyunun Apple hesabınıza
+              erişimini iptal etmesini ister; bu tamamlanamazsa oyun, erişimi iOS Ayarlar’ından nasıl kaldıracağınızı
+              söyler. Cihazınızdaki ilerleme, oyunu silene kadar orada kalır. Hesabınızı silmek satın almaları iade
+              etmez. Adımlar <Link href="/sledlings/delete-account?lang=tr">hesap silme sayfasında</Link>.
+            </p>
+            <p>
+              Hesabınızı silmek ayrıca cihazınızda oyun verilerini kapatır ve kimliğini sıfırlar; oyun verileri bundan
+              sonra, nerede olursanız olun, siz yeniden açana kadar o cihazda kapalı kalır:{" "}
+              <strong lang="en">{CHOICES_PATH}</strong> yolundan ya da Google’ın izin formunun kullanıldığı yerlerde
+              oradaki oyun verileri cevabınızı hayırdan evete çevirerek. Formu açıp önceki cevabınızı olduğu gibi
+              bırakmak oyun verilerini kapalı tutar. Reklam ve Meta seçimleriniz olduğu gibi kalır.
             </p>
             <p>
               <strong>Google’ın daha önce aldığı oyun verileri</strong> adınıza veya oyuncu hesabınıza bağlı değildir:
@@ -932,9 +1140,18 @@ const COPY: Record<LegalLang, LegalCopy> = {
         id: "changes",
         title: "Değişiklikler",
         body: (
-          <p>
-            Oyun verilerle yaptıklarını değiştirirse önce bu sayfayı ve yürürlük tarihini güncelleriz.
-          </p>
+          <>
+            <p>
+              Oyun verilerle yaptıklarını değiştirirse önce bu sayfayı ve yürürlük tarihini güncelleriz.
+            </p>
+            <ul>
+              <li>
+                <time dateTime={POLICY_EFFECTIVE}>3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,
+                ilerlemenin bir hesaba kaydedilmesi, kendiniz yazabileceğiniz adlar, oyun verileri hakkında daha fazla
+                ayrıntı ve hesap silmenin kaldırdıkları.
+              </li>
+            </ul>
+          </>
         ),
       },
     ],

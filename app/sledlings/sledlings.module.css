@@ -51,14 +51,6 @@
   padding: 0 var(--frame-gutter);
 }
 
-.shellMain {
-  flex: 1;
-}
-
-.afterHero > h2:first-of-type {
-  margin-top: 0;
-}
-
 /* ── content ───────────────────────────────────────────── */
 /* content column: 96px in like every page, the spine at x=48, text no wider than the other pages' */
 .main {
@@ -66,7 +58,7 @@
   flex: 1;
   padding: 88px var(--frame-gutter) 72px var(--frame-indent);
 }
-.main > :not(:global(.spine)) {
+.main > :not(:global(.spine), .landingHero) {
   max-width: 760px;
 }
 @media (max-width: 720px) {
@@ -414,6 +406,23 @@
   margin: 16px 0 0;
 }
 
-.main.afterHero {
-  padding-top: 24px;
+.main.landing {
+  padding-block: clamp(40px, 6vw, 82px) clamp(40px, 6vw, 76px);
+}
+
+.landing > h2:first-of-type {
+  margin-top: 46px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 720px) {
+  .main.landing {
+    padding-block: 28px 38px;
+  }
+
+  .landing > h2:first-of-type {
+    margin-top: 30px;
+    padding-top: 20px;
+  }
 }

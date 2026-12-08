@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { DocumentLang } from "@/components/DocumentLang";
 import { landingCopy } from "./landing-copy";
 import { landingPlatform, type LandingLanguage, type LandingSurface } from "./landing";
 import { LandingActions } from "./LandingActions";
@@ -15,18 +14,17 @@ export async function SledlingsLanding({ title, lang, surface = "game" }: {
 
   return (
     <section className={styles.hero} lang={lang} aria-label={title ? undefined : "Sledlings: Kart Rush"}>
-      <DocumentLang lang={lang} />
       <div className={styles.content}>
         {title ? (
           <Image className={styles.wordmark} src="/sledlings/wordmark.webp" width={960} height={281}
-            sizes="170px" alt="Sledlings: Kart Rush" preload />
+            sizes="(max-width: 720px) 166px, 205px" alt="Sledlings: Kart Rush" preload />
         ) : (
           <h1>
             <Image className={`${styles.wordmark} ${styles.gameWordmark}`} src="/sledlings/wordmark.webp" width={960} height={281}
-              sizes="(max-width: 720px) 225px, 270px" alt="Sledlings: Kart Rush" preload />
+              sizes="(max-width: 720px) 232px, 326px" alt="Sledlings: Kart Rush" preload />
           </h1>
         )}
-        {title && <h1>{title}</h1>}
+        {title && <h1 className={styles.title}>{title}</h1>}
         <p className={styles.description}>{copy.description}</p>
         <LandingActions lang={lang} platform={platform} surface={surface} />
       </div>
@@ -34,8 +32,8 @@ export async function SledlingsLanding({ title, lang, surface = "game" }: {
         className={styles.video}
         src="/sledlings/invite-race.mp4"
         poster="/sledlings/invite-race.jpg"
-        width={448}
-        height={300}
+        width={440}
+        height={320}
         controls
         playsInline
         preload="none"

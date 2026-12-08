@@ -133,6 +133,8 @@
     display: block;
   }
   .nav {
+    --nav-fade-start: 0px;
+    --nav-fade-end: 36px;
     position: relative;
     gap: 0;
     margin: 0 calc(-1 * var(--frame-gutter));
@@ -140,8 +142,15 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    --nav-mask: linear-gradient(90deg, transparent, #000 var(--nav-fade-start), #000 calc(100% - var(--nav-fade-end)), transparent);
+    -webkit-mask-image: var(--nav-mask);
+    mask-image: var(--nav-mask);
+  }
+  .nav[data-scroll-start="true"] {
+    --nav-fade-start: 18px;
+  }
+  .nav[data-scroll-end="false"] {
+    --nav-fade-end: 0px;
   }
   .nav::-webkit-scrollbar {
     display: none;

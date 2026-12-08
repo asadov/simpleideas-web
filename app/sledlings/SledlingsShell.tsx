@@ -9,16 +9,28 @@ import styles from "./sledlings.module.css";
  * Studio nav (in the Sledlings palette), content column and studio footer (same palette) shared by the
  * Sledlings pages: the game page, its privacy policy, terms of service and account deletion page.
  */
-export function SledlingsShell({ children, lang = "en" }: { children: ReactNode; lang?: LegalLang }) {
+export function SledlingsShell({ children, hero, lang = "en" }: { children: ReactNode; hero?: ReactNode; lang?: LegalLang }) {
+  const column = `${styles.wrap} ${styles.main} spine-heads`;
+  const content = (
+    <>
+      <div className="spine" aria-hidden="true" />
+      {children}
+    </>
+  );
+
   return (
     <div className={styles.page} lang={lang}>
       <DocumentLang lang={lang} />
-      <StudioNav variant="themed" current="/sledlings" />
+      {!hero && <StudioNav variant="themed" current="/sledlings" />}
 
-      <main className={`${styles.wrap} ${styles.main} spine-heads`}>
-        <div className="spine" aria-hidden="true" />
-        {children}
-      </main>
+      {hero ? (
+        <main className={styles.shellMain}>
+          {hero}
+          <div className={`${column} ${styles.afterHero}`}>{content}</div>
+        </main>
+      ) : (
+        <main className={column}>{content}</main>
+      )}
 
       <SiteFooter
         variant="themed"

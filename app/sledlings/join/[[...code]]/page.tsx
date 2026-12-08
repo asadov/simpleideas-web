@@ -1,8 +1,8 @@
-import { InvitePage, inviteMetadata, type InviteParams } from "../../Invite";
+import { RoomInvite, roomInviteMetadata } from "../../Invite";
 
 /* Room-code fallback: /sledlings/join/4826. See ../../Invite.tsx. */
-export const metadata = inviteMetadata("join");
+export const metadata = roomInviteMetadata;
 
-export default function SledlingsJoinPage({ params }: { params: InviteParams }) {
-  return <InvitePage kind="join" params={params} />;
+export default function SledlingsJoinPage({ params }: { params: Promise<{ code?: string[] }> }) {
+  return <RoomInvite params={params} />;
 }

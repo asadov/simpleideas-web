@@ -4,8 +4,9 @@ import Link from "next/link";
 import { shareMetadata } from "@/lib/share";
 import { CONTACT_EMAIL, SLEDLINGS_APP_STORE_ID, SLEDLINGS_STORE } from "@/lib/site";
 import { AppScreens } from "@/components/AppScreens";
-import { MENU_SCREENS, RACE_SCREENS, SLEDLINGS_GAMEPLAY } from "./media";
-import { StoreBadges } from "@/components/StoreBadges";
+import { MENU_SCREENS, RACE_SCREENS } from "./media";
+import { SledlingsLanding } from "./SledlingsLanding";
+import { SLEDLINGS_URL } from "./landing";
 import { SledlingsShell } from "./SledlingsShell";
 import styles from "./sledlings.module.css";
 
@@ -45,7 +46,6 @@ const COURSES: Course[] = [
 
 const SUPPORT_MAIL = `mailto:${CONTACT_EMAIL}?subject=Sledlings%3A%20Kart%20Rush%20%E2%80%94%20support`;
 
-const PAGE_URL = "https://www.simpleideas.net/sledlings";
 const TITLE = "Sledlings: Kart Rush — Race friends on iPhone and iPad";
 const DESCRIPTION =
   "Open a room, share a code and race friends on iPhone and iPad. Pick an animal rider, throw snowballs and race across five worlds. Free to play.";
@@ -53,16 +53,16 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  itunes: { appId: SLEDLINGS_APP_STORE_ID },
-  ...shareMetadata({ card: "sledlings", title: TITLE, description: DESCRIPTION, url: PAGE_URL }),
+  alternates: { canonical: SLEDLINGS_URL },
+  itunes: { appId: SLEDLINGS_APP_STORE_ID, appArgument: SLEDLINGS_URL },
+  ...shareMetadata({ card: "sledlings", title: TITLE, description: DESCRIPTION, url: SLEDLINGS_URL }),
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["VideoGame", "MobileApplication"],
   name: "Sledlings: Kart Rush",
-  url: PAGE_URL,
+  url: SLEDLINGS_URL,
   image: "https://www.simpleideas.net/sledlings/og.jpg",
   description:
     "A kart and sled racer for phones: seven animal riders and six vehicles, eleven courses across five worlds, items to throw, drop and block with, an Adventure road of 34 stops, Online Race and rooms to race friends by code.",
@@ -79,58 +79,11 @@ const jsonLd = {
 
 export default function SledlingsPage() {
   return (
-    <SledlingsShell>
+    <SledlingsShell hero={<SledlingsLanding appStore={SLEDLINGS_STORE.appStore} lang="en" />}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <Image
-        className={styles.icon}
-        src="/sledlings/app-icon.jpg"
-        alt="Sledlings: Kart Rush app icon: a fox in goggles and a red scarf driving an orange kart"
-        width={512}
-        height={512}
-        sizes="(max-width: 720px) 72px, 88px"
-        preload
-      />
-      <p className={styles.kicker}>iPhone and iPad · Free to play</p>
-      <h1 className={styles.wordmark}>
-        <Image
-          src="/sledlings/wordmark.webp"
-          alt="Sledlings: Kart Rush"
-          width={960}
-          height={281}
-          sizes="(max-width: 720px) 300px, 400px"
-          preload
-        />
-      </h1>
-      <p className={styles.lede}>
-        Race your friends in a kart and sled racer. Open a room, share a code and get up to six players on the same
-        grid. Pick one of seven animal riders and throw a snowball at the leader.
-      </p>
-      <div className={styles.stores}>
-        <StoreBadges store={SLEDLINGS_STORE} />
-      </div>
-      <a className={styles.button} href={SUPPORT_MAIL}>
-        Email support
-      </a>
-      <p className={styles.meta}>
-        Your email and message are used to answer your request. <a href="/kvkk?lang=en#processing">Personal data notice</a>.
-      </p>
-      <ul className={styles.legal}>
-        <li>
-          <Link href="/sledlings/privacy">Privacy policy</Link>
-        </li>
-        <li>
-          <Link href="/sledlings/terms">Terms of service</Link>
-        </li>
-        <li>
-          <Link href="/sledlings/delete-account">Delete your account</Link>
-        </li>
-      </ul>
-
-      <AppScreens items={RACE_SCREENS} shape="phone169" label="Sledlings: Kart Rush screenshots" />
-
       <h2>Race with friends</h2>
       <ol className={styles.steps}>
         <li>Open <strong>Friends</strong> and tap <strong>Create room</strong>.</li>
@@ -138,18 +91,7 @@ export default function SledlingsPage() {
         <li>Pick a course and race together. Rooms fit up to six players, including the host.</li>
       </ol>
       <p>Online play needs no sign-up. Rooms use fixed phrases and emotes.</p>
-      <h2>Cactus Canyon gameplay</h2>
-      <video
-        className={styles.gameplay}
-        src={SLEDLINGS_GAMEPLAY.src}
-        poster={SLEDLINGS_GAMEPLAY.poster}
-        width={SLEDLINGS_GAMEPLAY.width}
-        height={SLEDLINGS_GAMEPLAY.height}
-        aria-label="Cactus Canyon race gameplay"
-        controls
-        playsInline
-        preload="none"
-      />
+      <AppScreens items={RACE_SCREENS} shape="phone169" label="Sledlings: Kart Rush screenshots" />
       <p><Link href="/press#sledlings">Press kit</Link></p>
 
       <h2>The game</h2>
@@ -225,11 +167,6 @@ export default function SledlingsPage() {
       <AppScreens items={MENU_SCREENS} shape="phone169" label="Sledlings: Kart Rush menus" className={styles.pair} />
 
       <h2>Common questions</h2>
-      <h3>Where can I get it?</h3>
-      <p>
-        <a href={SLEDLINGS_STORE.appStore}>Download Sledlings on the App Store</a> for iPhone and iPad.
-        Android is in closed testing.
-      </p>
       <h3>Does it cost anything?</h3>
       <p>
         Sledlings is free to play. You win coins in races and open riders and vehicles with them. The shop sells packs
@@ -269,10 +206,13 @@ export default function SledlingsPage() {
         uses an anonymous player account, which keeps your name, including a name you type yourself. The details are
         in the <Link href="/sledlings/privacy">privacy policy</Link>.
       </p>
-      <h3>Something is not working</h3>
+      <h3 id="support">Something is not working</h3>
       <p>
         Email <a href={SUPPORT_MAIL}>{CONTACT_EMAIL}</a> with your device model and system version. Every message gets a
         personal answer.
+      </p>
+      <p className={styles.meta}>
+        Your email and message are used to answer your request. <Link href="/kvkk?lang=en#processing">Personal data notice</Link>.
       </p>
     </SledlingsShell>
   );

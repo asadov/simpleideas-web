@@ -273,3 +273,10 @@
     flex: 1 1 auto;
   }
 }
+
+.notice.inlineNotice {
+  position: static;
+  width: min(720px, calc(100% - 36px));
+  margin: 12px auto 24px;
+  box-shadow: none;
+}

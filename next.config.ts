@@ -23,9 +23,8 @@ const ALIASES = [
 ];
 
 /*
- * Security headers for every response. The site is static marketing and policy pages: no forms, no API,
- * no third-party scripts, fonts or images (next/font self-hosts the fonts). So the policy only allows the
- * site's own origin. 'unsafe-inline' stays for scripts and styles because Next.js inlines its bootstrap
+ * Security headers for every response. Marketing and policy pages use same-origin endpoints, scripts, fonts
+ * and images (next/font self-hosts the fonts). 'unsafe-inline' stays for scripts and styles because Next.js inlines its bootstrap
  * scripts and the pages use inline style attributes; without a nonce setup it cannot be removed.
  * frame-ancestors 'none' + X-Frame-Options stop other sites from framing the pages (clickjacking).
  * Production only: the dev server needs eval for hot reloading.

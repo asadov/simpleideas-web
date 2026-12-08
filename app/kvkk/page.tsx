@@ -64,8 +64,8 @@ export default async function KvkkPage({ searchParams }: { searchParams: LegalSe
           </table>
         </div>
         <p>{tr
-          ? "Web sitesinde hesap açma ve doğrudan ödeme bulunmaz; siteye ziyaretçi analitiği veya reklam izleme kodu entegre etmiyoruz. Destek için e-posta gönderirken talebinizle ilgisiz kimlik belgesi, ödeme kartı veya özel nitelikli kişisel veri paylaşmanız gerekmez."
-          : "The website has no account registration or direct payment, and we do not integrate visitor-analytics or advertising-tracking code. You do not need to include unrelated identity documents, payment-card details or sensitive personal data in a support email."}</p>
+          ? "Web sitesinde hesap açma ve doğrudan ödeme bulunmaz; siteye harici analitik veya reklam izleme kodu entegre etmiyoruz. Destek için e-posta gönderirken talebinizle ilgisiz kimlik belgesi, ödeme kartı veya özel nitelikli kişisel veri paylaşmanız gerekmez."
+          : "The website has no account registration or direct payment, and we do not integrate external analytics or advertising-tracking code. You do not need to include unrelated identity documents, payment-card details or sensitive personal data in a support email."}</p>
         <p><a href={`/cookies?lang=${lang}`}>{tr ? "Çerez ve yerel depolama bilgilendirmesi" : "Cookies and local storage information"}</a></p>
       </section>
       <section id="products">
@@ -99,10 +99,13 @@ export default async function KvkkPage({ searchParams }: { searchParams: LegalSe
           ? "Mikrofon sesi nota ve akort tespiti için cihaz belleğinde işlenir; ses dosyası oluşturulmaz ve ses sunucuya gönderilmez. Ayarlar cihazda saklanır. Mikrofon erişimini cihaz ayarlarından yönetebilirsiniz."
           : "Microphone audio is processed in device memory to detect pitch and tuning; no audio file is created and audio is not sent to a server. Settings stay on the device. Microphone access can be managed in device settings."} <a href={tr ? "/tuner/privacy?lang=tr" : "/tuner/privacy"}>{tr ? "Tuner Pro Studio gizlilik politikası" : "Tuner Pro Studio privacy policy"}</a>.</p>
       </section>
+      <p>{tr ? "Sledlings oyun ve arkadaş daveti sayfalarında ziyaret ve düğme tıklamalarını ölçeriz. Olay kayıtları ad veya arkadaş kodu içermez." : "We measure visits and button taps on the Sledlings game and friend invite pages. The event records omit names and friend codes."}{" "}
+        <a href={`/cookies?lang=${lang}#sledlings-measurement`}>{tr ? "Site ölçümü ayrıntıları" : "Website measurement details"}</a>.
+      </p>
       <section id="transfers">
         <h2>{tr ? "4. Alıcılar ve aktarım amaçları" : "4. Recipients and purposes of disclosure"}</h2>
         <ul>
-          <li><strong><a href="https://vercel.com/legal/privacy-notice">Vercel</a>:</strong> {tr ? "web sitesini barındırmak, sayfa ve dosyaları iletmek ve altyapı güvenliğini sağlamak için bağlantı bilgilerini işler." : "processes connection information to host the website, deliver pages and files, and operate infrastructure security."}</li>
+          <li><strong><a href="https://vercel.com/legal/privacy-notice">Vercel</a>:</strong> {tr ? "web sitesini barındırır, sayfa ve dosyaları iletir, altyapı güvenliği için bağlantı bilgilerini işler ve Sledlings web olaylarını çalışma günlüklerinde tutar." : "hosts the website, processes connection information for delivery and security, and receives Sledlings web events in its runtime logs."}</li>
           <li><strong>{tr ? "E-posta hizmet sağlayıcısı:" : "Email service provider:"}</strong> {tr ? "mesajların bize ulaşması, saklanması ve size yanıt gönderilmesi için iletişim içeriğini işler." : "processes correspondence to deliver and store messages and send replies."}</li>
           <li><strong>{tr ? "Yetkili kurumlar ve hakkın korunması için gerekli alıcılar:" : "Competent authorities and recipients needed to protect a right:"}</strong> {tr ? "yalnızca uygulanabilir bir hukuki yükümlülüğün yerine getirilmesi veya bir hakkın tesisi, kullanılması ya da korunması gerektiğinde, gereken kapsamla sınırlı olarak." : "only to the extent necessary to comply with an applicable legal obligation or establish, exercise or protect a right."}</li>
         </ul>

@@ -7,6 +7,7 @@ import {
   parseCookieNoticeRecord,
   type CookieLanguage,
 } from "@/lib/cookie-preferences";
+import { usePathname } from "next/navigation";
 import styles from "./CookieNotice.module.css";
 
 const OPEN_SETTINGS_EVENT = "simpleideas:open-cookie-settings";
@@ -26,8 +27,7 @@ const COPY = {
     requiredStatus: "Stored only after your choice",
     requiredBody: "Selecting “Got it” stores the notice version, acknowledgment time and expiry time in your browser’s local storage. It does not contain an identifier and is not sent to our server.",
     analyticsTitle: "Analytics & advertising",
-    unused: "Not used",
-    analyticsBody: "This website does not load analytics services, advertising pixels or third-party video players.",
+    analyticsBody: "The Sledlings game and invite pages count visits and button taps without analytics cookies. The event records exclude names and friend codes. Pages do not load external analytics scripts or advertising pixels.",
     duration: "Retention: up to 180 days. Expired records are removed when you next visit.",
     saved: "This browser has a saved acknowledgment.",
     unsaved: "No acknowledgment is saved in this browser.",
@@ -52,8 +52,7 @@ const COPY = {
     requiredStatus: "Yalnızca seçiminizden sonra kaydedilir",
     requiredBody: "“Anladım” seçeneği; bildirim sürümünü, kapatılma zamanını ve geçerlilik bitişini tarayıcınızın yerel depolamasına kaydeder. Bu kayıt bir kimlik bilgisi içermez ve sunucumuza gönderilmez.",
     analyticsTitle: "Analiz ve reklam",
-    unused: "Kullanılmıyor",
-    analyticsBody: "Bu web sitesi analiz hizmeti, reklam pikseli veya üçüncü taraf video oynatıcısı yüklemez.",
+    analyticsBody: "Sledlings oyun ve davet sayfaları ziyaretleri ve düğme tıklamalarını analitik çerezi olmadan sayar. Olay kayıtlarında ad veya arkadaş kodu yer almaz. Sayfalar harici analiz betiği veya reklam pikseli yüklemez.",
     duration: "Saklama: en fazla 180 gün. Süresi dolan kayıt, sonraki ziyaretinizde silinir.",
     saved: "Bu tarayıcıda bildirimi kapatma tercihiniz kayıtlı.",
     unsaved: "Bu tarayıcıda kaydedilmiş bir bildirim tercihi yok.",
@@ -147,6 +146,8 @@ const serverLanguage = (): CookieLanguage => "en";
 
 export function CookieNotice() {
   // null on the server and during hydration: the notice only appears once the browser has been read.
+  const pathname = usePathname();
+  const inlineNotice = pathname === "/sledlings" || /^\/sledlings\/friend(?:\/|$)/.test(pathname);
   const status = useSyncExternalStore<StoredStatus | null>(subscribeToStore, readStoredStatus, serverStatus);
   const pageLang = useSyncExternalStore(subscribeToLanguage, browserLanguage, serverLanguage);
   const [dialogLang, setDialogLang] = useState<CookieLanguage | null>(null);
@@ -236,7 +237,7 @@ export function CookieNotice() {
   return (
     <>
       {showNotice ? (
-        <section className={styles.notice} lang={lang} aria-labelledby="cookie-notice-title">
+        <section className={inlineNotice ? `${styles.notice} ${styles.inlineNotice}` : styles.notice} lang={lang} aria-labelledby="cookie-notice-title">
           <div className={styles.noticeText}>
             <h2 id="cookie-notice-title">{copy.title}</h2>
             {/* The retention sentence is hidden on phones to keep the card small; the settings dialog repeats it. */}
@@ -286,7 +287,7 @@ export function CookieNotice() {
             <p className={styles.detail}>{copy.duration}</p>
           </section>
           <section className={styles.category}>
-            <div className={styles.categoryHeading}><h3>{copy.analyticsTitle}</h3><span className={styles.badge}>{copy.unused}</span></div>
+            <h3>{copy.analyticsTitle}</h3>
             <p>{copy.analyticsBody}</p>
           </section>
 

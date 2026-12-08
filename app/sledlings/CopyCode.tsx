@@ -7,7 +7,7 @@ import styles from "./sledlings.module.css";
  * The invite code, large, with a Copy code button. The code stays readable and selectable without JavaScript;
  * where the clipboard is not available (an app's own browser may block it) the button selects the code instead.
  */
-export function CopyCode({ label, code, long = false }: { label: string; code: string; long?: boolean }) {
+export function CopyCode({ label, code }: { label: string; code: string }) {
   const value = useRef<HTMLSpanElement>(null);
   const [status, setStatus] = useState("");
 
@@ -26,7 +26,7 @@ export function CopyCode({ label, code, long = false }: { label: string; code: s
   return (
     <div className={styles.codeBox}>
       <p className={styles.codeLabel}>{label}</p>
-      <p className={long ? `${styles.code} ${styles.codeLong}` : styles.code}>
+      <p className={styles.code}>
         <span ref={value}>{code}</span>
       </p>
       <div className={styles.codeActions}>

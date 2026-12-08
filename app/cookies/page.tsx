@@ -30,8 +30,14 @@ export default async function CookiesPage({ searchParams }: { searchParams: Lega
           ? "Çerezler, tarayıcının ilgili web sunucusuna geri gönderebildiği küçük kayıtlardır. Yerel depolama (localStorage) ise bu kaydı tarayıcıda tutar ve her web isteğiyle otomatik olarak sunucuya göndermez. Bu sitedeki bildirim için localStorage kullanılır; bildirim bir HTTP çerezi oluşturmaz."
           : "Cookies are small records that a browser can send back to a web server. Local storage (localStorage) keeps a record in the browser without automatically sending it with each web request. Our notice uses localStorage and does not create an HTTP cookie."}</p>
         <p>{tr
-          ? "Videolar, görseller ve yazı tipleri site üzerinden sunulur. Sayfalarda üçüncü taraf reklam pikselleri, ziyaretçi analitiği veya gömülü sosyal medya oynatıcıları kullanılmaz."
-          : "Videos, images and fonts are served through the website. Pages do not use third-party advertising pixels, visitor analytics or embedded social-media players."}</p>
+          ? "Videolar, görseller ve yazı tipleri site üzerinden sunulur. Sayfalarda üçüncü taraf reklam pikselleri, harici analitik betikleri veya gömülü sosyal medya oynatıcıları kullanılmaz."
+          : "Videos, images and fonts are served through the website. Pages do not use third-party advertising pixels, external analytics scripts or embedded social-media players."}</p>
+      </section>
+      <section id="sledlings-measurement">
+        <h2>{tr ? "Sledlings sayfa ölçümü" : "Sledlings page measurement"}</h2>
+        <p>{tr
+          ? "Oyun ve arkadaş daveti sayfalarında ziyaretleri, mağaza bağlantılarına ve kopyalama düğmesine tıklamaları sayıyoruz. Tarayıcı sitemize yalnızca sayfa türünü, cihaz kategorisini ve eylemi gönderir. Bu olaylarda ad, arkadaş kodu, çerez veya ziyaretçi kimliği bulunmaz. Barındırma altyapısı web isteklerinin normal bağlantı bilgilerini işler."
+          : "We count visits, store link taps and copy button taps on the game and friend invite pages. The browser sends the page type, device category and action to our website. These events carry no names, friend codes, cookies or visitor IDs. The website host processes the usual web connection information."}</p>
       </section>
       <section id="storage">
         <h2>{tr ? "2. Tarayıcıda tutulan tek bildirim kaydı" : "2. The notice record stored in your browser"}</h2>
@@ -52,8 +58,8 @@ export default async function CookiesPage({ searchParams }: { searchParams: Lega
           : "Open the details using the button below or “Cookie settings” in any page footer. You can delete the record to show the notice again. The site remains usable if your browser blocks storage, although your acknowledgment may not be remembered on later visits."}</p>
         <p><CookieSettingsButton lang={lang} /></p>
         <p>{tr
-          ? "İsteğe bağlı analitik ve reklam teknolojileri şu anda kullanılmadığı için bu kategoriler için bir izin anahtarı bulunmaz. Gelecekte böyle bir teknoloji eklenirse, bu sayfa ve tercih sistemi gerçek kullanıma göre güncellenmelidir; mevcut bildirim kaydı o teknolojiye verilmiş izin olarak kullanılamaz."
-          : "There are no permission switches for analytics or advertising because those optional technologies are not currently used. Adding such a technology requires updating this page and the preference system for its actual use. An existing notice acknowledgment cannot be used as permission for it."}</p>
+          ? "İsteğe bağlı analitik ve reklam çerezleri kullanılmadığı için bu kategoriler için bir izin anahtarı bulunmaz. Gelecekte böyle bir teknoloji eklenirse, bu sayfa ve tercih sistemi gerçek kullanıma göre güncellenmelidir; mevcut bildirim kaydı o teknolojiye verilmiş izin olarak kullanılamaz."
+          : "There are no permission switches for analytics or advertising cookies because we use neither. Adding such a technology requires updating this page and the preference system for its actual use. An existing notice acknowledgment cannot be used as permission for it."}</p>
       </section>
       <section>
         <h2>{tr ? "4. Web istekleri, dış bağlantılar ve uygulamalar" : "4. Web requests, external links and apps"}</h2>

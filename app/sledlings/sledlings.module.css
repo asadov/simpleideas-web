@@ -51,6 +51,14 @@
   padding: 0 var(--frame-gutter);
 }
 
+.shellMain {
+  flex: 1;
+}
+
+.afterHero > h2:first-of-type {
+  margin-top: 0;
+}
+
 /* ── content ───────────────────────────────────────────── */
 /* content column: 96px in like every page, the spine at x=48, text no wider than the other pages' */
 .main {
@@ -123,27 +131,6 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-/* the game page's title is the game's wordmark (its alt text is the heading's name) */
-.main h1.wordmark {
-  margin: 10px 0 20px;
-  line-height: 0;
-}
-.wordmark img {
-  display: block;
-  width: min(100%, 400px);
-  height: auto;
-  /* the artwork carries its own cream edge; pull it left so the letters, not the edge, sit on the text column */
-  margin-left: -4px;
-  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
-}
-@media (max-width: 720px) {
-  .main h1.wordmark {
-    margin: 8px 0 16px;
-  }
-  .wordmark img {
-    width: min(100%, 300px);
-  }
 }
 .lede {
   color: var(--muted);
@@ -395,11 +382,6 @@
   overflow-wrap: anywhere;
   user-select: all;
 }
-/* a friend code (SwiftOtter#12345) is four times as long as a room code */
-.main .codeLong {
-  font-size: clamp(1.6rem, 7.4vw, 2.6rem);
-  letter-spacing: 0.02em;
-}
 .codeActions {
   display: flex;
   flex-wrap: wrap;
@@ -432,11 +414,6 @@
   margin: 16px 0 0;
 }
 
-.gameplay {
-  display: block;
-  width: min(100%, 280px);
-  height: auto;
-  aspect-ratio: 9 / 16;
-  border-radius: 20px;
-  background: #000;
+.main.afterHero {
+  padding-top: 24px;
 }

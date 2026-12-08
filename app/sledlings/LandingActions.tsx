@@ -39,10 +39,13 @@ export function LandingActions({ lang, platform, surface }: {
   return (
     <div className={styles.actions}>
       {device !== "android" ? (
-        <a className={styles.badge} href={storeLink}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- official artwork, served as-is */}
-          <img src="/badges/app-store.svg" width={180} height={60} alt="Download on the App Store" />
-        </a>
+        <div className={styles.stores}>
+          <a className={styles.badge} href={storeLink}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- official artwork, served as-is */}
+            <img src="/badges/app-store.svg" width={180} height={60} alt="Download on the App Store" />
+          </a>
+          <span className={styles.status}>{copy.soon}</span>
+        </div>
       ) : (
         <div className={styles.android}>
           <strong>{copy.soon}</strong>

@@ -85,15 +85,17 @@ export default function SledlingsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <h2>Race with friends</h2>
-      <ol className={styles.steps}>
-        <li>Open <strong>Friends</strong> and tap <strong>Create room</strong>.</li>
-        <li>Share the room code with your friends. They enter it under <strong>Friends</strong> → <strong>Join with code</strong>.</li>
-        <li>Pick a course and race together. Rooms fit up to six players, including the host.</li>
-      </ol>
-      <p>Online play needs no sign-up. Rooms use fixed phrases and emotes.</p>
-      <AppScreens items={RACE_SCREENS} shape="phone169" label="Sledlings: Kart Rush screenshots" />
-      <p><Link href="/press#sledlings">Press kit</Link></p>
+      <section className={styles.gameIntro} aria-labelledby="race-with-friends">
+        <h2 id="race-with-friends">Race with friends</h2>
+        <ol className={styles.steps}>
+          <li>Open <strong>Friends</strong> and tap <strong>Create room</strong>.</li>
+          <li>Share the room code with your friends. They enter it under <strong>Friends</strong> → <strong>Join with code</strong>.</li>
+          <li>Pick a course and race together. Rooms fit up to six players, including the host.</li>
+        </ol>
+        <p>Online play needs no sign-up. Rooms use fixed phrases and emotes.</p>
+        <AppScreens items={RACE_SCREENS} shape="phone169" label="Sledlings: Kart Rush screenshots" />
+        <p className={styles.pressLink}><Link href="/press#sledlings">Press kit</Link></p>
+      </section>
 
       <h2>The game</h2>
       <ul>

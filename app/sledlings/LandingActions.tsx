@@ -10,11 +10,11 @@ const subscribe = () => () => {};
 function GooglePlaySoon() {
   return (
     <span className={styles.comingSoon} lang="en">
-      <span className={styles.ribbon}>Coming soon</span>
       <span className={styles.playMark}>
         {/* eslint-disable-next-line @next/next/no-img-element -- existing brand artwork */}
         <img src="/badges/google-play-mark.svg" width={118} height={26} alt="Google Play" />
       </span>
+      <span className={styles.ribbon}>Coming soon</span>
     </span>
   );
 }

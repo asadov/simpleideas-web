@@ -93,6 +93,11 @@
   justify-self: end;
   min-width: 380px;
 }
+/* The complete link set has thirteen entries, so it needs seven rows to fit two columns. */
+.links:has(> li:nth-child(13)) {
+  grid-template-rows: repeat(7, auto);
+}
+
 .footer .link {
   display: inline-flex;
   align-items: center;

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { landingCopy } from "./landing-copy";
 import { landingPlatform, type LandingLanguage, type LandingSurface } from "./landing";
 import { LandingActions } from "./LandingActions";
+import { LandingVideo } from "./LandingVideo";
 import styles from "./landing.module.css";
 
 export async function SledlingsLanding({ title, lang, surface = "game" }: {
@@ -28,17 +29,7 @@ export async function SledlingsLanding({ title, lang, surface = "game" }: {
         <p className={styles.description}>{copy.description}</p>
         <LandingActions lang={lang} platform={platform} surface={surface} />
       </div>
-      <video
-        className={styles.video}
-        src="/sledlings/invite-race.mp4"
-        poster="/sledlings/invite-race.jpg"
-        width={440}
-        height={320}
-        controls
-        playsInline
-        preload="none"
-        aria-label={copy.video}
-      />
+      <LandingVideo label={copy.video} playLabel={copy.play} />
     </section>
   );
 }

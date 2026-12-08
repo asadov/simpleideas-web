@@ -53,6 +53,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  referrer: "no-referrer",
   alternates: { canonical: SLEDLINGS_URL },
   itunes: { appId: SLEDLINGS_APP_STORE_ID, appArgument: SLEDLINGS_URL },
   ...shareMetadata({ card: "sledlings", title: TITLE, description: DESCRIPTION, url: SLEDLINGS_URL }),
@@ -79,7 +80,7 @@ const jsonLd = {
 
 export default function SledlingsPage() {
   return (
-    <SledlingsShell hero={<SledlingsLanding appStore={SLEDLINGS_STORE.appStore} lang="en" />}>
+    <SledlingsShell hero={<SledlingsLanding lang="en" />}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

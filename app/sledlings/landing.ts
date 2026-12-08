@@ -5,6 +5,7 @@ export const SLEDLINGS_URL = "https://www.simpleideas.net/sledlings";
 export const PLAY_TEST_URL = "https://play.google.com/apps/testing/com.sledlings.kartrush";
 
 export type LandingLanguage = "tr" | "en";
+export type LandingSurface = "friend" | "game";
 export type Platform = "ios" | "android" | "desktop";
 
 export async function landingPlatform(): Promise<Platform> {
@@ -13,22 +14,6 @@ export async function landingPlatform(): Promise<Platform> {
   if (/Android/i.test(agent) || request.get("sec-ch-ua-platform") === '"Android"') return "android";
   if (/iPhone|iPad|iPod/i.test(agent)) return "ios";
   return "desktop";
-}
-
-export function friendInvitation(segments?: string[], language?: string | string[]) {
-  const lang: LandingLanguage = language === "en" ? "en" : "tr";
-  const raw = segments?.length === 1 ? segments[0] : "";
-  // Next has already decoded the path segment. Accept the format from old shares and current player names.
-  const parsed = /^([A-Za-z]{1,40})-([0-9]{1,10})$/.exec(raw);
-  const match = parsed?.[0] === raw ? parsed : null;
-  const url = new URL(SLEDLINGS_URL + "/friend" + (match ? "/" + match[0] : ""));
-  if (lang === "en") url.searchParams.set("lang", "en");
-  return {
-    code: match ? `${match[1]}#${match[2]}` : null,
-    name: match ? match[1].replace(/([a-z])([A-Z])/g, "$1 $2") : null,
-    lang,
-    url: url.href,
-  };
 }
 
 export function inviteStoreLink() {

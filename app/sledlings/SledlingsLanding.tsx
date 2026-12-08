@@ -1,17 +1,14 @@
-import type { ReactNode } from "react";
 import Image from "next/image";
 import { DocumentLang } from "@/components/DocumentLang";
 import { landingCopy } from "./landing-copy";
-import { landingPlatform, PLAY_TEST_URL, type LandingLanguage } from "./landing";
+import { landingPlatform, type LandingLanguage, type LandingSurface } from "./landing";
 import { LandingActions } from "./LandingActions";
 import styles from "./landing.module.css";
 
-export async function SledlingsLanding({ title, appStore, code, lang, children }: {
+export async function SledlingsLanding({ title, lang, surface = "game" }: {
   title?: string;
-  appStore: string;
-  code?: string | null;
   lang: LandingLanguage;
-  children?: ReactNode;
+  surface?: LandingSurface;
 }) {
   const copy = landingCopy[lang];
   const platform = await landingPlatform();
@@ -31,8 +28,7 @@ export async function SledlingsLanding({ title, appStore, code, lang, children }
         )}
         {title && <h1>{title}</h1>}
         <p className={styles.description}>{copy.description}</p>
-        <LandingActions {...{ appStore, playTest: PLAY_TEST_URL, code, lang, platform }} />
-        {children}
+        <LandingActions lang={lang} platform={platform} surface={surface} />
       </div>
       <video
         className={styles.video}

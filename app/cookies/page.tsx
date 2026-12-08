@@ -36,8 +36,8 @@ export default async function CookiesPage({ searchParams }: { searchParams: Lega
       <section id="sledlings-measurement">
         <h2>{tr ? "Sledlings sayfa ölçümü" : "Sledlings page measurement"}</h2>
         <p>{tr
-          ? "Oyun ve arkadaş daveti sayfalarında ziyaretleri, mağaza bağlantılarına ve kopyalama düğmesine tıklamaları sayıyoruz. Tarayıcı sitemize yalnızca sayfa türünü, cihaz kategorisini ve eylemi gönderir. Bu olaylarda ad, arkadaş kodu, çerez veya ziyaretçi kimliği bulunmaz. Barındırma altyapısı web isteklerinin normal bağlantı bilgilerini işler."
-          : "We count visits, store link taps and copy button taps on the game and friend invite pages. The browser sends the page type, device category and action to our website. These events carry no names, friend codes, cookies or visitor IDs. The website host processes the usual web connection information."}</p>
+          ? "Oyun ve arkadaş daveti sayfalarında ziyaretleri ve mağaza bağlantılarına tıklamaları sayıyoruz. Tarayıcı sitemize yalnızca sayfa türünü, cihaz kategorisini ve eylemi gönderir. Bu olaylarda ad, arkadaş kodu, çerez veya ziyaretçi kimliği bulunmaz. Barındırma altyapısı web isteklerinin normal bağlantı bilgilerini işler."
+          : "We count visits and store link taps on the game and friend invite pages. The browser sends the page type, device category and action to our website. These events carry no names, friend codes, cookies or visitor IDs. The website host processes the usual web connection information."}</p>
       </section>
       <section id="storage">
         <h2>{tr ? "2. Tarayıcıda tutulan tek bildirim kaydı" : "2. The notice record stored in your browser"}</h2>

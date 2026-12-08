@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { shareMetadata } from "@/lib/share";
 import { Starfield } from "@/components/Starfield";
 import { StudioNav } from "@/components/StudioNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PressScreenshots } from "@/components/PressScreenshots";
 import { screenshots } from "@/lib/screenshots";
-import { CONTACT_EMAIL, TRAILER } from "@/lib/site";
+import { CONTACT_EMAIL, SLEDLINGS_STORE, TRAILER } from "@/lib/site";
+import { MENU_SCREENS, RACE_SCREENS, SLEDLINGS_GAMEPLAY } from "../sledlings/media";
 import subStyles from "../subpages.module.css";
 import styles from "./press.module.css";
 
-const TITLE = "Press kit — Almost in Orbit";
+const TITLE = "Press kit — Simple Ideas";
 const DESCRIPTION =
-  "Press kit for Almost in Orbit: factsheet, descriptions, trailer, screenshots and media contact. A free-to-play roguelite space shooter for iPhone and Android by Simple Ideas.";
+  "Facts, gameplay videos, screenshots and media contact for Sledlings: Kart Rush and Almost in Orbit.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -30,17 +32,57 @@ export default function PressPage() {
         <div className="spine" aria-hidden="true" />
         <header className={styles.pageHead}>
           <span className="node" aria-hidden="true" />
-          <span className={subStyles.eyebrow}>Press kit · updated November 14, 2026</span>
-          <h1 className={subStyles.h1}>Everything you need to cover the game</h1>
+          <span className={subStyles.eyebrow}>Press kit</span>
+          <h1 className={subStyles.h1}>Simple Ideas press kit</h1>
           <p className={subStyles.lede}>
-            Factsheet, descriptions, the trailer, screenshots and a direct line to the developer. All of it is free to use in
-            articles and videos.
+            <Link href="#sledlings">Sledlings: Kart Rush</Link> · <Link href="#almost-in-orbit">Almost in Orbit</Link>
           </p>
         </header>
 
-        <section className={styles.section}>
+        <section className={styles.section} id="sledlings">
           <span className="node" aria-hidden="true" />
-          <h2 className={styles.h2}>Factsheet</h2>
+          <h2 className={styles.h2}>Sledlings: Kart Rush</h2>
+          <p>
+            Open a room, share a code and race friends in a free kart and sled racer for iPhone and iPad.
+          </p>
+          <p>
+            Pick one of seven animal riders, race across snow, city streets, dunes, candy and volcano courses, and use
+            snowballs, ice slicks and hot cocoa to get ahead. Play the 34-stop Adventure road solo or race together in
+            a room for up to six players. Online play requires no sign-up.
+          </p>
+          <dl className={`${styles.facts} ${styles.sledlingsFacts}`}>
+            <div><dt className={styles.dt}>Developer</dt><dd className={styles.dd}>Simple Ideas</dd></div>
+            <div><dt className={styles.dt}>Platform</dt><dd className={styles.dd}>iPhone and iPad</dd></div>
+            <div><dt className={styles.dt}>Price</dt><dd className={styles.dd}>Free to play with optional purchases</dd></div>
+            <div><dt className={styles.dt}>Courses</dt><dd className={styles.dd}>Eleven courses across five worlds</dd></div>
+          </dl>
+          <p><Link href="/sledlings">Game page</Link> · <a href={SLEDLINGS_STORE.appStore}>App Store</a></p>
+          <h3>Cactus Canyon gameplay</h3>
+          <div className={styles.panel}>
+            <video
+              className={styles.trailer}
+              src={SLEDLINGS_GAMEPLAY.src}
+              poster={SLEDLINGS_GAMEPLAY.poster}
+              width={SLEDLINGS_GAMEPLAY.width}
+              height={SLEDLINGS_GAMEPLAY.height}
+              aria-label="Cactus Canyon race gameplay"
+              controls
+              playsInline
+              preload="none"
+            />
+            <p className={styles.mut}><a href={SLEDLINGS_GAMEPLAY.src} download>Download the gameplay MP4</a></p>
+          </div>
+          <h3>Screenshots and artwork</h3>
+          <PressScreenshots items={[...RACE_SCREENS, ...MENU_SCREENS]} width={720} height={1280} />
+          <p>
+            <a href="/sledlings/app-icon.jpg" download>Download the icon</a> ·{" "}
+            <a href="/sledlings/wordmark.webp" download>Download the wordmark</a>
+          </p>
+        </section>
+
+        <section className={styles.section} id="almost-in-orbit">
+          <span className="node" aria-hidden="true" />
+          <h2 className={styles.h2}>Almost in Orbit factsheet</h2>
           <dl className={styles.facts}>
             <div>
               <dt className={styles.dt}>Game</dt>

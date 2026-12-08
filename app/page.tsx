@@ -11,7 +11,7 @@ import { Screenshots } from "@/components/Screenshots";
 import { RevealFrame } from "@/components/RevealFrame";
 import { screenshots } from "@/lib/screenshots";
 import { greatWave } from "@/lib/paintings";
-import { CONTACT_EMAIL, STORE, TRAILER } from "@/lib/site";
+import { CONTACT_EMAIL, SLEDLINGS_STORE, STORE, TRAILER } from "@/lib/site";
 import { museumFontVars } from "@/lib/fonts-museum";
 import styles from "./page.module.css";
 
@@ -362,11 +362,11 @@ export default function Home() {
                 sizes="72px"
               />
               <h3 className={styles.teaserTitle}>Sledlings: Kart Rush</h3>
-              <p className={styles.teaserLede}>A kart and sled racer for iPhone and Android, with seven cute animal riders.</p>
-              <span className={styles.chip}>Coming soon</span>
+              <p className={styles.teaserLede}>Race your friends by room code in a free kart and sled racer for iPhone and iPad.</p>
+              <StoreBadges store={SLEDLINGS_STORE} size="small" />
               <div>
                 <Link href="/sledlings" className={styles.gbtn}>
-                  Take a look <span aria-hidden="true">→</span>
+                  Game details <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -413,7 +413,7 @@ export default function Home() {
             <p data-reveal>
               Almost in Orbit is the studio&apos;s first title: designed, coded, balanced and launched by the same pair
               of hands. Pixel Art Collect is a puzzle game about restoring paintings, and Sledlings: Kart Rush, a kart
-              and sled racer, is coming soon.
+              and sled racer, is out on iPhone and iPad.
             </p>
             <a className={styles.mail} href={`mailto:${CONTACT_EMAIL}`}>
               {CONTACT_EMAIL}

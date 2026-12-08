@@ -109,19 +109,6 @@
   box-shadow: inset 0 -1px 0 var(--nav-accent);
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  height: 18px;
-  padding: 0 7px;
-  border: 1px solid var(--m-gold);
-  border-radius: 999px;
-  color: var(--m-gold);
-  font-size: 9px;
-  letter-spacing: 0.16em;
-  font-weight: 500;
-}
-
 /* Laptops and wider: brand and all seven links on one row. The frame's content is never wider than 1152px,
    and with seven links the row only fits it with the links a little closer (9px each side, 0.12em tracking,
    about 955px of links): from about 1210px up. Below that the bar stacks (next rule). */

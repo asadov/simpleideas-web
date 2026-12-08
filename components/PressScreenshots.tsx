@@ -4,19 +4,27 @@ import styles from "./PressScreenshots.module.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function PressScreenshots({ items }: { items: Screenshot[] }) {
+export function PressScreenshots({
+  items,
+  width = 720,
+  height = 1560,
+}: {
+  items: Screenshot[];
+  width?: number;
+  height?: number;
+}) {
   return (
     <ul className={styles.grid} aria-label="Screenshots">
       {items.map((item, i) => (
         <li key={item.src}>
           <figure className={styles.fig}>
-            <a className={styles.shot} href={item.src} target="_blank" rel="noopener">
+            <a className={styles.shot} href={item.src} target="_blank" rel="noopener" style={{ aspectRatio: width / height }}>
               <Image
                 className={styles.img}
                 src={item.src}
                 alt={item.alt}
-                width={720}
-                height={1560}
+                width={width}
+                height={height}
                 sizes="(max-width: 720px) 45vw, 176px"
                 loading="lazy"
               />

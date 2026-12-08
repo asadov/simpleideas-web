@@ -5,11 +5,10 @@ export const STORE = {
 
 export type StoreLinks = { appStore?: string; googlePlay?: string };
 
-/*
- * Sledlings: Kart Rush store pages. Empty while the game is not in the stores: its invite pages
- * (/sledlings/join, /sledlings/friend) say it is coming soon until a link is set here, then show that store's badge.
- */
-export const SLEDLINGS_STORE: StoreLinks = {};
+export const SLEDLINGS_APP_STORE_ID = "6837440171";
+export const SLEDLINGS_STORE = {
+  appStore: `https://apps.apple.com/app/sledlings-kart-rush/id${SLEDLINGS_APP_STORE_ID}`,
+} satisfies StoreLinks;
 
 /* Tuner Pro Studio is on the App Store (iPhone and iPad; there is no Android version). */
 export const TUNER_STORE: StoreLinks = {

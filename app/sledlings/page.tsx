@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { shareMetadata } from "@/lib/share";
-import { CONTACT_EMAIL, SLEDLINGS_STORE } from "@/lib/site";
-import { AppScreens, type AppScreen } from "@/components/AppScreens";
+import { CONTACT_EMAIL, SLEDLINGS_APP_STORE_ID, SLEDLINGS_STORE } from "@/lib/site";
+import { AppScreens } from "@/components/AppScreens";
+import { MENU_SCREENS, RACE_SCREENS, SLEDLINGS_GAMEPLAY } from "./media";
 import { StoreBadges } from "@/components/StoreBadges";
 import { SledlingsShell } from "./SledlingsShell";
 import styles from "./sledlings.module.css";
@@ -15,49 +16,12 @@ import styles from "./sledlings.module.css";
  * riders and six vehicles, Online Race, rooms from Friends, one optional rewarded video after a race, a shop with gem
  * packs (gems buy costume pieces and packs of coins; coins are never sold for money) and the Coin Doubler, nothing
  * bought is random, an optional account that keeps progress on a new phone (the ways: lib/sledlings-signin.ts), and a
- * name of your own for online races. The store badges appear by themselves once SLEDLINGS_STORE (lib/site.ts) has the links.
+ * name of your own for online races.
  * Public texts never say "bot" (the game's rule): a race has six racers on the grid.
  * Its privacy policy, terms of service and account deletion page live under this address
  * (/sledlings/privacy, /sledlings/terms, /sledlings/delete-account); those addresses go into App Store Connect
  * and Google Play, so never move them without a 301.
  */
-
-/* Captures of the game on a 9:16 phone (stored at 720 × 1280). */
-const RACE_SCREENS: AppScreen[] = [
-  {
-    src: "/sledlings/screens/cupcake-portrait-bounce.jpg",
-    alt: "A fox on a sled races down a pink candy course. Lap 1 of 3, 166 km/h, in 1st place of 6, with a hint: hold the left or right side to steer.",
-    caption: "Three laps in the candy world",
-  },
-  {
-    src: "/sledlings/screens/raised-shield.jpg",
-    alt: "The fox rider on a wooden sled inside a clear blue snow globe shield, on a snowy slope with pine trees.",
-    caption: "A snow globe shield keeps hits off",
-  },
-  {
-    src: "/sledlings/screens/held-hot-cocoa.jpg",
-    alt: "The fox rider holds up a mug of hot cocoa while sledding through the snow.",
-    caption: "Hot cocoa for a boost",
-  },
-  {
-    src: "/sledlings/screens/thrown-snowball.jpg",
-    alt: "A snowball flies low over the snow, trailing a blue streak.",
-    caption: "A snowball on its way",
-  },
-];
-
-const MENU_SCREENS: AppScreen[] = [
-  {
-    src: "/sledlings/screens/adventure-portrait.jpg",
-    alt: "The Adventure tab of Choose a Course: World 3 · Sunset, a winding road of course stops with medals, three-lap markers and locked stops ahead.",
-    caption: "Adventure: a road of stops with medals",
-  },
-  {
-    src: "/sledlings/screens/races-portrait.jpg",
-    alt: "The Races tab of Choose a Course: course cards for Pine Loop and Pine Valley (Snow), Cactus Canyon and Cactus Loop (Sand Dunes), Cupcake Creek (Candy Land) and Cupcake Loop (Candy).",
-    caption: "Races: pick a course and go",
-  },
-];
 
 /* The emblems of the Adventure road's four parts, as their banners name them in the game. */
 const ROAD = ["Sunrise", "Midday", "Sunset", "Nightfall"] as const;
@@ -82,36 +46,38 @@ const COURSES: Course[] = [
 const SUPPORT_MAIL = `mailto:${CONTACT_EMAIL}?subject=Sledlings%3A%20Kart%20Rush%20%E2%80%94%20support`;
 
 const PAGE_URL = "https://www.simpleideas.net/sledlings";
-const TITLE = "Sledlings: Kart Rush — A kart and sled racer for iPhone and Android";
+const TITLE = "Sledlings: Kart Rush — Race friends on iPhone and iPad";
 const DESCRIPTION =
-  "Seven cute animal riders, eleven courses across five worlds, snowballs to throw, Online Race and rooms to race your friends. Free to play, with a shop for costumes.";
+  "Open a room, share a code and race friends on iPhone and iPad. Pick an animal rider, throw snowballs and race across five worlds. Free to play.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
+  itunes: { appId: SLEDLINGS_APP_STORE_ID },
   ...shareMetadata({ card: "sledlings", title: TITLE, description: DESCRIPTION, url: PAGE_URL }),
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "VideoGame",
+  "@type": ["VideoGame", "MobileApplication"],
   name: "Sledlings: Kart Rush",
   url: PAGE_URL,
   image: "https://www.simpleideas.net/sledlings/og.jpg",
   description:
     "A kart and sled racer for phones: seven animal riders and six vehicles, eleven courses across five worlds, items to throw, drop and block with, an Adventure road of 34 stops, Online Race and rooms to race friends by code.",
   genre: ["Racing", "Kart racing"],
-  gamePlatform: ["iOS", "Android"],
+  gamePlatform: ["iOS", "iPadOS"],
   applicationCategory: "GameApplication",
-  operatingSystem: "iOS, Android",
+  operatingSystem: "iOS, iPadOS",
+  installUrl: SLEDLINGS_STORE.appStore,
+  offers: { "@type": "Offer", price: 0, url: SLEDLINGS_STORE.appStore },
   inLanguage: "en",
   author: { "@type": "Organization", name: "Simple Ideas", url: "https://www.simpleideas.net/" },
   publisher: { "@type": "Organization", name: "Simple Ideas" },
 };
 
 export default function SledlingsPage() {
-  const hasStore = Boolean(SLEDLINGS_STORE.appStore || SLEDLINGS_STORE.googlePlay);
   return (
     <SledlingsShell>
       <script
@@ -127,7 +93,7 @@ export default function SledlingsPage() {
         sizes="(max-width: 720px) 72px, 88px"
         preload
       />
-      <p className={styles.kicker}>iPhone and Android · Free to play</p>
+      <p className={styles.kicker}>iPhone and iPad · Free to play</p>
       <h1 className={styles.wordmark}>
         <Image
           src="/sledlings/wordmark.webp"
@@ -139,14 +105,12 @@ export default function SledlingsPage() {
         />
       </h1>
       <p className={styles.lede}>
-        A kart and sled racer for phones. Pick one of seven cute animal riders, throw a snowball at the leader and race
-        your friends down eleven courses.
+        Race your friends in a kart and sled racer. Open a room, share a code and get up to six players on the same
+        grid. Pick one of seven animal riders and throw a snowball at the leader.
       </p>
-      {hasStore && (
-        <div className={styles.stores}>
-          <StoreBadges store={SLEDLINGS_STORE} />
-        </div>
-      )}
+      <div className={styles.stores}>
+        <StoreBadges store={SLEDLINGS_STORE} />
+      </div>
       <a className={styles.button} href={SUPPORT_MAIL}>
         Email support
       </a>
@@ -166,6 +130,27 @@ export default function SledlingsPage() {
       </ul>
 
       <AppScreens items={RACE_SCREENS} shape="phone169" label="Sledlings: Kart Rush screenshots" />
+
+      <h2>Race with friends</h2>
+      <ol className={styles.steps}>
+        <li>Open <strong>Friends</strong> and tap <strong>Create room</strong>.</li>
+        <li>Share the room code with your friends. They enter it under <strong>Friends</strong> → <strong>Join with code</strong>.</li>
+        <li>Pick a course and race together. Rooms fit up to six players, including the host.</li>
+      </ol>
+      <p>Online play needs no sign-up. Rooms use fixed phrases and emotes.</p>
+      <h2>Cactus Canyon gameplay</h2>
+      <video
+        className={styles.gameplay}
+        src={SLEDLINGS_GAMEPLAY.src}
+        poster={SLEDLINGS_GAMEPLAY.poster}
+        width={SLEDLINGS_GAMEPLAY.width}
+        height={SLEDLINGS_GAMEPLAY.height}
+        aria-label="Cactus Canyon race gameplay"
+        controls
+        playsInline
+        preload="none"
+      />
+      <p><Link href="/press#sledlings">Press kit</Link></p>
 
       <h2>The game</h2>
       <ul>
@@ -240,12 +225,11 @@ export default function SledlingsPage() {
       <AppScreens items={MENU_SCREENS} shape="phone169" label="Sledlings: Kart Rush menus" className={styles.pair} />
 
       <h2>Common questions</h2>
-      {!hasStore && (
-        <>
-          <h3>Where can I get it?</h3>
-          <p>Sledlings is on its way to the App Store and Google Play. This page links to both stores as soon as it is there.</p>
-        </>
-      )}
+      <h3>Where can I get it?</h3>
+      <p>
+        <a href={SLEDLINGS_STORE.appStore}>Download Sledlings on the App Store</a> for iPhone and iPad.
+        Android is in closed testing.
+      </p>
       <h3>Does it cost anything?</h3>
       <p>
         Sledlings is free to play. You win coins in races and open riders and vehicles with them. The shop sells packs

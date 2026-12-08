@@ -5,8 +5,7 @@ import styles from "./StudioNav.module.css";
 const LINKS = [
   { href: "/", label: "Almost in Orbit" },
   { href: "/collect-pixel-art", label: "Pixel Art Collect" },
-  // "Soon" until the game is live on the App Store and Google Play; remove the chip on launch day.
-  { href: "/sledlings", label: "Sledlings", chip: "Soon" },
+  { href: "/sledlings", label: "Sledlings" },
   { href: "/tempo", label: "Tempo" },
   { href: "/tuner", label: "Tuner Pro Studio" },
   { href: "/press", label: "Press kit" },
@@ -53,7 +52,6 @@ export function StudioNav({
               aria-current={link.href === current ? "page" : undefined}
             >
               {link.label}
-              {"chip" in link ? <span className={styles.chip}>{link.chip}</span> : null}
             </Link>
           ))}
         </NavScroll>

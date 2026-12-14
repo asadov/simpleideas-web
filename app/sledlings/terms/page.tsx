@@ -29,7 +29,7 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
 
 const PAGE_PATH = "/sledlings/terms";
 /* Publish on the day 1.0.2 is submitted: set this, the shown dates, "Who we are" and the "Changes" entry to that day. */
-const TERMS_EFFECTIVE = "2026-12-03";
+const TERMS_EFFECTIVE = "2026-12-14";
 
 const LINKS = {
   appleEula: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
@@ -50,7 +50,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Terms of Service",
     meta: (
       <>
-        Sledlings: Kart Rush · Effective date: <time dateTime={TERMS_EFFECTIVE}>3 December 2026</time>
+        Sledlings: Kart Rush · Effective date: <time dateTime={TERMS_EFFECTIVE}>14 December 2026</time>
       </>
     ),
     intro: (
@@ -80,7 +80,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               Simple Ideas (“we”, “us”). Contact: {mail}.
             </p>
             <p>
-              These terms apply when you download, install or play the game. They take effect on 3 December 2026. If
+              These terms apply when you download, install or play the game. They take effect on 14 December 2026. If
               you do not agree with them, please do not use the game.
             </p>
           </>
@@ -92,7 +92,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <>
             <p>
-              The game is meant for players aged 13 and over. We give you a personal, non-commercial and
+              <span lang="pt-BR">Consulte a classificação indicativa na loja brasileira. O jogo é destinado
+              a pessoas a partir de 13 anos.</span>
+            </p>
+            <p>
+              The game is meant for players aged 13 and over. Check your store listing for the age rating in Brazil. We give you a personal, non-commercial and
               non-transferable licence to install and play it on devices you own or control. The game, including its
               code, characters, art, music and text, belongs to Simple Ideas or its licensors. The licence lets you play
               it; it does not give you ownership of it.
@@ -225,7 +229,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               short video ad to double that race’s coins; the game never starts an ad by itself. The shop sells packs of
               gems and a Coin Doubler, which doubles the coins of every race. Gems buy costume pieces and packs of coins.
               From version 1.0.4, you can also use gems for some vehicles, earn gems by claiming all three daily
-              quest rewards and choose a limited number of extra videos when short of coins in the Garage or Wardrobe.
+              quest rewards and earn 80 coins per optional video up to twice a day when short of coins in the
+              Garage or Wardrobe. You can receive up to 20 race video offers per day.
               Coins buy riders, vehicles and some costume pieces. Coins are never sold for money. Nothing you buy is
               random.
             </p>
@@ -343,7 +348,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 <time dateTime="2026-12-14">14 December 2026</time> — We clarified how optional videos, daily quests and vehicle purchases work in version 1.0.4.
               </li>
               <li>
-                <time dateTime={TERMS_EFFECTIVE}>3 December 2026</time>, version 1.0.2: purchases in the shop, saving
+                <time dateTime="2026-12-03">3 December 2026</time>, version 1.0.2: purchases in the shop, saving
                 progress to an account, names you can type, packs of coins for gems, and what deleting the account
                 removes.
               </li>
@@ -371,7 +376,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Yürürlük tarihi:{" "}
-        <time dateTime={TERMS_EFFECTIVE}>3 Aralık 2026</time>
+        <time dateTime={TERMS_EFFECTIVE}>14 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -401,7 +406,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               geliştirici olan Salih Salihoğlu yayımlar (“biz”). İletişim: {mail}.
             </p>
             <p>
-              Bu şartlar oyunu indirdiğinizde, kurduğunuzda veya oynadığınızda geçerlidir ve 3 Aralık 2026’da yürürlüğe
+              Bu şartlar oyunu indirdiğinizde, kurduğunuzda veya oynadığınızda geçerlidir ve 14 Aralık 2026’da yürürlüğe
               girer. Kabul etmiyorsanız lütfen oyunu kullanmayın.
             </p>
           </>
@@ -413,7 +418,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <>
             <p>
-              Oyun 13 yaş ve üzeri oyuncular içindir. Size, sahip olduğunuz veya kontrol ettiğiniz cihazlarda oyunu
+              <span lang="pt-BR">Consulte a classificação indicativa na loja brasileira. O jogo é destinado
+              a pessoas a partir de 13 anos.</span>
+            </p>
+            <p>
+              Oyun 13 yaş ve üzeri oyuncular içindir. Brezilya’daki yaş sınıflandırması için mağaza sayfasına bakın. Size, sahip olduğunuz veya kontrol ettiğiniz cihazlarda oyunu
               kurup oynamanız için kişisel, ticari olmayan ve devredilemez bir lisans veriyoruz. Kodu, karakterleri,
               görselleri, müziği ve metinleriyle oyun Simple Ideas’a veya lisans verenlerine aittir. Lisans oyunu
               oynamanızı sağlar; size oyunun mülkiyetini vermez.
@@ -552,8 +561,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               kendiliğinden başlatmaz. Mağaza mücevher (<span lang="en">gem</span>) paketleri ve her yarışın jetonlarını
               ikiye katlayan bir <span lang="en">Coin Doubler</span> satar. Mücevherlerle kostüm parçaları ve jeton
               paketleri alınır. 1.0.4 sürümünden itibaren bazı araçları da mücevherle alabilir, üç günlük görev ödülünü
-              topladığınızda mücevher kazanabilir ve Garaj veya Gardırop’ta jetonunuz yetmediğinde günlük sınır
-              dahilinde ek video izlemeyi seçebilirsiniz. Jetonlarla karakterler, araçlar ve bazı kostüm parçaları alınır. Jetonlar hiçbir zaman
+              topladığınızda mücevher kazanabilirsiniz. Garaj veya Gardırop’ta jetonunuz yetmediğinde günde iki kez
+              video izleyip her seferinde 80 jeton kazanabilirsiniz. Yarış sonu teklifi günde en fazla 20 kez görünür. Jetonlarla karakterler, araçlar ve bazı kostüm parçaları alınır. Jetonlar hiçbir zaman
               parayla satılmaz. Satın aldığınız hiçbir şey rastgele değildir.
             </p>
             <p>
@@ -675,7 +684,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 <time dateTime="2026-12-14">14 Aralık 2026</time> — 1.0.4 sürümünde isteğe bağlı videoların, günlük görevlerin ve araç satın almanın nasıl çalıştığını açıkladık.
               </li>
               <li>
-                <time dateTime={TERMS_EFFECTIVE}>3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,
+                <time dateTime="2026-12-03">3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,
                 ilerlemenin bir hesaba kaydedilmesi, kendiniz yazabileceğiniz adlar, mücevherle alınan jeton paketleri ve
                 hesap silmenin kaldırdıkları.
               </li>

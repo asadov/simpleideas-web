@@ -100,7 +100,42 @@ const RESTORE_PATH = "Settings › Services";
 const brazilNotice = (
   <div lang="pt-BR">
     <p>
-      <strong>Transferência internacional de dados de jogo</strong>
+      <strong>Resumo de privacidade para o Brasil</strong>
+    </p>
+    <p>
+      Sledlings é um jogo de corrida para pessoas a partir de 13 anos. Para jogar sozinho, você não precisa
+      criar uma conta. O progresso e as preferências ficam no aparelho.
+    </p>
+    <ul>
+      <li>A Unity cria uma conta anônima para jogar online. Outros jogadores veem seu nome, piloto,
+        veículo e visual. As mensagens são frases prontas e emotes. Você pode silenciar, bloquear ou denunciar.</li>
+      <li>Você pode vincular a conta para recuperar o progresso em outro aparelho pelo Unity Cloud Save.
+        Para excluir a conta, use <strong lang="en">{DELETE_PATH}</strong> ou escreva para {mail}.</li>
+      <li>A Apple ou o Google processa compras de pacotes de gemas e do Coin Doubler. Recebemos o resultado
+        da compra para entregar os itens. Não recebemos os dados do cartão.</li>
+      <li>Os vídeos do AdMob são opcionais. Na versão 1.0.4, você pode dobrar as moedas de uma corrida
+        em até 20 ofertas por dia ou ganhar 80 moedas quando faltarem moedas na Garage ou no Wardrobe,
+        até duas vezes por dia. Você pode continuar jogando sem assistir.</li>
+      <li>Na versão 1.0.4, quando o aparelho ou a loja da Apple indica Brasil, pedimos anúncios sem
+        personalização. No Android também verificamos o país informado pelo telefone. Nessas condições,
+        desativamos a medição da Meta e não solicitamos rastreamento pela Apple.</li>
+      <li>O Unity Diagnostics recebe relatórios técnicos independentemente do compartilhamento de dados de jogo.
+        A partir da versão 1.0.4 no iOS, o Firebase Crashlytics também pode receber relatórios de falhas
+        enquanto esse compartilhamento estiver ativo. O Google começa a removê-los após 90 dias.</li>
+    </ul>
+    <p>
+      Usamos os dados necessários para executar o jogo e entregar compras, para proteger o serviço,
+      resolver falhas e cumprir obrigações legais. Quando disponível, a faixa etária informada pela loja é usada
+      apenas no aparelho para limitar anúncios para menores de 18 anos. Quando pedimos consentimento, você pode retirá-lo.
+      Se uma criança menor de 13 anos tiver uma conta ou dados de jogo, entre em contato conosco.
+    </p>
+    <p>
+      <strong>Transferência internacional</strong>
+    </p>
+    <p>
+      Para fornecer o jogo, a Unity trata dados online e de diagnóstico. O Google trata dados de jogo,
+      anúncios e, no iOS, falhas. A Apple e o Google operam as lojas. Esses serviços podem processar
+      dados nos Estados Unidos e em outros países. Nosso atendimento fica na Turquia.
     </p>
     <p>
       O controlador é {DATA_CONTROLLER}, na Turquia. O Google Analytics para Firebase processa eventos de jogo
@@ -162,8 +197,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             Sledlings is meant for players aged 13 and over. It is not directed at children, and the ads in it are
-            limited to those suitable for general audiences. If you believe a child under 13 has an online account in
-            the game, write to {mail} and we will delete it.
+            limited to those suitable for general audiences. If you think we hold an account or play data for a child
+            under 13, write to {mail} so we can locate and delete the data.
           </p>
         ),
       },
@@ -346,7 +381,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 completed, cancelled or failed), never your payment details;
               </li>
               <li>costume pieces you try, buy and wear;</li>
-              <li>the rewarded video offer and whether the video played;</li>
+              <li>video offers, playback and reported ad revenue including placement, network, value and currency,
+                plus Online, Race now and Leave actions, search outcomes and party size,</li>
               <li>
                 online steps: how long finding a race took, rooms opened and joined and by which way (a code, an
                 invite, your friends list), and whether the connection held;
@@ -377,13 +413,15 @@ const COPY: Record<LegalLang, LegalCopy> = {
       },
       {
         id: "transfers",
-        title: "Where play data is processed",
+        title: "Where we process data",
         body: (
           <>
             <p>
-              Google Analytics for Firebase processes play data on our behalf. This may involve processing
-              outside your country. Contact us at {mail} for information about international transfers
-              and the applicable safeguards.
+              Our support is based in Türkiye. Unity handles multiplayer, account backups and diagnostics.
+              Google handles Analytics, iOS crash reports and ads. Apple and Google operate the stores.
+              Meta measures campaigns where enabled. Vercel hosts this website. Data may be processed
+              in the United States and other countries. Contact {mail} for details of the destinations,
+              transfer arrangements and copies of applicable safeguards.
             </p>
             {brazilNotice}
           </>
@@ -402,7 +440,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <p>
               From version 1.0.4, when a coin purchase in the Garage or Wardrobe exceeds your balance, you may
-              also be offered a video for extra coins, subject to a daily limit. You can keep racing instead.
+              also be offered 80 coins per video up to twice daily. The race offer is limited to 20 per day. You can keep racing instead.
             </p>
             <p>
               To show and measure an ad, AdMob receives your IP address (and an approximate location from it),
@@ -438,7 +476,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               In the European Economic Area, the United Kingdom and Switzerland, Meta runs only if your answer in
               Google’s consent form allows it. Where the game asks you itself, it runs only if you allow ads and
-              measurement. Elsewhere it runs with Meta’s Limited Data Use setting applied, unless you turn it off. On
+              measurement. In Brazil the game disables Meta measurement in version 1.0.4. In other default-on
+              regions we request Limited Data Use. Meta applies this setting where supported. On
               iPhone and iPad, if you answer Ask App Not to Track in Apple’s prompt, or later turn tracking off, Meta
               stops recording.
             </p>
@@ -476,8 +515,14 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 with two boxes, both unticked. Nothing starts without your yes.
               </li>
               <li>
+                <strong>Brazil</strong> in version 1.0.4. When the device region or Apple storefront indicates
+                Brazil, we request non-personalised ads, disable Meta measurement and skip Apple’s tracking prompt.
+                On Android we also use the phone country. Play data is on by default unless a stricter choice applies.
+                You can turn it off.
+              </li>
+              <li>
                 <strong>Everywhere else</strong>, play data, personalised ads and the measurement of our ads are on
-                when you first open the game, and Meta runs with Limited Data Use, until you turn them off. On iPhone
+                when you first open the game until you turn them off. On iPhone
                 and iPad, personalised ads, the advertising identifier and the measurement of our campaigns still need
                 your Allow in Apple’s prompt.
               </li>
@@ -504,10 +549,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <p>
               From version 1.0.4 on iOS, if play data sharing is enabled, the game can also send crash information to
-              Google Firebase Crashlytics on the next launch. Google processes stack traces, device and app details
+              Google Firebase Crashlytics, including on the next launch. Google processes stack traces, device and app details
               and installation identifiers for us to diagnose bugs. We do not add your player account ID.
-              Google begins removing these reports after 90 days. Turning off play data stops new submissions to
-              Crashlytics. The Unity reporting described above is managed separately.
+              Google begins removing these reports after 90 days. Turning off sharing disables automatic Crashlytics collection on the next launch. The Unity reporting described above is managed separately.
             </p>
           </>
         ),
@@ -543,7 +587,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 <a href={LINKS.unity}>Unity privacy policy for game players</a>.
               </li>
               <li>
-                <strong>Google</strong> runs Google Analytics for Firebase, which receives the play data; for it, Google
+                <strong>Google</strong> runs Google Analytics for Firebase and Crashlytics on iOS. For these services Google
                 handles the data on our behalf, as our processor. Google also runs AdMob, which shows the ads, its
                 consent form, and Google Ads, with which we measure our campaigns; for these, Google uses data under its
                 own terms. Google also runs{SIGN_IN.google ? " Sign in with Google," : ""} Google Play and, on Android
@@ -563,15 +607,13 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>Each of them handles data under its own privacy policy.</p>
             <h3>Unity’s own use of the data</h3>
             <p>
-              In Unity’s settings for the game, we have turned on Unity’s essential data and its additional recommended
-              data. The additional data adds session details and data about how Unity’s engine runs on the device.
+              Unity’s service settings allow essential data and recommended technical data such as session
+              details and engine performance. Unity may use aggregate data to improve its own services under
+              its privacy policy.
             </p>
             <p>
-              Unity may also use the game’s data, aggregated and combined with data from other developers, for
-              anonymised benchmarks and industry insights, to improve its own models and products, and to give us
-              recommendations. For these uses Unity is an independent controller, responsible for them under its own
-              privacy policy and the data protection terms we have agreed with Unity. Unity’s support staff have no
-              access to the game’s data, and no Unity advertising products have access to it.
+              The game sets Unity Analytics and Unity Ads consent to denied. Unity online services and
+              Unity Diagnostics operate separately.
             </p>
           </>
         ),
@@ -614,9 +656,34 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               <strong>Play data Google already received</strong> is not linked to your name or player account: we can
               find it only with the app-instance ID. Open <strong>{ASK_PATH}</strong>: the game opens an email to us
-              with that ID and nothing else about you. Send it, and we ask Google to delete that data within 30 days
-              and reply when we have. This also works after you have turned play data off or deleted your account, for
+              with the relevant identifiers. Send it and we ask Google to delete the data and confirm our request.
+              Google completes removal in about two months. This also works after you have turned play data off or deleted your account, for
               up to 90 days.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "purposes",
+        title: "Why we use data",
+        body: (
+          <>
+            <p>
+              We use account, room and purchase information to provide requested services under our agreement
+              with you. Online play requires a player identifier. You can play alone without creating an account.
+              We rely on legitimate interests in protecting players, responding to support requests and fixing
+              faults, including Unity diagnostics. We handle requests and keep records when required by law.
+            </p>
+            <p>
+              Where we ask permission for play data, iOS Crashlytics, personalised ads or campaign measurement,
+              the basis is your consent. Where allowed by law, we rely on legitimate interests in understanding
+              game performance and funding the game through optional ads. You can change choices at any time.
+              Withdrawal leaves earlier lawful processing unaffected.
+            </p>
+            <p>
+              Where supported, Apple or Google Play may provide an age range. The game uses it locally to
+              restrict ads for under-18s. It does not save the range or include it in game analytics.
+              We do not make solely automated decisions with legal or similarly significant effects.
             </p>
           </>
         ),
@@ -627,7 +694,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             Depending on where you live, for example in the European Union, the United Kingdom or Türkiye (KVKK), you
-            may have the right to access, correct or delete your data, and to object to how it is used. Write to {mail}{" "}
+            may have rights of access, correction, erasure, portability, restriction and objection. Write to {mail}{" "}
             to use these rights. You can also complain to your data protection authority. The data controller is{" "}
             {DATA_CONTROLLER}.
           </p>
@@ -710,8 +777,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             Sledlings 13 yaş ve üzeri oyuncular içindir; çocuklara yönelik değildir ve içindeki reklamlar genel
-            izleyiciye uygun olanlarla sınırlıdır. 13 yaşından küçük bir çocuğun oyunda çevrim içi hesabı olduğunu
-            düşünüyorsanız {mail} adresine yazın, hesabı sileriz.
+            izleyiciye uygun olanlarla sınırlıdır. 13 yaşından küçük bir çocuğa ait hesap veya oyun verisi
+            tuttuğumuzu düşünüyorsanız {mail} adresine yazın. İlgili kayıtları bulup silelim.
           </p>
         ),
       },
@@ -901,7 +968,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 almanın adımları (açıldı, tamamlandı, iptal edildi veya başarısız oldu); ödeme bilgileriniz asla;
               </li>
               <li>denediğiniz, satın aldığınız ve giydiğiniz kostüm parçaları;</li>
-              <li>ödüllü video teklifi ve videonun oynayıp oynamadığı;</li>
+              <li>video teklifleri, oynatma, reklamın yeri, ağı, geliri ve para birimi, Online, Race now ve Leave
+                düğmelerine dokunuşlar, eşleşme sonuçları ve grup büyüklüğü,</li>
               <li>
                 çevrim içi adımlar: bir yarış bulmanın ne kadar sürdüğü, açılan ve katılınan odalar ve hangi yolla
                 katıldığınız (kod, davet, arkadaş listeniz) ve bağlantının sürüp sürmediği;
@@ -932,13 +1000,15 @@ const COPY: Record<LegalLang, LegalCopy> = {
       },
       {
         id: "transfers",
-        title: "Oyun verileri nerede işlenir?",
+        title: "Veriler nerede işlenir?",
         body: (
           <>
             <p>
-              Google Analytics for Firebase, oyun verilerini bizim adımıza işler. Veriler yaşadığınız ülkenin
-              dışında da işlenebilir. Yurt dışı aktarımları ve geçerli güvenceler hakkında bilgi almak için
-              {" "}{mail} adresine yazabilirsiniz.
+              Destek ekibimiz Türkiye’dedir. Unity çevrim içi oyun, yedekleme ve tanılama hizmetlerini sunar.
+              Google analiz, iOS çökme raporları ve reklamları, Apple ve Google mağazaları işletir.
+              Meta izin verilen yerlerde kampanyaları ölçer. Vercel bu siteyi barındırır. Veriler ABD’de ve
+              başka ülkelerde işlenebilir. Aktarım yapılan ülkeler, aktarım düzenlemeleri ve uygulanan
+              güvencelerin örnekleri için {mail} adresine yazabilirsiniz.
             </p>
             {brazilNotice}
           </>
@@ -957,8 +1027,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <strong>Google AdMob</strong>’dan gelir.
             </p>
             <p>
-              1.0.4 sürümünden itibaren Garaj veya Gardırop’ta jetonunuz yetmediğinde günlük sınır dahilinde
-              ek jeton kazanmak için video izleyebilirsiniz. Bunun yerine yarışmaya devam edebilirsiniz.
+              1.0.4 sürümünden itibaren Garaj veya Gardırop’ta jetonunuz yetmediğinde günde iki kez video izleyip her seferinde 80 jeton
+              kazanabilirsiniz. Yarış sonu teklifi günde en fazla 20 kez görünür. Bunun yerine yarışmaya devam edebilirsiniz.
             </p>
             <p>
               Bir reklamı göstermek ve ölçmek için AdMob IP adresinizi (ve buradan yaklaşık bir konumu), cihazın ve
@@ -995,8 +1065,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’de Meta yalnızca Google’ın izin formundaki cevabınız
               buna izin veriyorsa çalışır. Oyunun size kendisinin sorduğu yerlerde yalnızca reklamlara ve ölçüme izin
-              verirseniz çalışır. Diğer yerlerde, siz kapatmadıkça Meta’nın Sınırlı Veri Kullanımı (
-              <span lang="en">Limited Data Use</span>) ayarıyla çalışır. iPhone ve iPad’de Apple’ın sorusunda{" "}
+              verirseniz çalışır. 1.0.4 sürümünde Brezilya için Meta ölçümü kapalıdır. Ölçümün varsayılan olarak
+              açık olduğu diğer bölgelerde Sınırlı Veri Kullanımı talep ederiz. Meta bu ayarı desteklediği yerlerde uygular. iPhone ve iPad’de Apple’ın sorusunda{" "}
               <span lang="en">Ask App Not to Track</span> (Uygulamadan İzlememesini İste) derseniz ya da izlemeyi
               sonradan kapatırsanız Meta kayıt yapmayı bırakır.
             </p>
@@ -1035,9 +1105,14 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 evet demeden hiçbiri başlamaz.
               </li>
               <li>
+                <strong>Brezilya</strong> için 1.0.4 sürümünde cihaz veya Apple mağaza bölgesi Brezilya ise
+                kişiselleştirilmemiş reklam ister, Meta ölçümünü kapatır ve Apple’ın takip iznini sormayız.
+                Android’de telefonun bildirdiği ülkeyi de kontrol ederiz. Daha sıkı bir tercih geçerli değilse
+                oyun verileri başlangıçta açıktır. İstediğiniz zaman kapatabilirsiniz.
+              </li>
+              <li>
                 <strong>Diğer her yerde</strong> oyun verileri, kişiselleştirilmiş reklamlar ve reklamlarımızın
-                ölçülmesi oyunu ilk açtığınızda açıktır ve Meta Sınırlı Veri Kullanımı ile çalışır; siz kapatana kadar
-                böyle kalır. iPhone ve iPad’de kişiselleştirilmiş reklamlar, reklam tanımlayıcısı ve kampanyalarımızın
+                ölçümü siz kapatana kadar açıktır. iPhone ve iPad’de kişiselleştirilmiş reklamlar, reklam tanımlayıcısı ve kampanyalarımızın
                 ölçülmesi yine de Apple’ın sorusunda izin vermenizi gerektirir.
               </li>
             </ul>
@@ -1066,8 +1141,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               iOS’ta 1.0.4 sürümünden itibaren oyun verisi paylaşımı açıksa oyun, bir sonraki açılışta Google
               Firebase Crashlytics’e de çökme bilgisi gönderebilir. Google, hataları bulabilmemiz için çağrı yığınlarını,
               cihaz ve uygulama bilgilerini ve kurulum kimliklerini bizim adımıza işler. Oyuncu hesap kimliğinizi
-              eklemeyiz. Google 90 gün sonra bu kayıtları silmeye başlar. Paylaşımı kapatırsanız Crashlytics’e yeni
-              rapor gönderimi durur. Yukarıdaki Unity raporları ayrı yönetilir.
+              eklemeyiz. Google 90 gün sonra bu kayıtları silmeye başlar. Paylaşımı kapattığınızda bir sonraki açılıştan itibaren otomatik Crashlytics toplaması durur. Yukarıdaki Unity raporları ayrı yönetilir.
             </p>
           </>
         ),
@@ -1104,7 +1178,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 <a href={LINKS.unity}>Unity’nin oyunculara yönelik gizlilik politikası</a>.
               </li>
               <li>
-                <strong>Google</strong>, oyun verilerini alan Google Analytics for Firebase’i çalıştırır; bunun için
+                <strong>Google</strong>, Google Analytics for Firebase ve iOS’ta Crashlytics hizmetlerini sunar.
                 Google verileri bizim adımıza, veri işleyen olarak işler. Google ayrıca reklamları gösteren AdMob’u,
                 onun izin formunu ve kampanyalarımızı ölçtüğümüz Google Ads’i çalıştırır; bunlarda Google verileri kendi
                 şartlarına göre kullanır. Google,{SIGN_IN.google ? " Google ile girişi," : ""} Google Play’i ve Android’de 1.0.2
@@ -1126,15 +1200,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>Her biri verileri kendi gizlilik politikasına göre işler.</p>
             <h3>Unity’nin verileri kendi amaçlarıyla kullanması</h3>
             <p>
-              Oyunun Unity ayarlarında Unity’nin temel verilerini ve ek önerilen verilerini açtık. Ek veriler, oturum
-              ayrıntılarını ve Unity motorunun cihazda nasıl çalıştığına ilişkin verileri kapsar.
+              Unity hizmet ayarları temel veriler ile oturum ve motor performansı gibi önerilen teknik verilere
+              izin verir. Unity toplu verileri kendi gizlilik politikası kapsamında hizmetlerini iyileştirmek için kullanabilir.
             </p>
             <p>
-              Unity, oyunun verilerini toplu hâlde ve diğer geliştiricilerin verileriyle birleştirerek anonimleştirilmiş
-              karşılaştırmalar ve sektör analizleri için, kendi modellerini ve ürünlerini geliştirmek için ve bize
-              öneriler sunmak için de kullanabilir. Bu kullanımlarda Unity ayrı bir veri sorumlusudur; bunlardan kendi
-              gizlilik politikasına ve Unity ile kabul ettiğimiz veri koruma şartlarına göre sorumludur. Unity’nin destek
-              ekibinin oyunun verilerine erişimi yoktur; Unity’nin hiçbir reklam ürününün de erişimi yoktur.
+              Oyun, Unity Analytics ve Unity Ads için izin durumunu kapalı tutar. Çevrim içi hizmetler ve Unity
+              Diagnostics ayrı çalışır.
             </p>
           </>
         ),
@@ -1178,9 +1249,34 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               <strong>Google’ın daha önce aldığı oyun verileri</strong> adınıza veya oyuncu hesabınıza bağlı değildir:
               onları ancak uygulama örneği kimliğiyle bulabiliriz. <strong lang="en">{ASK_PATH}</strong> yolunu açın:
-              oyun, bu kimliği içeren ve sizinle ilgili başka hiçbir bilgi taşımayan bir e-posta açar. Gönderdiğinizde
-              30 gün içinde bu verilerin silinmesini Google’dan ister ve size yanıt veririz. Bu, oyun verilerini
+              oyun ilgili kimliklerle bir e-posta hazırlar. Gönderdiğinizde Google’dan silme işlemini ister ve size
+              haber veririz. Google silme işlemini yaklaşık iki ay içinde tamamlar. Bu, oyun verilerini
               kapattıktan veya hesabınızı sildikten sonra da 90 güne kadar çalışır.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "purposes",
+        title: "Verileri neden işliyoruz?",
+        body: (
+          <>
+            <p>
+              Hesap, oda ve satın alma bilgilerini talep ettiğiniz hizmetleri sözleşmemiz kapsamında sunmak için
+              kullanırız. Çevrim içi oyun için oyuncu kimliği gerekir. Tek başınıza hesap açmadan oynayabilirsiniz.
+              Oyuncuları korumak, destek vermek ve Unity tanılama raporlarıyla hataları gidermek için meşru
+              menfaatimize dayanırız. Yasal zorunluluk varsa kayıt tutar ve başvuruları yanıtlarız.
+            </p>
+            <p>
+              Oyun verileri, iOS Crashlytics, kişiselleştirilmiş reklam veya kampanya ölçümünde izin istediğimiz
+              yerlerde hukuki dayanağımız rızanızdır. Kanunun izin verdiği yerlerde oyunun performansını anlamak ve
+              isteğe bağlı reklamlarla oyunu finanse etmek için meşru menfaatimize dayanırız. Seçimlerinizi dilediğiniz
+              zaman değiştirebilirsiniz. Rızanızı geri çekmeniz önceki hukuka uygun işlemleri etkilemez.
+            </p>
+            <p>
+              Apple veya Google Play desteklenen cihazlarda yaş aralığı iletebilir. Oyun bunu 18 yaş altındaki
+              oyuncular için reklamları sınırlamak üzere cihazda kullanır. Yaş aralığını kaydetmez, oyun analizlerine
+              eklemez. Yalnız otomatik işleme dayalı hukuki veya benzer ağırlıkta sonuç doğuran kararlar vermeyiz.
             </p>
           </>
         ),
@@ -1191,7 +1287,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             Yaşadığınız yere bağlı olarak (örneğin Avrupa Birliği, Birleşik Krallık veya Türkiye’de KVKK kapsamında)
-            verilerinize erişme, bunları düzeltme veya sildirme ve kullanılmalarına itiraz etme hakkınız olabilir. Bu
+            erişim, düzeltme, silme, taşıma, işlemeyi kısıtlama ve itiraz haklarınız olabilir. Bu
             haklarınızı kullanmak için {mail} adresine yazın. Ayrıca veri koruma otoritenize şikâyette bulunabilirsiniz.
             Veri sorumlusu: {DATA_CONTROLLER}.
           </p>

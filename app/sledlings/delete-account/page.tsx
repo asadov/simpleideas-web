@@ -152,7 +152,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 The game opens an email to us with the subject {en("Sledlings play data deletion")}, containing the
                 app-instance ID and nothing else about you. Send it.
               </li>
-              <li>Within 30 days of your email, we ask Google to delete the play data for that ID and reply to you.</li>
+              <li>Within 30 days of your email, we ask Google to delete the play data for that ID and reply to you. Google completes removal in about two months.</li>
             </ol>
             <p>
               This works while play data is on, and for up to 90 days after you turn it off or delete your account: the
@@ -332,7 +332,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 Oyun, {en("Sledlings play data deletion")} konulu ve uygulama örneği kimliğini içeren, sizinle ilgili
                 başka hiçbir bilgi taşımayan bir e-posta açar. Bu e-postayı gönderin.
               </li>
-              <li>E-postanızdan itibaren 30 gün içinde o kimliğe ait oyun verilerinin silinmesini Google’dan ister ve size yanıt veririz.</li>
+              <li>E-postanızdan itibaren 30 gün içinde o kimliğe ait oyun verilerinin silinmesini Google’dan ister ve size yanıt veririz. Google silme işlemini yaklaşık iki ay içinde tamamlar.</li>
             </ol>
             <p>
               Bu, oyun verileri açıkken ve onları kapattıktan veya hesabınızı sildikten sonra 90 güne kadar çalışır:

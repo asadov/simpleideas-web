@@ -62,7 +62,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summaryLabel: "In short",
     summary: [
       "The game is for players aged 13 and over, for personal, non-commercial use. The App Store or Google Play terms also apply.",
-      "It is free to play. Coins are won in races, or by choosing to watch a video after a race. Coins and gems have no value outside the game.",
+      "It is free to play. Earn coins in races, through quests or by watching optional videos. Coins and gems have no value outside the game.",
       "Online play is optional. In Online Race you meet players you do not know: you can block, mute or report any of them. Race fair: no cheats, no programs that play for you and no modified versions of the game.",
       "The shop sells gem packs and a Coin Doubler. Payments and refunds go through Apple or Google.",
       "Nothing here takes away the consumer rights the law gives you.",
@@ -224,6 +224,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               The game is free to play. You win coins in races. After a race that paid coins, you can choose to watch a
               short video ad to double that race’s coins; the game never starts an ad by itself. The shop sells packs of
               gems and a Coin Doubler, which doubles the coins of every race. Gems buy costume pieces and packs of coins.
+              From version 1.0.4, you can also use gems for some vehicles, earn gems by claiming all three daily
+              quest rewards and choose a limited number of extra videos when short of coins in the Garage or Wardrobe.
               Coins buy riders, vehicles and some costume pieces. Coins are never sold for money. Nothing you buy is
               random.
             </p>
@@ -338,6 +340,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
+                <time dateTime="2026-12-14">14 December 2026</time> — We clarified how optional videos, daily quests and vehicle purchases work in version 1.0.4.
+              </li>
+              <li>
                 <time dateTime={TERMS_EFFECTIVE}>3 December 2026</time>, version 1.0.2: purchases in the shop, saving
                 progress to an account, names you can type, packs of coins for gems, and what deleting the account
                 removes.
@@ -378,7 +383,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summaryLabel: "Kısaca",
     summary: [
       "Oyun 13 yaş ve üzeri oyuncular içindir; kişisel ve ticari olmayan kullanım içindir. App Store veya Google Play şartları da geçerlidir.",
-      "Ücretsiz oynanır. Jetonlar yarışlarda ya da bir yarıştan sonra isteğe bağlı bir video izlenerek kazanılır. Jetonların ve mücevherlerin oyun dışında değeri yoktur.",
+      "Ücretsiz oynanır. Yarışlardan, görevlerden ve isteğe bağlı videolardan jeton kazanabilirsiniz. Jetonların ve mücevherlerin oyun dışında değeri yoktur.",
       "Çevrim içi oyun isteğe bağlıdır. Online Race’te tanımadığınız oyuncularla karşılaşırsınız: herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Adil yarışın: hile, sizin yerinize oynayan programlar veya oyunun değiştirilmiş sürümleri yok.",
       "Mağaza mücevher (gem) paketleri ve bir Coin Doubler satar. Ödeme ve iadeler Apple veya Google üzerinden yürür.",
       "Buradaki hiçbir şey yasanın size tanıdığı tüketici haklarını ortadan kaldırmaz.",
@@ -546,7 +551,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
               jetonlarını ikiye katlamak için kısa bir reklam videosu izlemeyi seçebilirsiniz; oyun hiçbir reklamı
               kendiliğinden başlatmaz. Mağaza mücevher (<span lang="en">gem</span>) paketleri ve her yarışın jetonlarını
               ikiye katlayan bir <span lang="en">Coin Doubler</span> satar. Mücevherlerle kostüm parçaları ve jeton
-              paketleri alınır. Jetonlarla karakterler, araçlar ve bazı kostüm parçaları alınır. Jetonlar hiçbir zaman
+              paketleri alınır. 1.0.4 sürümünden itibaren bazı araçları da mücevherle alabilir, üç günlük görev ödülünü
+              topladığınızda mücevher kazanabilir ve Garaj veya Gardırop’ta jetonunuz yetmediğinde günlük sınır
+              dahilinde ek video izlemeyi seçebilirsiniz. Jetonlarla karakterler, araçlar ve bazı kostüm parçaları alınır. Jetonlar hiçbir zaman
               parayla satılmaz. Satın aldığınız hiçbir şey rastgele değildir.
             </p>
             <p>
@@ -664,6 +671,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
               etkilenmez.
             </p>
             <ul>
+              <li>
+                <time dateTime="2026-12-14">14 Aralık 2026</time> — 1.0.4 sürümünde isteğe bağlı videoların, günlük görevlerin ve araç satın almanın nasıl çalıştığını açıkladık.
+              </li>
               <li>
                 <time dateTime={TERMS_EFFECTIVE}>3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,
                 ilerlemenin bir hesaba kaydedilmesi, kendiniz yazabileceğiniz adlar, mücevherle alınan jeton paketleri ve

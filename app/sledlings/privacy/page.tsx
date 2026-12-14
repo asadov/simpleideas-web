@@ -75,8 +75,8 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
  */
 
 const PAGE_PATH = "/sledlings/privacy";
-/* Publish on the day 1.0.2 is submitted: set this, the two shown dates and the "Changes" entry to that day. */
-const POLICY_EFFECTIVE = "2026-12-03";
+/* Check the effective date against publication. Keep earlier revisions dated separately. */
+const POLICY_EFFECTIVE = "2026-12-14";
 
 const LINKS = {
   unity: "https://unity.com/legal/game-player-and-app-user-privacy-policy",
@@ -97,6 +97,33 @@ const DELETE_PATH = "Settings › Services › Delete account";
 const KEEP_PATH = "Settings › Services › Keep your account";
 const RESTORE_PATH = "Settings › Services";
 
+const brazilNotice = (
+  <div lang="pt-BR">
+    <p>
+      <strong>Transferência internacional de dados de jogo</strong>
+    </p>
+    <p>
+      O controlador é {DATA_CONTROLLER}, na Turquia. Para entender o uso do jogo e melhorar as corridas, a loja e
+      os vídeos opcionais, exportamos diariamente eventos do Google Analytics para o Google Cloud BigQuery nos
+      Estados Unidos. O Google processa os dados em nosso nome. A exportação inclui eventos de jogo, um identificador
+      da instalação, informações do dispositivo e localização aproximada. Desativamos a opção de incluir
+      identificadores de publicidade na exportação. Os dados exportados não são usados para personalizar anúncios.
+    </p>
+    <p>
+      A configuração do Analytics é de 14 meses. As tabelas diárias do BigQuery Sandbox expiram após 60 dias.
+      O Google Cloud controla o acesso por permissões e criptografa os dados armazenados. Cabe a nós limitar o acesso,
+      escolher a finalidade e responder às solicitações. No Brasil, a coleta de dados de jogo começa por padrão.
+      Para interromper novos envios, use <strong lang="en">{CHOICES_PATH}</strong>.
+    </p>
+    <p>
+      Para solicitar acesso, correção, exclusão, informações sobre o compartilhamento ou uma cópia das garantias
+      aplicáveis, ou para se opor ao tratamento, escreva para {mail}. Para localizar eventos no Analytics e na
+      exportação, use <strong lang="en">{ASK_PATH}</strong> e envie o e-mail gerado. Você também pode apresentar
+      uma petição à <a href="https://www.gov.br/anpd/pt-br">ANPD</a>.
+    </p>
+  </div>
+);
+
 const COPY: Record<LegalLang, LegalCopy> = {
   en: {
     metaTitle: "Privacy Policy · Sledlings: Kart Rush",
@@ -105,7 +132,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Privacy Policy",
     meta: (
       <>
-        Sledlings: Kart Rush · Effective date: <time dateTime={POLICY_EFFECTIVE}>3 December 2026</time>
+        Sledlings: Kart Rush · Effective date: <time dateTime={POLICY_EFFECTIVE}>14 December 2026</time>
       </>
     ),
     intro: (
@@ -117,13 +144,14 @@ const COPY: Record<LegalLang, LegalCopy> = {
     ),
     summaryLabel: "In short",
     summary: [
+      <a key="transfers" href="#transfers">We export play data to Google BigQuery in the United States. <span lang="pt-BR">Aviso para o Brasil</span></a>,
       "You can play alone without an account. Your progress, settings and choices stay on your device.",
       "Online play needs no sign-up: the game asks once, then Unity creates an anonymous account for you. Other players see your name and your rider, vehicle and costume. The game gives you a name of two words from a list; you can keep it or type one of your own, which is checked before it is saved. In Online Race you meet players you do not know, and you can block, mute or report any of them. There is no chat.",
       `If you want to keep your progress on a new phone, you can save it to an account: ${joinList(savingWays("ios", "en", USERNAME_OWN), "en")} (on Android, from version 1.0.2: ${joinList(savingWays("android", "en", USERNAME_ANY), "en")}). This is optional.`,
       "Play data about how the game is played goes to Google Analytics for Firebase. Where the law asks for it, the game asks you first; elsewhere it is on until you turn it off. It is never used to show or target ads.",
-      "The only ad is a video you choose to watch after a race, from Google AdMob. On iPhone and iPad, Apple’s tracking prompt asks you before an ad can use your advertising identifier.",
+      "Google AdMob videos are optional. They can double race coins or, from version 1.0.4, help when you are short of coins. On iPhone and iPad, Apple’s tracking prompt asks you before an ad can use your advertising identifier.",
       "Meta receives the game’s install, and on iPhone and iPad its sessions, to measure our own ads on Facebook and Instagram, only where allowed.",
-      "Crash reports go to Unity. The shop sells gem packs and a Coin Doubler. Apple or Google takes the payment; we never see your card details.",
+      "Unity receives crash reports. From iOS version 1.0.4, Google Firebase Crashlytics also receives reports when play data sharing is on. The shop sells gem packs and a Coin Doubler. Apple or Google takes the payment; we never see your card details.",
       <>
         Change your choices at <strong>{CHOICES_PATH}</strong>. Delete your account at <strong>{DELETE_PATH}</strong>{" "}
         or by email: see <Link href="/sledlings/delete-account">how to delete your account</Link>.
@@ -351,6 +379,25 @@ const COPY: Record<LegalLang, LegalCopy> = {
         ),
       },
       {
+        id: "transfers",
+        title: "Where play data is stored",
+        body: (
+          <>
+            <p>
+              We use Google Cloud BigQuery to analyse daily copies of Google Analytics events from iOS and Android.
+              We selected the United States for the BigQuery dataset. Google processes these records for us.
+              We use them to improve races, matchmaking, the shop and optional video offers. We can distinguish
+              installations by a pseudonymous ID. The export includes gameplay, device details and approximate
+              location. We disabled the option to include advertising identifiers and the separate user-data export.
+              We do not use the exported data for ad targeting. Daily tables expire after 60 days in the sandbox.
+              Turning off play data stops new collection. Previously collected events can still be exported.
+              Write to {mail} to ask about transfer safeguards or request a copy.
+            </p>
+            {brazilNotice}
+          </>
+        ),
+      },
+      {
         id: "ads",
         title: "Ads",
         body: (
@@ -360,6 +407,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
               and room races, the results offer to double that race’s coins if you watch a short video. Watching to the
               end doubles the coins; closing it early changes nothing. There are no banners, and no ad starts by
               itself. The ads come from <strong>Google AdMob</strong>.
+            </p>
+            <p>
+              From version 1.0.4, when a coin purchase in the Garage or Wardrobe exceeds your balance, you may
+              also be offered a video for extra coins, subject to a daily limit. You can keep racing instead.
             </p>
             <p>
               To show and measure an ad, AdMob receives your IP address (and an approximate location from it),
@@ -452,12 +503,21 @@ const COPY: Record<LegalLang, LegalCopy> = {
         id: "crashes",
         title: "Crash reports and technical data",
         body: (
-          <p>
-            The game sends crash and error reports to Unity Diagnostics, with an installation ID and not linked to your
-            account, so we can find and fix problems. They are kept for 90 days. When Unity’s online services start,
-            Unity’s services software may also send Unity technical data about how it runs. There is no switch for
-            these in the game, and your privacy choices do not cover them.
-          </p>
+          <>
+            <p>
+              The game sends crash and error reports to Unity Diagnostics, with an installation ID and not linked to your
+              account, so we can find and fix problems. They are kept for 90 days. When Unity’s online services start,
+              Unity’s services software may also send Unity technical data about how it runs. There is no switch for
+              these in the game, and your privacy choices do not cover them.
+            </p>
+            <p>
+              From version 1.0.4 on iOS, if play data sharing is enabled, the game can also send crash information to
+              Google Firebase Crashlytics on the next launch. Google processes stack traces, device and app details
+              and installation identifiers for us to diagnose bugs. We do not add your player account ID.
+              Google begins removing these reports after 90 days. Turning off play data stops new submissions to
+              Crashlytics. The Unity reporting described above is managed separately.
+            </p>
+          </>
         ),
       },
       {
@@ -465,7 +525,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
         title: "Purchases",
         body: (
           <p>
-            The shop sells three packs of gems and a Coin Doubler. Gems buy costume pieces and packs of coins. Nothing
+            The shop sells three packs of gems and a Coin Doubler. Gems buy costume pieces, coin packs and, from version 1.0.4, some vehicles. Nothing
             you buy is random.
             The payment is made to Apple or Google, who handle your card and the receipt; no card details reach us. The
             game receives the store’s result of the purchase and keeps a one-way ID of each delivered purchase, so that
@@ -534,7 +594,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 Online data, including your public profile, the results of your races in rooms, the name service’s
                 record and the cloud backup of your progress, is kept for as long as your player account exists.
               </li>
-              <li>Play data is kept by Google for 14 months.</li>
+              <li>Analytics retention is set to 14 months. BigQuery daily tables expire after 60 days.</li>
               <li>Crash reports are kept for 90 days.</li>
               <li>
                 After you turn play data off or delete your account, the game keeps the app-instance ID on your device,
@@ -563,7 +623,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <strong>Play data Google already received</strong> is not linked to your name or player account: we can
               find it only with the app-instance ID. Open <strong>{ASK_PATH}</strong>: the game opens an email to us
               with that ID and nothing else about you. Send it, and we ask Google to delete that data within 30 days
-              and reply when we have. This also works after you have turned play data off or deleted your account, for
+              and reply when we have. We also check the BigQuery export for that ID and handle deletion there separately. This also works after you have turned play data off or deleted your account, for
               up to 90 days.
             </p>
           </>
@@ -602,7 +662,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime={POLICY_EFFECTIVE}>3 December 2026</time>, version 1.0.2: purchases in the shop, saving
+                <time dateTime={POLICY_EFFECTIVE}>14 December 2026</time> — We added the US analytics export, how to request deletion of exported events and the optional videos and iOS crash reporting in version 1.0.4.
+              </li>
+              <li>
+                <time dateTime="2026-12-03">3 December 2026</time>, version 1.0.2: purchases in the shop, saving
                 progress to an account, names you can type, more detail on play data, what deleting the account
                 removes, and how the game on Android decides whether to ask you about play data and ads.
               </li>
@@ -620,7 +683,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Yürürlük tarihi:{" "}
-        <time dateTime={POLICY_EFFECTIVE}>3 Aralık 2026</time>
+        <time dateTime={POLICY_EFFECTIVE}>14 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -633,13 +696,14 @@ const COPY: Record<LegalLang, LegalCopy> = {
     ),
     summaryLabel: "Kısaca",
     summary: [
+      <a key="transfers" href="#transfers">Oyun verilerini ABD’deki Google BigQuery’ye aktarıyoruz. <span lang="pt-BR">Aviso para o Brasil</span></a>,
       "Hesap olmadan tek başınıza oynayabilirsiniz. İlerlemeniz, ayarlarınız ve seçimleriniz cihazınızda kalır.",
       "Çevrim içi oyun için kayıt gerekmez: oyun bir kez sorar, sonra Unity sizin için anonim bir hesap oluşturur. Diğer oyuncular adınızı, karakterinizi, aracınızı ve kostümünüzü görür. Oyun size bir listeden iki kelimelik bir ad verir; bu adı tutabilir ya da kendiniz bir ad yazabilirsiniz; yazdığınız ad kaydedilmeden önce denetlenir. Online Race’te tanımadığınız oyuncularla karşılaşırsınız; herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Sohbet yoktur.",
       `İlerlemenizi yeni bir telefonda da sürdürmek isterseniz onu bir hesaba kaydedebilirsiniz: ${joinList(savingWays("ios", "tr", USERNAME_OWN), "tr")} (Android’de 1.0.2 sürümünden itibaren: ${joinList(savingWays("android", "tr", USERNAME_ANY), "tr")}). Bu isteğe bağlıdır.`,
       "Oyunun nasıl oynandığına dair oyun verileri Google Analytics for Firebase’e gider. Yasanın gerektirdiği yerlerde oyun önce size sorar; diğer yerlerde siz kapatana kadar açıktır. Size reklam göstermek veya reklam hedeflemek için asla kullanılmaz.",
-      "Tek reklam, bir yarıştan sonra izlemeyi sizin seçtiğiniz, Google AdMob’dan gelen bir videodur. iPhone ve iPad’de bir reklamın reklam tanımlayıcınızı kullanabilmesi için önce Apple’ın izleme sorusu size sorulur.",
+      "Google AdMob videoları isteğe bağlıdır. Yarış jetonlarını ikiye katlayabilir, 1.0.4 sürümünden itibaren jetonunuz eksikse ek jeton kazandırabilir. iPhone ve iPad’de bir reklamın reklam tanımlayıcınızı kullanabilmesi için önce Apple’ın izleme sorusu size sorulur.",
       "Meta, kendi reklamlarımızı Facebook ve Instagram’da ölçmek için oyunun kurulumunu, iPhone ve iPad’de ayrıca oturumlarını, yalnızca izin verilen yerlerde alır.",
-      "Çökme raporları Unity’ye gider. Mağaza mücevher (gem) paketleri ve bir Coin Doubler satar. Ödemeyi Apple veya Google alır; kart bilgilerinizi hiçbir zaman görmeyiz.",
+      "Çökme raporları Unity’ye gider. iOS 1.0.4 sürümünden itibaren oyun verisi paylaşımı açıksa Google Firebase Crashlytics de rapor alır. Mağaza mücevher (gem) paketleri ve bir Coin Doubler satar. Ödemeyi Apple veya Google alır; kart bilgilerinizi hiçbir zaman görmeyiz.",
       <>
         Seçimlerinizi <strong lang="en">{CHOICES_PATH}</strong> yolundan değiştirin. Hesabınızı{" "}
         <strong lang="en">{DELETE_PATH}</strong> yolundan veya e-postayla silebilirsiniz: bkz.{" "}
@@ -875,6 +939,26 @@ const COPY: Record<LegalLang, LegalCopy> = {
         ),
       },
       {
+        id: "transfers",
+        title: "Oyun verileri nerede saklanır?",
+        body: (
+          <>
+            <p>
+              iOS ve Android için Google Analytics olaylarının günlük kopyalarını Google Cloud BigQuery’ye aktarıyoruz.
+              BigQuery veri kümesinin konumu olarak ABD’yi seçtik. Google bu kayıtları bizim adımıza işler.
+              Yarışları, eşleştirmeyi, mağazayı ve isteğe bağlı video tekliflerini geliştirmek için bu kayıtları inceleriz.
+              Bir kurulumun olaylarını rastgele oluşturulmuş bir kimlikle ayırt edebiliriz. Kayıtlarda oyun olayları,
+              cihaz bilgileri ve yaklaşık konum yer alır. Reklam kimliklerini dahil etme ve ayrı kullanıcı verisi
+              aktarımı seçeneklerini kapattık. Bu kopyayı reklam hedeflemek için kullanmayız. Sandbox’taki günlük
+              tabloların süresi 60 gün sonra dolar. Paylaşımı kapatırsanız yeni oyun verisi toplamayı durdururuz.
+              Önceden toplanan olaylar yine de aktarılabilir. Aktarım güvenceleri hakkında bilgi veya bir kopya
+              istemek için {mail} adresine yazabilirsiniz.
+            </p>
+            {brazilNotice}
+          </>
+        ),
+      },
+      {
         id: "ads",
         title: "Reklamlar",
         body: (
@@ -885,6 +969,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
               katlamayı önerir. Sonuna kadar izlerseniz jetonlar ikiye katlanır; erken kapatırsanız hiçbir şey değişmez.
               Banner reklam yoktur ve hiçbir reklam kendiliğinden başlamaz. Reklamlar{" "}
               <strong>Google AdMob</strong>’dan gelir.
+            </p>
+            <p>
+              1.0.4 sürümünden itibaren Garaj veya Gardırop’ta jetonunuz yetmediğinde günlük sınır dahilinde
+              ek jeton kazanmak için video izleyebilirsiniz. Bunun yerine yarışmaya devam edebilirsiniz.
             </p>
             <p>
               Bir reklamı göstermek ve ölçmek için AdMob IP adresinizi (ve buradan yaklaşık bir konumu), cihazın ve
@@ -981,12 +1069,21 @@ const COPY: Record<LegalLang, LegalCopy> = {
         id: "crashes",
         title: "Çökme raporları ve teknik veriler",
         body: (
-          <p>
-            Oyun, sorunları bulup düzeltebilmemiz için çökme ve hata raporlarını, hesabınıza bağlanmadan, bir kurulum
-            kimliğiyle Unity Diagnostics’e gönderir. Raporlar 90 gün saklanır. Unity’nin çevrim içi hizmetleri
-            başladığında Unity’nin hizmet yazılımı da Unity’ye kendi çalışmasıyla ilgili teknik veriler gönderebilir.
-            Oyunda bunlar için bir anahtar yoktur ve gizlilik seçimleriniz bunları kapsamaz.
-          </p>
+          <>
+            <p>
+              Oyun, sorunları bulup düzeltebilmemiz için çökme ve hata raporlarını, hesabınıza bağlanmadan, bir kurulum
+              kimliğiyle Unity Diagnostics’e gönderir. Raporlar 90 gün saklanır. Unity’nin çevrim içi hizmetleri
+              başladığında Unity’nin hizmet yazılımı da Unity’ye kendi çalışmasıyla ilgili teknik veriler gönderebilir.
+              Oyunda bunlar için bir anahtar yoktur ve gizlilik seçimleriniz bunları kapsamaz.
+            </p>
+            <p>
+              iOS’ta 1.0.4 sürümünden itibaren oyun verisi paylaşımı açıksa oyun, bir sonraki açılışta Google
+              Firebase Crashlytics’e de çökme bilgisi gönderebilir. Google, hataları bulabilmemiz için çağrı yığınlarını,
+              cihaz ve uygulama bilgilerini ve kurulum kimliklerini bizim adımıza işler. Oyuncu hesap kimliğinizi
+              eklemeyiz. Google 90 gün sonra bu kayıtları silmeye başlar. Paylaşımı kapatırsanız Crashlytics’e yeni
+              rapor gönderimi durur. Yukarıdaki Unity raporları ayrı yönetilir.
+            </p>
+          </>
         ),
       },
       {
@@ -995,7 +1092,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             Mağaza üç mücevher (<span lang="en">gem</span>) paketi ve bir <span lang="en">Coin Doubler</span> satar.
-            Mücevherlerle kostüm parçaları ve jeton paketleri alınır. Satın aldığınız hiçbir şey rastgele değildir. Ödeme, kartınızı ve
+            Mücevherlerle kostüm parçaları, jeton paketleri ve 1.0.4 sürümünden itibaren bazı araçlar alınır. Satın aldığınız hiçbir şey rastgele değildir. Ödeme, kartınızı ve
             makbuzu yöneten Apple’a veya Google’a yapılır; kart bilgileri bize hiç ulaşmaz. Oyun, mağazadan satın
             almanın sonucunu alır ve aynı satın almanın iki kez yüklenmemesi için teslim edilen her satın almanın tek
             yönlü (geri çözülemeyen) bir kimliğini tutar. Bakiyeleriniz ve satın aldıklarınız cihazınızdaki kayıtta ve,
@@ -1066,7 +1163,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 Herkese açık profiliniz, odalardaki yarışlarınızın sonuçları, ad hizmetinin kaydı ve ilerlemenizin bulut
                 yedeği dahil çevrim içi veriler, oyuncu hesabınız var olduğu sürece saklanır.
               </li>
-              <li>Oyun verileri Google tarafından 14 ay saklanır.</li>
+              <li>Analytics saklama süresi 14 aydır. BigQuery günlük tablolarının süresi 60 gün sonra dolar.</li>
               <li>Çökme raporları 90 gün saklanır.</li>
               <li>
                 Oyun verilerini kapattıktan veya hesabınızı sildikten sonra, o oyun verilerinin silinmesini yine de
@@ -1096,7 +1193,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <strong>Google’ın daha önce aldığı oyun verileri</strong> adınıza veya oyuncu hesabınıza bağlı değildir:
               onları ancak uygulama örneği kimliğiyle bulabiliriz. <strong lang="en">{ASK_PATH}</strong> yolunu açın:
               oyun, bu kimliği içeren ve sizinle ilgili başka hiçbir bilgi taşımayan bir e-posta açar. Gönderdiğinizde
-              30 gün içinde bu verilerin silinmesini Google’dan ister ve size yanıt veririz. Bu, oyun verilerini
+              30 gün içinde bu verilerin silinmesini Google’dan ister ve size yanıt veririz. BigQuery kopyasında da bu kimliği arar ve silme talebini ayrıca ele alırız. Bu, oyun verilerini
               kapattıktan veya hesabınızı sildikten sonra da 90 güne kadar çalışır.
             </p>
           </>
@@ -1135,7 +1232,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime={POLICY_EFFECTIVE}>3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,
+                <time dateTime={POLICY_EFFECTIVE}>14 Aralık 2026</time> — ABD’ye analiz verisi aktarımını, aktarılan kayıtların silinmesi için başvuru yolunu ve 1.0.4 sürümündeki isteğe bağlı videoları ve iOS çökme raporlarını açıkladık.
+              </li>
+              <li>
+                <time dateTime="2026-12-03">3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,
                 ilerlemenin bir hesaba kaydedilmesi, kendiniz yazabileceğiniz adlar, oyun verileri hakkında daha fazla
                 ayrıntı, hesap silmenin kaldırdıkları ve Android’de oyunun oyun verileri ile reklamlar hakkında size sorup
                 sormayacağına nasıl karar verdiği.

@@ -38,7 +38,7 @@ import styles from "../sledlings.module.css";
 
 const PAGE_PATH = "/sledlings/delete-account";
 /* Publish on the day 1.0.2 is submitted: set this and the two shown dates to that day. */
-const UPDATED = "2026-12-03";
+const UPDATED = "2026-12-14";
 
 const SUBJECT = { en: "Delete my Sledlings account", tr: "Sledlings hesabımı silin" };
 const mailFor = (lang: LegalLang) => (
@@ -65,7 +65,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Delete your account",
     meta: (
       <>
-        Sledlings: Kart Rush · Simple Ideas · Last updated: <time dateTime={UPDATED}>3 December 2026</time>
+        Sledlings: Kart Rush · Simple Ideas · Last updated: <time dateTime={UPDATED}>14 December 2026</time>
       </>
     ),
     intro: (
@@ -153,6 +153,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 app-instance ID and nothing else about you. Send it.
               </li>
               <li>Within 30 days of your email, we ask Google to delete the play data for that ID and reply to you.</li>
+              <li>We also check the daily Google BigQuery export in the United States for matching installation IDs and handle deletion separately. One request covers both services.</li>
             </ol>
             <p>
               This works while play data is on, and for up to 90 days after you turn it off or delete your account: the
@@ -235,7 +236,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Simple Ideas · Son güncelleme:{" "}
-        <time dateTime={UPDATED}>3 Aralık 2026</time>
+        <time dateTime={UPDATED}>14 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -333,6 +334,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 başka hiçbir bilgi taşımayan bir e-posta açar. Bu e-postayı gönderin.
               </li>
               <li>E-postanızdan itibaren 30 gün içinde o kimliğe ait oyun verilerinin silinmesini Google’dan ister ve size yanıt veririz.</li>
+              <li>ABD’deki Google BigQuery günlük kopyalarında aynı kurulum kimliklerini arar, silme talebini ayrıca ele alırız. İki hizmet için tek başvuru yeterlidir.</li>
             </ol>
             <p>
               Bu, oyun verileri açıkken ve onları kapattıktan veya hesabınızı sildikten sonra 90 güne kadar çalışır:

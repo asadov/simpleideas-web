@@ -125,7 +125,8 @@ const brazilNotice = (
     </ul>
     <p>
       Usamos os dados necessários para executar o jogo e entregar compras, para proteger o serviço,
-      resolver falhas e cumprir obrigações legais. Quando disponível, a faixa etária informada pela loja é usada
+      resolver falhas e cumprir obrigações legais. No iOS 26.4 ou posterior, o jogo só solicita a faixa
+      etária quando a Apple indica que isso é obrigatório. No Android, o Google Play pode informar a faixa etária. Usamos a informação
       apenas no aparelho para limitar anúncios para menores de 18 anos. Quando pedimos consentimento, você pode retirá-lo.
       Se uma criança menor de 13 anos tiver uma conta ou dados de jogo, entre em contato conosco.
     </p>
@@ -178,7 +179,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summary: [
       <a key="transfers" href="#transfers">How Google processes play data. <span lang="pt-BR">Aviso para o Brasil</span></a>,
       "You can play alone without an account. Your progress, settings and choices stay on your device.",
-      "Online play needs no sign-up: the game asks once, then Unity creates an anonymous account for you. Other players see your name and your rider, vehicle and costume. The game gives you a name of two words from a list; you can keep it or type one of your own, which is checked before it is saved. In Online Race you meet players you do not know, and you can block, mute or report any of them. There is no chat.",
+      "Online play needs no sign-up: the game asks once, then Unity creates an anonymous account for you. Other players see your name and your rider, vehicle and costume. The game gives you a name of two words from a list; you can keep it or type one of your own, which is checked before it is saved. In Online Race you meet players you do not know, and you can block, mute or report any of them. There is no free-text chat.",
       `If you want to keep your progress on a new phone, you can save it to an account: ${joinList(savingWays("ios", "en", USERNAME_OWN), "en")} (on Android, from version 1.0.2: ${joinList(savingWays("android", "en", USERNAME_ANY), "en")}). This is optional.`,
       "Play data about how the game is played goes to Google Analytics for Firebase. Where the law asks for it, the game asks you first; elsewhere it is on until you turn it off. It is never used to show or target ads.",
       "Google AdMob videos are optional. They can double race coins or, from version 1.0.4, help when you are short of coins. On iPhone and iPad, Apple’s tracking prompt asks you before an ad can use your advertising identifier.",
@@ -304,7 +305,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               act on a report within one day.
             </p>
             <p>
-              There is no chat. Players cannot send typed text to each other. The only thing a player types that others
+              There is no free-text chat. Players cannot send typed text to each other. The only thing a player types that others
               see is their name, which is checked before it is saved. Messages are fixed phrases and emotes.
             </p>
           </>
@@ -681,8 +682,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
               Withdrawal leaves earlier lawful processing unaffected.
             </p>
             <p>
-              Where supported, Apple or Google Play may provide an age range. The game uses it locally to
-              restrict ads for under-18s. It does not save the range or include it in game analytics.
+              On iOS 26.4 or later, the game requests an age range only when Apple reports that it is required.
+              Google Play may provide an age signal on Android. The game uses this information on your device to
+              restrict ads for players under 18. It does not save the range or include it in game analytics.
               We do not make solely automated decisions with legal or similarly significant effects.
             </p>
           </>
@@ -757,7 +759,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summary: [
       <a key="transfers" href="#transfers">Google oyun verilerini nasıl işler? <span lang="pt-BR">Aviso para o Brasil</span></a>,
       "Hesap olmadan tek başınıza oynayabilirsiniz. İlerlemeniz, ayarlarınız ve seçimleriniz cihazınızda kalır.",
-      "Çevrim içi oyun için kayıt gerekmez: oyun bir kez sorar, sonra Unity sizin için anonim bir hesap oluşturur. Diğer oyuncular adınızı, karakterinizi, aracınızı ve kostümünüzü görür. Oyun size bir listeden iki kelimelik bir ad verir; bu adı tutabilir ya da kendiniz bir ad yazabilirsiniz; yazdığınız ad kaydedilmeden önce denetlenir. Online Race’te tanımadığınız oyuncularla karşılaşırsınız; herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Sohbet yoktur.",
+      "Çevrim içi oyun için kayıt gerekmez: oyun bir kez sorar, sonra Unity sizin için anonim bir hesap oluşturur. Diğer oyuncular adınızı, karakterinizi, aracınızı ve kostümünüzü görür. Oyun size bir listeden iki kelimelik bir ad verir; bu adı tutabilir ya da kendiniz bir ad yazabilirsiniz; yazdığınız ad kaydedilmeden önce denetlenir. Online Race’te tanımadığınız oyuncularla karşılaşırsınız; herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Serbest metinli sohbet yoktur.",
       `İlerlemenizi yeni bir telefonda da sürdürmek isterseniz onu bir hesaba kaydedebilirsiniz: ${joinList(savingWays("ios", "tr", USERNAME_OWN), "tr")} (Android’de 1.0.2 sürümünden itibaren: ${joinList(savingWays("android", "tr", USERNAME_ANY), "tr")}). Bu isteğe bağlıdır.`,
       "Oyunun nasıl oynandığına dair oyun verileri Google Analytics for Firebase’e gider. Yasanın gerektirdiği yerlerde oyun önce size sorar; diğer yerlerde siz kapatana kadar açıktır. Size reklam göstermek veya reklam hedeflemek için asla kullanılmaz.",
       "Google AdMob videoları isteğe bağlıdır. Yarış jetonlarını ikiye katlayabilir, 1.0.4 sürümünden itibaren jetonunuz eksikse ek jeton kazandırabilir. iPhone ve iPad’de bir reklamın reklam tanımlayıcınızı kullanabilmesi için önce Apple’ın izleme sorusu size sorulur.",
@@ -888,7 +890,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               Bildirimleri bir gün içinde ele almayı hedefliyoruz.
             </p>
             <p>
-              Sohbet yoktur. Oyuncular birbirine yazılı metin gönderemez. Bir oyuncunun yazıp başkalarının gördüğü tek
+              Serbest metinli sohbet yoktur. Bir oyuncunun yazıp başkalarının gördüğü tek
               şey, kaydedilmeden önce denetlenen adıdır. Mesajlar hazır ifadelerden ve <span lang="en">emote</span>’lardan
               (animasyonlu tepkiler) oluşur.
             </p>
@@ -1274,7 +1276,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               zaman değiştirebilirsiniz. Rızanızı geri çekmeniz önceki hukuka uygun işlemleri etkilemez.
             </p>
             <p>
-              Apple veya Google Play desteklenen cihazlarda yaş aralığı iletebilir. Oyun bunu 18 yaş altındaki
+              Oyun, iOS 26.4 ve üzeri sürümlerde yalnızca Apple zorunlu olduğunu bildirdiğinde yaş aralığını ister.
+              Android’de Google Play yaş bilgisi iletebilir. Oyun bu bilgiyi 18 yaş altındaki
               oyuncular için reklamları sınırlamak üzere cihazda kullanır. Yaş aralığını kaydetmez, oyun analizlerine
               eklemez. Yalnız otomatik işleme dayalı hukuki veya benzer ağırlıkta sonuç doğuran kararlar vermeyiz.
             </p>

@@ -188,7 +188,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               and after a paid change you wait seven days.
             </p>
             <p>
-              There is no chat. Players can send four fixed phrases and emotes. The only thing you type that others see
+              Players can send preset messages and emotes. There is no free-text chat. The only thing you type that others see
               is your name. Online play needs an internet connection and runs on Unity’s online services, so it may not
               always be available.
             </p>
@@ -519,7 +519,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               sonra yedi gün beklersiniz.
             </p>
             <p>
-              Sohbet yoktur. Oyuncular dört hazır ifade ve <span lang="en">emote</span> (animasyonlu tepki)
+              Serbest metinli sohbet yoktur. Oyuncular hazır mesaj ve <span lang="en">emote</span> (animasyonlu tepki)
               gönderebilir. Sizin yazıp başkalarının gördüğü tek şey adınızdır. Çevrim içi oyun internet bağlantısı
               gerektirir ve Unity’nin çevrim içi hizmetleri üzerinde çalışır; bu yüzden her zaman kullanılamayabilir.
             </p>

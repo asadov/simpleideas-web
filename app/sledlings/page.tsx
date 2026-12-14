@@ -191,7 +191,8 @@ export default function SledlingsPage() {
       </p>
       <h3>Can I chat with other players?</h3>
       <p>
-        There is no chat. In a room you can send four fixed phrases and emotes. The only thing you type that others see
+        You can send preset messages and emotes in rooms. In version 1.0.4, tap the smile and then More
+        to see the extra phrases. Each player reads the message in their game language. There is no free-text chat. The only thing you type that others see
         is your name, which is checked before it is saved. You can block, mute or report any player: tap them in a race
         or a room, in your friends list or in the list of players you raced with.
       </p>

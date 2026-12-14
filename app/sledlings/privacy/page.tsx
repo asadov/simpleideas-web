@@ -103,22 +103,19 @@ const brazilNotice = (
       <strong>Transferência internacional de dados de jogo</strong>
     </p>
     <p>
-      O controlador é {DATA_CONTROLLER}, na Turquia. Para entender o uso do jogo e melhorar as corridas, a loja e
-      os vídeos opcionais, exportamos diariamente eventos do Google Analytics para o Google Cloud BigQuery nos
-      Estados Unidos. O Google processa os dados em nosso nome. A exportação inclui eventos de jogo, um identificador
-      da instalação, informações do dispositivo e localização aproximada. Desativamos a opção de incluir
-      identificadores de publicidade na exportação. Os dados exportados não são usados para personalizar anúncios.
+      O controlador é {DATA_CONTROLLER}, na Turquia. O Google Analytics para Firebase processa eventos de jogo
+      em nosso nome para entendermos as corridas, a loja e os vídeos opcionais. Esses dados podem ser processados
+      fora do Brasil. Incluem um identificador da instalação, detalhes do dispositivo e localização aproximada.
+      Não usamos esses eventos para direcionar anúncios.
     </p>
     <p>
-      A configuração do Analytics é de 14 meses. As tabelas diárias do BigQuery Sandbox expiram após 60 dias.
-      O Google Cloud controla o acesso por permissões e criptografa os dados armazenados. Cabe a nós limitar o acesso,
-      escolher a finalidade e responder às solicitações. No Brasil, a coleta de dados de jogo começa por padrão.
-      Para interromper novos envios, use <strong lang="en">{CHOICES_PATH}</strong>.
+      A retenção no Analytics está configurada para 14 meses. No Brasil, a coleta de dados de jogo começa por
+      padrão. Para interromper novos envios, use <strong lang="en">{CHOICES_PATH}</strong>.
     </p>
     <p>
       Para solicitar acesso, correção, exclusão, informações sobre o compartilhamento ou uma cópia das garantias
-      aplicáveis, ou para se opor ao tratamento, escreva para {mail}. Para localizar eventos no Analytics e na
-      exportação, use <strong lang="en">{ASK_PATH}</strong> e envie o e-mail gerado. Você também pode apresentar
+      aplicáveis, ou para se opor ao tratamento, escreva para {mail}. Para localizar eventos no Analytics,
+      use <strong lang="en">{ASK_PATH}</strong> e envie o e-mail gerado. Você também pode apresentar
       uma petição à <a href="https://www.gov.br/anpd/pt-br">ANPD</a>.
     </p>
   </div>
@@ -144,7 +141,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     ),
     summaryLabel: "In short",
     summary: [
-      <a key="transfers" href="#transfers">We export play data to Google BigQuery in the United States. <span lang="pt-BR">Aviso para o Brasil</span></a>,
+      <a key="transfers" href="#transfers">How Google processes play data. <span lang="pt-BR">Aviso para o Brasil</span></a>,
       "You can play alone without an account. Your progress, settings and choices stay on your device.",
       "Online play needs no sign-up: the game asks once, then Unity creates an anonymous account for you. Other players see your name and your rider, vehicle and costume. The game gives you a name of two words from a list; you can keep it or type one of your own, which is checked before it is saved. In Online Race you meet players you do not know, and you can block, mute or report any of them. There is no chat.",
       `If you want to keep your progress on a new phone, you can save it to an account: ${joinList(savingWays("ios", "en", USERNAME_OWN), "en")} (on Android, from version 1.0.2: ${joinList(savingWays("android", "en", USERNAME_ANY), "en")}). This is optional.`,
@@ -380,18 +377,13 @@ const COPY: Record<LegalLang, LegalCopy> = {
       },
       {
         id: "transfers",
-        title: "Where play data is stored",
+        title: "Where play data is processed",
         body: (
           <>
             <p>
-              We use Google Cloud BigQuery to analyse daily copies of Google Analytics events from iOS and Android.
-              We selected the United States for the BigQuery dataset. Google processes these records for us.
-              We use them to improve races, matchmaking, the shop and optional video offers. We can distinguish
-              installations by a pseudonymous ID. The export includes gameplay, device details and approximate
-              location. We disabled the option to include advertising identifiers and the separate user-data export.
-              We do not use the exported data for ad targeting. Daily tables expire after 60 days in the sandbox.
-              Turning off play data stops new collection. Previously collected events can still be exported.
-              Write to {mail} to ask about transfer safeguards or request a copy.
+              Google Analytics for Firebase processes play data on our behalf. This may involve processing
+              outside your country. Contact us at {mail} for information about international transfers
+              and the applicable safeguards.
             </p>
             {brazilNotice}
           </>
@@ -594,7 +586,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 Online data, including your public profile, the results of your races in rooms, the name service’s
                 record and the cloud backup of your progress, is kept for as long as your player account exists.
               </li>
-              <li>Analytics retention is set to 14 months. BigQuery daily tables expire after 60 days.</li>
+              <li>Analytics retention is set to 14 months.</li>
               <li>Crash reports are kept for 90 days.</li>
               <li>
                 After you turn play data off or delete your account, the game keeps the app-instance ID on your device,
@@ -623,7 +615,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <strong>Play data Google already received</strong> is not linked to your name or player account: we can
               find it only with the app-instance ID. Open <strong>{ASK_PATH}</strong>: the game opens an email to us
               with that ID and nothing else about you. Send it, and we ask Google to delete that data within 30 days
-              and reply when we have. We also check the BigQuery export for that ID and handle deletion there separately. This also works after you have turned play data off or deleted your account, for
+              and reply when we have. This also works after you have turned play data off or deleted your account, for
               up to 90 days.
             </p>
           </>
@@ -662,7 +654,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime={POLICY_EFFECTIVE}>14 December 2026</time> — We added the US analytics export, how to request deletion of exported events and the optional videos and iOS crash reporting in version 1.0.4.
+                <time dateTime={POLICY_EFFECTIVE}>14 December 2026</time> — We clarified how Google processes play data and described optional videos and iOS crash reporting in version 1.0.4.
               </li>
               <li>
                 <time dateTime="2026-12-03">3 December 2026</time>, version 1.0.2: purchases in the shop, saving
@@ -696,7 +688,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     ),
     summaryLabel: "Kısaca",
     summary: [
-      <a key="transfers" href="#transfers">Oyun verilerini ABD’deki Google BigQuery’ye aktarıyoruz. <span lang="pt-BR">Aviso para o Brasil</span></a>,
+      <a key="transfers" href="#transfers">Google oyun verilerini nasıl işler? <span lang="pt-BR">Aviso para o Brasil</span></a>,
       "Hesap olmadan tek başınıza oynayabilirsiniz. İlerlemeniz, ayarlarınız ve seçimleriniz cihazınızda kalır.",
       "Çevrim içi oyun için kayıt gerekmez: oyun bir kez sorar, sonra Unity sizin için anonim bir hesap oluşturur. Diğer oyuncular adınızı, karakterinizi, aracınızı ve kostümünüzü görür. Oyun size bir listeden iki kelimelik bir ad verir; bu adı tutabilir ya da kendiniz bir ad yazabilirsiniz; yazdığınız ad kaydedilmeden önce denetlenir. Online Race’te tanımadığınız oyuncularla karşılaşırsınız; herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Sohbet yoktur.",
       `İlerlemenizi yeni bir telefonda da sürdürmek isterseniz onu bir hesaba kaydedebilirsiniz: ${joinList(savingWays("ios", "tr", USERNAME_OWN), "tr")} (Android’de 1.0.2 sürümünden itibaren: ${joinList(savingWays("android", "tr", USERNAME_ANY), "tr")}). Bu isteğe bağlıdır.`,
@@ -940,19 +932,13 @@ const COPY: Record<LegalLang, LegalCopy> = {
       },
       {
         id: "transfers",
-        title: "Oyun verileri nerede saklanır?",
+        title: "Oyun verileri nerede işlenir?",
         body: (
           <>
             <p>
-              iOS ve Android için Google Analytics olaylarının günlük kopyalarını Google Cloud BigQuery’ye aktarıyoruz.
-              BigQuery veri kümesinin konumu olarak ABD’yi seçtik. Google bu kayıtları bizim adımıza işler.
-              Yarışları, eşleştirmeyi, mağazayı ve isteğe bağlı video tekliflerini geliştirmek için bu kayıtları inceleriz.
-              Bir kurulumun olaylarını rastgele oluşturulmuş bir kimlikle ayırt edebiliriz. Kayıtlarda oyun olayları,
-              cihaz bilgileri ve yaklaşık konum yer alır. Reklam kimliklerini dahil etme ve ayrı kullanıcı verisi
-              aktarımı seçeneklerini kapattık. Bu kopyayı reklam hedeflemek için kullanmayız. Sandbox’taki günlük
-              tabloların süresi 60 gün sonra dolar. Paylaşımı kapatırsanız yeni oyun verisi toplamayı durdururuz.
-              Önceden toplanan olaylar yine de aktarılabilir. Aktarım güvenceleri hakkında bilgi veya bir kopya
-              istemek için {mail} adresine yazabilirsiniz.
+              Google Analytics for Firebase, oyun verilerini bizim adımıza işler. Veriler yaşadığınız ülkenin
+              dışında da işlenebilir. Yurt dışı aktarımları ve geçerli güvenceler hakkında bilgi almak için
+              {" "}{mail} adresine yazabilirsiniz.
             </p>
             {brazilNotice}
           </>
@@ -1163,7 +1149,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 Herkese açık profiliniz, odalardaki yarışlarınızın sonuçları, ad hizmetinin kaydı ve ilerlemenizin bulut
                 yedeği dahil çevrim içi veriler, oyuncu hesabınız var olduğu sürece saklanır.
               </li>
-              <li>Analytics saklama süresi 14 aydır. BigQuery günlük tablolarının süresi 60 gün sonra dolar.</li>
+              <li>Analytics saklama süresi 14 aydır.</li>
               <li>Çökme raporları 90 gün saklanır.</li>
               <li>
                 Oyun verilerini kapattıktan veya hesabınızı sildikten sonra, o oyun verilerinin silinmesini yine de
@@ -1193,7 +1179,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <strong>Google’ın daha önce aldığı oyun verileri</strong> adınıza veya oyuncu hesabınıza bağlı değildir:
               onları ancak uygulama örneği kimliğiyle bulabiliriz. <strong lang="en">{ASK_PATH}</strong> yolunu açın:
               oyun, bu kimliği içeren ve sizinle ilgili başka hiçbir bilgi taşımayan bir e-posta açar. Gönderdiğinizde
-              30 gün içinde bu verilerin silinmesini Google’dan ister ve size yanıt veririz. BigQuery kopyasında da bu kimliği arar ve silme talebini ayrıca ele alırız. Bu, oyun verilerini
+              30 gün içinde bu verilerin silinmesini Google’dan ister ve size yanıt veririz. Bu, oyun verilerini
               kapattıktan veya hesabınızı sildikten sonra da 90 güne kadar çalışır.
             </p>
           </>
@@ -1232,7 +1218,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime={POLICY_EFFECTIVE}>14 Aralık 2026</time> — ABD’ye analiz verisi aktarımını, aktarılan kayıtların silinmesi için başvuru yolunu ve 1.0.4 sürümündeki isteğe bağlı videoları ve iOS çökme raporlarını açıkladık.
+                <time dateTime={POLICY_EFFECTIVE}>14 Aralık 2026</time> — Google’ın oyun verilerini nasıl işlediğini, 1.0.4 sürümündeki isteğe bağlı videoları ve iOS çökme raporlarını açıkladık.
               </li>
               <li>
                 <time dateTime="2026-12-03">3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,

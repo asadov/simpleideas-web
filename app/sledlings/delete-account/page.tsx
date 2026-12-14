@@ -38,7 +38,7 @@ import styles from "../sledlings.module.css";
 
 const PAGE_PATH = "/sledlings/delete-account";
 /* Publish on the day 1.0.2 is submitted: set this and the two shown dates to that day. */
-const UPDATED = "2026-12-03";
+const UPDATED = "2026-12-15";
 
 const SUBJECT = { en: "Delete my Sledlings account", tr: "Sledlings hesabımı silin" };
 const mailFor = (lang: LegalLang) => (
@@ -65,7 +65,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Delete your account",
     meta: (
       <>
-        Sledlings: Kart Rush · Simple Ideas · Last updated: <time dateTime={UPDATED}>3 December 2026</time>
+        Sledlings: Kart Rush · Simple Ideas · Last updated: <time dateTime={UPDATED}>15 December 2026</time>
       </>
     ),
     intro: (
@@ -205,7 +205,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 Your purchases. Deleting your account does not refund them, and the Coin Doubler stays with your Apple
                 or Google account at the store.
               </li>
-              <li>Crash reports. They are kept for 90 days.</li>
+              <li>Unity keeps crash reports for 90 days. For iOS reports from version 1.0.4, Google starts removing Crashlytics data after 90 days.</li>
               <li>
                 Emails you exchange with us, including reports about other players, which are handled as described in
                 the <a href="/kvkk?lang=en#processing">personal data notice (KVKK)</a>.
@@ -235,7 +235,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Simple Ideas · Son güncelleme:{" "}
-        <time dateTime={UPDATED}>3 Aralık 2026</time>
+        <time dateTime={UPDATED}>15 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -382,7 +382,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 Satın almalarınız. Hesabınızı silmek bunları iade etmez; <span lang="en">Coin Doubler</span> mağazada
                 Apple veya Google hesabınızla birlikte kalır.
               </li>
-              <li>Çökme raporları. 90 gün saklanır.</li>
+              <li>Unity çökme raporlarını 90 gün saklar. Google, iOS 1.0.4 ve sonrasında Crashlytics verilerini 90 gün sonra silmeye başlar.</li>
               <li>
                 Diğer oyuncularla ilgili bildirimler dahil bizimle yaptığınız e-posta yazışmaları;{" "}
                 <a href="/kvkk?lang=tr#processing">KVKK aydınlatma metninde</a> açıklandığı şekilde işlenir.

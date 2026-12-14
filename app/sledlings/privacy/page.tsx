@@ -44,7 +44,7 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
  *   ad_personalization always denied; no user ID. Identifiers: app-instance ID; IDFV on iOS (not switched off);
  *   on Android the AD_ID permission is present and Firebase's ad ID collection is on, gated by ad_storage.
  *   Retention 14 months, Google signals and remarketing off (the owner's property settings, reported 26 Nov).
- * - AdMob: rewarded video only, offered after a race that paid coins, rated G, npa=1 unless personalisation allowed;
+ * - AdMob: optional results and coin-shortage videos, rated G, npa=1 unless personalisation allowed.
  *   ATT prompt with no screen of ours, first video only, only where personalised ads are allowed.
  * - Meta (store builds): install on both platforms, iOS also activate/deactivate (sessions); ad ID only where
  *   allowed (iOS: ATT authorised); LDU where nobody is asked; on iOS "Ask App Not to Track" stops Meta entirely.
@@ -76,7 +76,7 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
 
 const PAGE_PATH = "/sledlings/privacy";
 /* Check the effective date against publication. Keep earlier revisions dated separately. */
-const POLICY_EFFECTIVE = "2026-12-14";
+const POLICY_EFFECTIVE = "2026-12-15";
 
 const LINKS = {
   unity: "https://unity.com/legal/game-player-and-app-user-privacy-policy",
@@ -121,7 +121,8 @@ const brazilNotice = (
         desativamos a medição da Meta e não solicitamos rastreamento pela Apple.</li>
       <li>O Unity Diagnostics recebe relatórios técnicos independentemente do compartilhamento de dados de jogo.
         A partir da versão 1.0.4 no iOS, o Firebase Crashlytics também pode receber relatórios de falhas
-        enquanto esse compartilhamento estiver ativo. O Google começa a removê-los após 90 dias.</li>
+        enquanto esse compartilhamento estiver ativo. Com o Analytics ativo, os relatórios podem incluir ações
+        realizadas logo antes da falha. O Google começa a remover os relatórios após 90 dias.</li>
     </ul>
     <p>
       Usamos os dados necessários para executar o jogo e entregar compras, para proteger o serviço,
@@ -165,7 +166,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Privacy Policy",
     meta: (
       <>
-        Sledlings: Kart Rush · Effective date: <time dateTime={POLICY_EFFECTIVE}>14 December 2026</time>
+        Sledlings: Kart Rush · Effective date: <time dateTime={POLICY_EFFECTIVE}>15 December 2026</time>
       </>
     ),
     intro: (
@@ -522,10 +523,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 You can turn it off.
               </li>
               <li>
-                <strong>Everywhere else</strong>, play data, personalised ads and the measurement of our ads are on
-                when you first open the game until you turn them off. On iPhone
-                and iPad, personalised ads, the advertising identifier and the measurement of our campaigns still need
-                your Allow in Apple’s prompt.
+                <strong>Elsewhere</strong>, play data is on by default. Personalised ads and campaign measurement
+                are also on by default where permitted. On iPhone and iPad these still require permission in Apple’s
+                tracking prompt. Age restrictions take priority over ad choices. If the game receives an under-18
+                signal or a required age check fails, it disables ad personalisation and Meta measurement.
               </li>
             </ul>
             <p>
@@ -546,12 +547,14 @@ const COPY: Record<LegalLang, LegalCopy> = {
               The game sends crash and error reports to Unity Diagnostics, with an installation ID and not linked to your
               account, so we can find and fix problems. They are kept for 90 days. When Unity’s online services start,
               Unity’s services software may also send Unity technical data about how it runs. There is no switch for
-              these in the game, and your privacy choices do not cover them.
+              these in the game, and your privacy choices do not cover them. Unity’s purchase service may also
+              send technical information about purchase errors to help diagnose problems.
             </p>
             <p>
               From version 1.0.4 on iOS, if play data sharing is enabled, the game can also send crash information to
               Google Firebase Crashlytics, including on the next launch. Google processes stack traces, device and app details
-              and installation identifiers for us to diagnose bugs. We do not add your player account ID.
+              and installation identifiers for us to diagnose bugs. When Analytics is active, reports may include
+              actions taken just before a crash. We do not add your player account ID.
               Google begins removing these reports after 90 days. Turning off sharing disables automatic Crashlytics collection on the next launch. The Unity reporting described above is managed separately.
             </p>
           </>
@@ -630,7 +633,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 record and the cloud backup of your progress, is kept for as long as your player account exists.
               </li>
               <li>Analytics retention is set to 14 months.</li>
-              <li>Crash reports are kept for 90 days.</li>
+              <li>Unity keeps crash reports for 90 days. For iOS reports from version 1.0.4, Google starts removing Crashlytics data after 90 days.</li>
               <li>
                 After you turn play data off or delete your account, the game keeps the app-instance ID on your device,
                 and only there, for up to 90 days, so you can still ask us to delete that play data.
@@ -723,7 +726,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime={POLICY_EFFECTIVE}>14 December 2026</time> — We clarified how Google processes play data and described optional videos and iOS crash reporting in version 1.0.4.
+                <time dateTime={POLICY_EFFECTIVE}>15 December 2026</time> — We clarified how Google processes play data and described optional videos and iOS crash reporting in version 1.0.4.
               </li>
               <li>
                 <time dateTime="2026-12-03">3 December 2026</time>, version 1.0.2: purchases in the shop, saving
@@ -744,7 +747,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Yürürlük tarihi:{" "}
-        <time dateTime={POLICY_EFFECTIVE}>14 Aralık 2026</time>
+        <time dateTime={POLICY_EFFECTIVE}>15 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -1113,9 +1116,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 oyun verileri başlangıçta açıktır. İstediğiniz zaman kapatabilirsiniz.
               </li>
               <li>
-                <strong>Diğer her yerde</strong> oyun verileri, kişiselleştirilmiş reklamlar ve reklamlarımızın
-                ölçümü siz kapatana kadar açıktır. iPhone ve iPad’de kişiselleştirilmiş reklamlar, reklam tanımlayıcısı ve kampanyalarımızın
-                ölçülmesi yine de Apple’ın sorusunda izin vermenizi gerektirir.
+                <strong>Diğer bölgelerde</strong> oyun verileri başlangıçta açıktır. İzin verilen yerlerde reklam
+                kişiselleştirmesi ve kampanya ölçümü de başlangıçta açıktır. iPhone ve iPad’de bunlar için ayrıca
+                Apple’ın izleme izni gerekir. Yaş kısıtlamaları reklam tercihlerinden önce gelir. Oyuna 18 yaşından
+                küçük olduğunuz bildirilirse veya zorunlu yaş kontrolü başarısız olursa reklam kişiselleştirmesi
+                ve Meta ölçümü kapatılır.
               </li>
             </ul>
             <p>
@@ -1137,12 +1142,14 @@ const COPY: Record<LegalLang, LegalCopy> = {
               Oyun, sorunları bulup düzeltebilmemiz için çökme ve hata raporlarını, hesabınıza bağlanmadan, bir kurulum
               kimliğiyle Unity Diagnostics’e gönderir. Raporlar 90 gün saklanır. Unity’nin çevrim içi hizmetleri
               başladığında Unity’nin hizmet yazılımı da Unity’ye kendi çalışmasıyla ilgili teknik veriler gönderebilir.
-              Oyunda bunlar için bir anahtar yoktur ve gizlilik seçimleriniz bunları kapsamaz.
+              Oyunda bunlar için bir anahtar yoktur ve gizlilik seçimleriniz bunları kapsamaz. Unity’nin satın alma
+              hizmeti de sorunların incelenebilmesi için satın alma hatalarıyla ilgili teknik bilgi gönderebilir.
             </p>
             <p>
               iOS’ta 1.0.4 sürümünden itibaren oyun verisi paylaşımı açıksa oyun, bir sonraki açılışta Google
               Firebase Crashlytics’e de çökme bilgisi gönderebilir. Google, hataları bulabilmemiz için çağrı yığınlarını,
-              cihaz ve uygulama bilgilerini ve kurulum kimliklerini bizim adımıza işler. Oyuncu hesap kimliğinizi
+              cihaz ve uygulama bilgilerini ve kurulum kimliklerini bizim adımıza işler. Analytics açıkken raporlar
+              çökmeden hemen önce oyunda yaptığınız işlemleri de içerebilir. Oyuncu hesap kimliğinizi
               eklemeyiz. Google 90 gün sonra bu kayıtları silmeye başlar. Paylaşımı kapattığınızda bir sonraki açılıştan itibaren otomatik Crashlytics toplaması durur. Yukarıdaki Unity raporları ayrı yönetilir.
             </p>
           </>
@@ -1223,7 +1230,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 yedeği dahil çevrim içi veriler, oyuncu hesabınız var olduğu sürece saklanır.
               </li>
               <li>Analytics saklama süresi 14 aydır.</li>
-              <li>Çökme raporları 90 gün saklanır.</li>
+              <li>Unity çökme raporlarını 90 gün saklar. Google, iOS 1.0.4 ve sonrasında Crashlytics verilerini 90 gün sonra silmeye başlar.</li>
               <li>
                 Oyun verilerini kapattıktan veya hesabınızı sildikten sonra, o oyun verilerinin silinmesini yine de
                 isteyebilmeniz için oyun uygulama örneği kimliğini en fazla 90 gün boyunca yalnızca cihazınızda tutar.
@@ -1317,7 +1324,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime={POLICY_EFFECTIVE}>14 Aralık 2026</time> — Google’ın oyun verilerini nasıl işlediğini, 1.0.4 sürümündeki isteğe bağlı videoları ve iOS çökme raporlarını açıkladık.
+                <time dateTime={POLICY_EFFECTIVE}>15 Aralık 2026</time> — Google’ın oyun verilerini nasıl işlediğini, 1.0.4 sürümündeki isteğe bağlı videoları ve iOS çökme raporlarını açıkladık.
               </li>
               <li>
                 <time dateTime="2026-12-03">3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,

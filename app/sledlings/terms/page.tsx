@@ -29,7 +29,7 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
 
 const PAGE_PATH = "/sledlings/terms";
 /* Publish on the day 1.0.2 is submitted: set this, the shown dates, "Who we are" and the "Changes" entry to that day. */
-const TERMS_EFFECTIVE = "2026-12-14";
+const TERMS_EFFECTIVE = "2026-12-15";
 
 const LINKS = {
   appleEula: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
@@ -50,7 +50,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Terms of Service",
     meta: (
       <>
-        Sledlings: Kart Rush · Effective date: <time dateTime={TERMS_EFFECTIVE}>14 December 2026</time>
+        Sledlings: Kart Rush · Effective date: <time dateTime={TERMS_EFFECTIVE}>15 December 2026</time>
       </>
     ),
     intro: (
@@ -80,7 +80,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               Simple Ideas (“we”, “us”). Contact: {mail}.
             </p>
             <p>
-              These terms apply when you download, install or play the game. They take effect on 14 December 2026. If
+              These terms apply when you download, install or play the game. They take effect on 15 December 2026. If
               you do not agree with them, please do not use the game.
             </p>
           </>
@@ -345,7 +345,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime="2026-12-14">14 December 2026</time> — We clarified how optional videos, daily quests and vehicle purchases work in version 1.0.4.
+                <time dateTime="2026-12-15">15 December 2026</time> — We clarified how optional videos, daily quests and vehicle purchases work in version 1.0.4.
               </li>
               <li>
                 <time dateTime="2026-12-03">3 December 2026</time>, version 1.0.2: purchases in the shop, saving
@@ -376,7 +376,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Yürürlük tarihi:{" "}
-        <time dateTime={TERMS_EFFECTIVE}>14 Aralık 2026</time>
+        <time dateTime={TERMS_EFFECTIVE}>15 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -406,7 +406,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               geliştirici olan Salih Salihoğlu yayımlar (“biz”). İletişim: {mail}.
             </p>
             <p>
-              Bu şartlar oyunu indirdiğinizde, kurduğunuzda veya oynadığınızda geçerlidir ve 14 Aralık 2026’da yürürlüğe
+              Bu şartlar oyunu indirdiğinizde, kurduğunuzda veya oynadığınızda geçerlidir ve 15 Aralık 2026’da yürürlüğe
               girer. Kabul etmiyorsanız lütfen oyunu kullanmayın.
             </p>
           </>
@@ -681,7 +681,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime="2026-12-14">14 Aralık 2026</time> — 1.0.4 sürümünde isteğe bağlı videoların, günlük görevlerin ve araç satın almanın nasıl çalıştığını açıkladık.
+                <time dateTime="2026-12-15">15 Aralık 2026</time> — 1.0.4 sürümünde isteğe bağlı videoların, günlük görevlerin ve araç satın almanın nasıl çalıştığını açıkladık.
               </li>
               <li>
                 <time dateTime="2026-12-03">3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,

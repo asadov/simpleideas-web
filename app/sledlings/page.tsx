@@ -12,12 +12,8 @@ import styles from "./sledlings.module.css";
 
 /*
  * Sledlings: Kart Rush: game page and support page in one (the store listing's Support and Marketing URL).
- * Matched to store version 1.0.2 (submitted to Apple as build 65 on 3 December 2026; game facts: Race docs/site/store-build-pages.md and
- * docs/site/site-update-1.0.2.md, 2 December 2026, on top of docs/store/listing.md at game commit 10de45bb): seven
- * riders and six vehicles, Online Race, rooms from Friends, one optional rewarded video after a race, a shop with gem
- * packs (gems buy costume pieces and packs of coins; coins are never sold for money) and the Coin Doubler, nothing
- * bought is random, an optional account that keeps progress on a new phone (the ways: lib/sledlings-signin.ts), and a
- * name of your own for online races.
+ * Updated for the 1.0.4 candidate. Keep changed features versioned while older clients remain live.
+ * The active catalog comes from GameConfig.asset. Retired vehicle assets still exist in the project.
  * Public texts never say "bot" (the game's rule): a race has six racers on the grid.
  * Its privacy policy, terms of service and account deletion page live under this address
  * (/sledlings/privacy, /sledlings/terms, /sledlings/delete-account); those addresses go into App Store Connect
@@ -66,14 +62,14 @@ const jsonLd = {
   url: SLEDLINGS_URL,
   image: "https://www.simpleideas.net/sledlings/og.jpg",
   description:
-    "A kart and sled racer for phones: seven animal riders and six vehicles, eleven courses across five worlds, items to throw, drop and block with, an Adventure road of 34 stops, Online Race and rooms to race friends by code.",
+    "A kart and sled racer for phones: seven animal riders, karts and sleds, eleven courses across five worlds, items to throw, drop and block with, an Adventure road of 34 stops, Online Race and rooms to race friends by code.",
   genre: ["Racing", "Kart racing"],
   gamePlatform: ["iOS", "iPadOS"],
   applicationCategory: "GameApplication",
   operatingSystem: "iOS, iPadOS",
   installUrl: SLEDLINGS_STORE.appStore,
   offers: { "@type": "Offer", price: 0, url: SLEDLINGS_STORE.appStore },
-  inLanguage: "en",
+  inLanguage: ["en", "pt-BR", "es-MX", "tr", "de"],
   author: { "@type": "Organization", name: "Simple Ideas", url: "https://www.simpleideas.net/" },
   publisher: { "@type": "Organization", name: "Simple Ideas" },
 };
@@ -103,7 +99,7 @@ export default function SledlingsPage() {
           Seven cute animal riders: Cinnamon the fox, Button the husky, Cotton the snow hare, Chestnut the reindeer,
           Nimbus the snow leopard, Dumpling the elephant and Nutmeg the squirrel
         </li>
-        <li>Six vehicles, from the Classic Sled to the Red Frame Kart. Start with three riders and two vehicles, and open the rest with the coins you win.</li>
+        <li>In version 1.0.4, start with three riders and the Classic Sled. Unlock six more vehicles with coins or gems.</li>
         <li>Eleven courses across five worlds: snow, city, dunes, candy and volcano</li>
         <li>Downhill runs and three-lap circuits, at four times of day</li>
         <li>
@@ -115,10 +111,9 @@ export default function SledlingsPage() {
         <li>Choose your own name for online races</li>
         <li>Save your progress to an account and pick it up on a new phone</li>
         <li>
-          Free to play. A shop sells costumes for your rider, and nothing you buy is random. One optional video after a
-          race doubles that race’s coins.
+          Free to play, with optional purchases and rewarded videos. You can earn coins and gems by playing.
         </li>
-        <li>In English</li>
+        <li>Version 1.0.4 supports English, Brazilian Portuguese, Mexican Spanish, Turkish and German.</li>
       </ul>
 
       <h2>Eleven courses, five worlds</h2>
@@ -172,15 +167,17 @@ export default function SledlingsPage() {
       <h2>Common questions</h2>
       <h3>Does it cost anything?</h3>
       <p>
-        Sledlings is free to play. You win coins in races and open riders and vehicles with them. The shop sells packs
-        of gems and a Coin Doubler. Gems buy costume pieces and, if you want them sooner, packs of coins. Nothing you
-        buy is random.
+        Races earn coins. In version 1.0.4, claim all three daily quest rewards to earn five extra gems.
+        Spend coins and gems on riders, vehicles or costumes. The shop sells gem packs and a Coin Doubler.
+        You can also exchange gems for coins. Every purchase shows what you get.
       </p>
       <h3>Are there ads?</h3>
       <p>
-        One kind, and only if you choose it: after a race that paid coins, you can watch one short video to double that
-        race’s coins. No banners, and no ad ever starts by itself. The ads come from Google AdMob; how they use data is
-        in the <Link href="/sledlings/privacy#ads">privacy policy</Link>.
+        Videos are optional. After a race that pays coins, you may be offered a video to double your winnings.
+        In version 1.0.4, you can see up to 20 race offers a day. When you’re short of coins in the Garage or
+        Wardrobe, you can also earn 80 coins per video up to twice a day. You can skip either offer and keep playing.
+        There are no banners or automatic ads. See how Google AdMob uses data in our{" "}
+        <Link href="/sledlings/privacy#ads">privacy policy</Link>.
       </p>
       <h3>Do I need an account?</h3>
       <p>

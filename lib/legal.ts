@@ -4,7 +4,9 @@ import { shareMetadata } from "./share";
 export type LegalLang = "tr" | "en";
 export type LegalSearchParams = Promise<Record<string, string | string[] | undefined>>;
 
+/* The cookies notice's date. The KVKK notice has its own: KVKK_UPDATED. */
 export const LEGAL_UPDATED = "2026-12-03";
+export const KVKK_UPDATED = "2026-12-17";
 export const DATA_CONTROLLER = "Salih Salihoğlu (Simple Ideas)";
 
 export async function readLegalLang(searchParams: LegalSearchParams): Promise<LegalLang> {

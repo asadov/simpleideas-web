@@ -2,8 +2,14 @@ import type { ReactNode } from "react";
 import { DocumentLang } from "./DocumentLang";
 import { SiteFooter } from "./SiteFooter";
 import { StudioNav } from "./StudioNav";
-import { LEGAL_UPDATED, type LegalLang } from "@/lib/legal";
+import { KVKK_UPDATED, LEGAL_UPDATED, type LegalLang } from "@/lib/legal";
 import styles from "./LegalShell.module.css";
+
+/* Each notice shows its own date: change the ISO value in lib/legal.ts and the shown dates together. */
+const UPDATED = {
+  "/kvkk": { dateTime: KVKK_UPDATED, tr: "17 Aralık 2026", en: "17 December 2026" },
+  "/cookies": { dateTime: LEGAL_UPDATED, tr: "3 Aralık 2026", en: "3 December 2026" },
+} as const;
 
 export function LegalShell({ children, lang, path, title, intro }: {
   children: ReactNode;
@@ -30,7 +36,7 @@ export function LegalShell({ children, lang, path, title, intro }: {
           <p className={styles.intro}>{intro}</p>
           <p className={styles.date}>
             {lang === "tr" ? "Son güncelleme: " : "Last updated: "}
-            <time dateTime={LEGAL_UPDATED}>{lang === "tr" ? "3 Aralık 2026" : "3 December 2026"}</time>
+            <time dateTime={UPDATED[path].dateTime}>{UPDATED[path][lang]}</time>
           </p>
         </header>
         <article className={styles.article}>{children}</article>

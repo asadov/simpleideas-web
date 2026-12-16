@@ -69,6 +69,9 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
  * - From 1.0.2: the shop sells three gem packs and the Coin Doubler (App Store / Google Play); the purchase (product,
  *   price, currency) is a play-data event after consent. Deleting the account also removes the name service's record,
  *   the cloud backup and the sign-in links, and asks Apple to revoke the game's access.
+ * - 1.0.4 (17 December 2026, the advisor's text): the League rankings (Race tools/cloud/RaceLeague), gifts (Race
+ *   tools/cloud/RaceGifts, records kept after account deletion), friends' status with rider and open room code, and
+ *   the daily quest events and reminder. Labels "Show me in rankings" and "Remind me" as in the game's code.
  * Unity's role, from the owner's Unity Developer Data settings (25 November 2026): see "Unity's own use of the data".
  * If the game changes what it sends, update both languages, the account deletion page, the KVKK entry and
  * POLICY_EFFECTIVE.
@@ -76,7 +79,7 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
 
 const PAGE_PATH = "/sledlings/privacy";
 /* Check the effective date against publication. Keep earlier revisions dated separately. */
-const POLICY_EFFECTIVE = "2026-12-15";
+const POLICY_EFFECTIVE = "2026-12-17";
 
 const LINKS = {
   unity: "https://unity.com/legal/game-player-and-app-user-privacy-policy",
@@ -95,6 +98,7 @@ const TRACKING_PATH = "Settings › Services › Tracking settings";
 const ASK_PATH = "Settings › Services › Ask to delete my play data";
 const DELETE_PATH = "Settings › Services › Delete account";
 const KEEP_PATH = "Settings › Services › Keep your account";
+const RANKINGS_PATH = "Settings › Services › Show me in rankings";
 const RESTORE_PATH = "Settings › Services";
 
 const brazilNotice = (
@@ -108,7 +112,10 @@ const brazilNotice = (
     </p>
     <ul>
       <li>A Unity cria uma conta anônima para jogar online. Outros jogadores veem seu nome, piloto,
-        veículo e visual. As mensagens são frases prontas e emotes. Você pode silenciar, bloquear ou denunciar.</li>
+        veículo e visual. Se você escolher um nome próprio, também aparece nos rankings da{" "}
+        <span lang="en">League</span> com seus pontos e a bandeira do país definido na região do aparelho. Você pode
+        se ocultar em <span lang="en">Settings</span>. As mensagens são frases prontas e emotes. Você pode silenciar,
+        bloquear ou denunciar.</li>
       <li>Você pode vincular a conta para recuperar o progresso em outro aparelho pelo Unity Cloud Save.
         Para excluir a conta, use <strong lang="en">{DELETE_PATH}</strong> ou escreva para {mail}.</li>
       <li>A Apple ou o Google processa compras de pacotes de gemas e do Coin Doubler. Recebemos o resultado
@@ -166,7 +173,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Privacy Policy",
     meta: (
       <>
-        Sledlings: Kart Rush · Effective date: <time dateTime={POLICY_EFFECTIVE}>15 December 2026</time>
+        Sledlings: Kart Rush · Effective date: <time dateTime={POLICY_EFFECTIVE}>17 December 2026</time>
       </>
     ),
     intro: (
@@ -180,7 +187,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summary: [
       <a key="transfers" href="#transfers">How Google processes play data. <span lang="pt-BR">Aviso para o Brasil</span></a>,
       "You can play alone without an account. Your progress, settings and choices stay on your device.",
-      "Online play needs no sign-up: the game asks once, then Unity creates an anonymous account for you. Other players see your name and your rider, vehicle and costume. The game gives you a name of two words from a list; you can keep it or type one of your own, which is checked before it is saved. In Online Race you meet players you do not know, and you can block, mute or report any of them. There is no free-text chat.",
+      "Online play needs no sign-up: the game asks once, then Unity creates an anonymous account for you. Other players see your name and your rider, vehicle and costume. The game gives you a name of two words from a list; you can keep it or type one of your own, which is checked before it is saved. If you choose a name of your own, you also appear in the League rankings with your points and your country’s flag; you can hide your entry in Settings. In Online Race you meet players you do not know, and you can block, mute or report any of them. There is no free-text chat.",
       `If you want to keep your progress on a new phone, you can save it to an account: ${joinList(savingWays("ios", "en", USERNAME_OWN), "en")} (on Android, from version 1.0.2: ${joinList(savingWays("android", "en", USERNAME_ANY), "en")}). This is optional.`,
       "Play data about how the game is played goes to Google Analytics for Firebase. Where the law asks for it, the game asks you first; elsewhere it is on until you turn it off. It is never used to show or target ads.",
       "Google AdMob videos are optional. They can double race coins or, from version 1.0.4, help when you are short of coins. On iPhone and iPad, Apple’s tracking prompt asks you before an ad can use your advertising identifier.",
@@ -210,8 +217,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             You can play without an account. Your progress, your settings and your privacy choices are kept on your
-            device. Playing alone sends nothing to the online services described below, unless you have saved your
-            progress to an account: then your progress is also backed up online (see{" "}
+            device. Once you have gone online, the game signs in to your player account in the background each time it
+            starts, so friends can see your status, gifts can reach you and your League entry stays up to date. Your
+            single-player progress itself is only backed up online if you saved it to an account (see{" "}
             <a href="#account">saving your progress to an account</a>). Play data, the optional ad video and crash
             reports work in single-player races too, each under its own choice, as described in the sections that
             follow.
@@ -224,8 +232,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <>
             <p>
-              Online play starts the first time you press <strong>Online Race</strong> or <strong>Friends</strong>, or
-              open an invite. The game first asks <strong>Play online</strong>: going online creates an anonymous
+              Online play starts the first time you press <strong>Online Race</strong> or <strong>Friends</strong>, open
+              an invite, open the <strong>League</strong> or turn on <strong>Show me in rankings</strong>. The game
+              first asks <strong>Play online</strong>: going online creates an anonymous
               account, and other players can see your name, rider and vehicle. When you continue, Unity Authentication
               creates an anonymous player account for you, identified by a player ID. You do not give an email address
               or a password. After that, the game signs in to this account in the background, until you delete it.
@@ -258,11 +267,27 @@ const COPY: Record<LegalLang, LegalCopy> = {
               </li>
               <li>
                 <strong>Your friends list</strong>, with friend requests and the players you block. Your friends see
-                whether you are online, in a room, racing or offline.
+                whether you are online, in a room, racing or offline, the rider you have selected and, when your room is
+                open to them, its code.
               </li>
               <li>
                 <strong>Rooms</strong>: what a room needs to run a race. While you race, race data, such as each
                 racer’s position, passes between the room’s players through Unity’s servers.
+              </li>
+              <li>
+                <strong>The League.</strong> Once you have chosen a name of your own, you are entered in the League
+                rankings. Every player can see the world’s top 100: each entry’s name, rider, league points, world and
+                country places and the flag of its country. The country is read once, when you enter, from your
+                device’s region setting, not from your location, SIM card or IP address. We also keep how many races
+                you have played, to check that points are genuine; other players do not see it. To leave the rankings,
+                turn off <strong>{RANKINGS_PATH}</strong>: your entry is removed, and the choice is saved with your
+                account. Deleting your account also removes it.
+              </li>
+              <li>
+                <strong>Gifts.</strong> While the game is open it checks about once a minute whether we sent you a
+                gift. Our gift service keeps, under a scrambled form of your player ID, when your game last checked,
+                the gifts you received and a random ID for the game on your device, so a gift is delivered once. These
+                records are not removed when you delete your account.
               </li>
             </ul>
             <p>
@@ -377,6 +402,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 falls and items, and how smoothly the game ran;
               </li>
               <li>progress on the road and milestones;</li>
+              <li>
+                daily quests: which quest you claimed and its coins, whether you allowed the quest reminder and whether
+                you opened the game from it;
+              </li>
               <li>settings you change and pages you open, including which tab of the shop;</li>
               <li>
                 coins and gems you earn and spend, what you could not afford, and the steps of a purchase (opened,
@@ -396,6 +425,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>your name: whether a name you typed was accepted (never the name itself);</li>
               <li>saving your account: which way you chose and whether it worked (never the account).</li>
             </ul>
+            <p>
+              On iPhone and iPad, <strong>Remind me</strong> asks iOS for permission and schedules one reminder on your
+              device; nothing is sent to deliver it.
+            </p>
             <p>
               Google Analytics also keeps a few facts about your game with these events, such as how far you have got
               on the road, whether you have bought something, whether your account is saved and which way you hold your
@@ -585,7 +618,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <ul>
               <li>
                 <strong>Unity Technologies</strong> runs the online features (the player account, friends, rooms, Cloud
-                Save, the name check,{SIGN_IN.username ? " the username and the password check," : ""} and the cloud
+                Save, the name check, the League rankings,{SIGN_IN.username ? " the username and the password check," : ""} and the cloud
                 backup of progress for saved accounts) and Unity Diagnostics. For
                 these services Unity handles data on our behalf, as our processor. See the{" "}
                 <a href={LINKS.unity}>Unity privacy policy for game players</a>.
@@ -726,7 +759,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime={POLICY_EFFECTIVE}>15 December 2026</time> — We clarified how Google processes play data and described optional videos and iOS crash reporting in version 1.0.4.
+                <time dateTime={POLICY_EFFECTIVE}>17 December 2026</time> — We described the League rankings, gifts,
+                what your friends see, daily quests and the quest reminder in version 1.0.4.
+              </li>
+              <li>
+                <time dateTime="2026-12-15">15 December 2026</time> — We clarified how Google processes play data and described optional videos and iOS crash reporting in version 1.0.4.
               </li>
               <li>
                 <time dateTime="2026-12-03">3 December 2026</time>, version 1.0.2: purchases in the shop, saving
@@ -747,7 +784,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Yürürlük tarihi:{" "}
-        <time dateTime={POLICY_EFFECTIVE}>15 Aralık 2026</time>
+        <time dateTime={POLICY_EFFECTIVE}>17 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -762,7 +799,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summary: [
       <a key="transfers" href="#transfers">Google oyun verilerini nasıl işler? <span lang="pt-BR">Aviso para o Brasil</span></a>,
       "Hesap olmadan tek başınıza oynayabilirsiniz. İlerlemeniz, ayarlarınız ve seçimleriniz cihazınızda kalır.",
-      "Çevrim içi oyun için kayıt gerekmez: oyun bir kez sorar, sonra Unity sizin için anonim bir hesap oluşturur. Diğer oyuncular adınızı, karakterinizi, aracınızı ve kostümünüzü görür. Oyun size bir listeden iki kelimelik bir ad verir; bu adı tutabilir ya da kendiniz bir ad yazabilirsiniz; yazdığınız ad kaydedilmeden önce denetlenir. Online Race’te tanımadığınız oyuncularla karşılaşırsınız; herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Serbest metinli sohbet yoktur.",
+      "Çevrim içi oyun için kayıt gerekmez: oyun bir kez sorar, sonra Unity sizin için anonim bir hesap oluşturur. Diğer oyuncular adınızı, karakterinizi, aracınızı ve kostümünüzü görür. Oyun size bir listeden iki kelimelik bir ad verir; bu adı tutabilir ya da kendiniz bir ad yazabilirsiniz; yazdığınız ad kaydedilmeden önce denetlenir. Kendi adınızı seçtiyseniz League sıralamalarında puanınız ve cihazınızın bölge ayarından alınan ülke bayrağıyla da görünürsünüz; bunu Settings’ten kapatabilirsiniz. Online Race’te tanımadığınız oyuncularla karşılaşırsınız; herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Serbest metinli sohbet yoktur.",
       `İlerlemenizi yeni bir telefonda da sürdürmek isterseniz onu bir hesaba kaydedebilirsiniz: ${joinList(savingWays("ios", "tr", USERNAME_OWN), "tr")} (Android’de 1.0.2 sürümünden itibaren: ${joinList(savingWays("android", "tr", USERNAME_ANY), "tr")}). Bu isteğe bağlıdır.`,
       "Oyunun nasıl oynandığına dair oyun verileri Google Analytics for Firebase’e gider. Yasanın gerektirdiği yerlerde oyun önce size sorar; diğer yerlerde siz kapatana kadar açıktır. Size reklam göstermek veya reklam hedeflemek için asla kullanılmaz.",
       "Google AdMob videoları isteğe bağlıdır. Yarış jetonlarını ikiye katlayabilir, 1.0.4 sürümünden itibaren jetonunuz eksikse ek jeton kazandırabilir. iPhone ve iPad’de bir reklamın reklam tanımlayıcınızı kullanabilmesi için önce Apple’ın izleme sorusu size sorulur.",
@@ -793,8 +830,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             Hesap olmadan oynayabilirsiniz. İlerlemeniz, ayarlarınız ve gizlilik seçimleriniz cihazınızda saklanır.
-            Tek başınıza oynamak, aşağıda anlatılan çevrim içi hizmetlere hiçbir şey göndermez; ancak ilerlemenizi bir
-            hesaba kaydettiyseniz ilerlemeniz çevrim içi olarak da yedeklenir (bkz.{" "}
+            Bir kez çevrim içi olduktan sonra oyun, arkadaşlarınız durumunuzu görebilsin, hediyeler size ulaşabilsin
+            ve League’deki kaydınız güncel kalsın diye her açılışta oyuncu hesabınıza arka planda bağlanır. Tek
+            oyunculu ilerlemeniz ise yalnızca onu bir hesaba kaydettiyseniz çevrim içi olarak yedeklenir (bkz.{" "}
             <a href="#account">ilerlemenizi bir hesaba kaydetmek</a>). Oyun verileri, isteğe bağlı reklam videosu ve
             çökme raporları tek oyunculu yarışlarda da, her biri kendi seçimine bağlı olarak, sonraki bölümlerde
             anlatıldığı gibi çalışır.
@@ -808,7 +846,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
           <>
             <p>
               Çevrim içi oyun, <strong lang="en">Online Race</strong> veya <strong lang="en">Friends</strong> düğmesine
-              ilk bastığınızda ya da bir davet açtığınızda başlar. Oyun önce <strong lang="en">Play online</strong>{" "}
+              ilk bastığınızda, bir davet açtığınızda, <strong lang="en">League</strong>’i açtığınızda ya da{" "}
+              <strong lang="en">Show me in rankings</strong> seçeneğini açtığınızda başlar. Oyun önce <strong lang="en">Play online</strong>{" "}
               diye sorar: çevrim içi olmak anonim bir hesap oluşturur ve diğer oyuncular adınızı, karakterinizi ve
               aracınızı görebilir. Devam ettiğinizde Unity Authentication sizin için bir oyuncu kimliğiyle tanınan
               anonim bir oyuncu hesabı oluşturur. E-posta adresi veya şifre vermezsiniz. Bundan sonra oyun, siz hesabı
@@ -842,12 +881,30 @@ const COPY: Record<LegalLang, LegalCopy> = {
               </li>
               <li>
                 <strong>Arkadaş listeniz</strong>, arkadaşlık istekleri ve engellediğiniz oyuncularla birlikte.
-                Arkadaşlarınız sizin çevrim içi mi, bir odada mı, yarışta mı yoksa çevrim dışı mı olduğunuzu görür.
+                Arkadaşlarınız sizin çevrim içi mi, bir odada mı, yarışta mı yoksa çevrim dışı mı olduğunuzu, seçtiğiniz
+                karakteri ve odanız onlara açıksa odanın kodunu görür.
               </li>
               <li>
                 <strong>Odalar:</strong> bir odanın yarış yürütmek için ihtiyaç duyduğu bilgiler. Yarışırken yarış
                 verileri (örneğin her yarışçının konumu) Unity’nin sunucuları üzerinden odadaki oyuncular arasında
                 iletilir.
+              </li>
+              <li>
+                <strong><span lang="en">League</span> sıralamaları.</strong> Kendi adınızı seçtiğinizde{" "}
+                <span lang="en">League</span> sıralamalarına eklenirsiniz. Her oyuncu dünyadaki ilk 100 kaydı görebilir:
+                her kaydın adını, karakterini, lig puanını, dünya ve ülke sıralamasını ve ülkesinin bayrağını. Ülke,
+                sıralamaya girdiğinizde bir kez cihazınızın bölge ayarından okunur; konumunuzdan, SIM kartınızdan veya
+                IP adresinizden okunmaz. Puanların gerçek olduğunu denetlemek için kaç yarış oynadığınızı da tutarız;
+                diğer oyuncular bunu görmez. Sıralamalardan çıkmak için <strong lang="en">{RANKINGS_PATH}</strong>{" "}
+                seçeneğini kapatın: kaydınız kaldırılır ve bu seçim hesabınızla birlikte saklanır. Hesabınızı silmek de
+                kaydınızı kaldırır.
+              </li>
+              <li>
+                <strong>Hediyeler.</strong> Oyun açıkken, size bir hediye gönderip göndermediğimizi yaklaşık dakikada
+                bir kontrol eder. Hediye hizmetimiz, oyuncu kimliğinizin karıştırılmış (özetlenmiş) bir biçimiyle,
+                oyununuzun en son ne zaman kontrol ettiğini, aldığınız hediyeleri ve bir hediyenin yalnızca bir kez
+                teslim edilmesi için cihazınızdaki oyuna ait rastgele bir kimliği tutar. Bu kayıtlar hesabınızı
+                sildiğinizde kaldırılmaz.
               </li>
             </ul>
             <p>
@@ -967,6 +1024,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 düşüşler ve öğeler ve oyunun ne kadar akıcı çalıştığı;
               </li>
               <li>yoldaki ilerlemeniz ve ilerleme aşamaları;</li>
+              <li>
+                günlük görevler: hangi görevin ödülünü aldığınız ve kazandığınız jetonlar, görev hatırlatıcısına izin
+                verip vermediğiniz ve oyunu bu hatırlatıcıdan açıp açmadığınız;
+              </li>
               <li>değiştirdiğiniz ayarlar ve açtığınız sayfalar, mağazanın hangi sekmesi dahil;</li>
               <li>
                 kazandığınız ve harcadığınız jetonlar ve mücevherler, almaya gücünüzün yetmediği şeyler ve bir satın
@@ -986,6 +1047,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>adınız: yazdığınız bir adın kabul edilip edilmediği (adın kendisi asla);</li>
               <li>hesabınızı kaydetmek: hangi yolu seçtiğiniz ve işe yarayıp yaramadığı (hesabın kendisi asla).</li>
             </ul>
+            <p>
+              iPhone ve iPad’de <strong lang="en">Remind me</strong> (bana hatırlat) iOS’tan izin ister ve cihazınızda
+              tek bir hatırlatıcı planlar; bu hatırlatıcıyı iletmek için hiçbir şey gönderilmez.
+            </p>
             <p>
               Google Analytics bu olaylarla birlikte oyununuzla ilgili birkaç bilgiyi de tutar; örneğin yolda ne kadar
               ilerlediğiniz, bir şey satın alıp almadığınız, hesabınızın kayıtlı olup olmadığı ve telefonunuzu hangi
@@ -1181,7 +1246,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <ul>
               <li>
                 <strong>Unity Technologies</strong> çevrim içi özellikleri (oyuncu hesabı, arkadaşlar, odalar, Cloud
-                Save, ad denetimi,{SIGN_IN.username ? " kullanıcı adı ve şifre denetimi," : ""} kaydedilen hesaplar için
+                Save, ad denetimi, League sıralamaları,{SIGN_IN.username ? " kullanıcı adı ve şifre denetimi," : ""} kaydedilen hesaplar için
                 ilerlemenin bulut yedeği) ve Unity Diagnostics’i çalıştırır. Bu
                 hizmetler için Unity verileri bizim adımıza, veri işleyen olarak işler. Bkz.{" "}
                 <a href={LINKS.unity}>Unity’nin oyunculara yönelik gizlilik politikası</a>.
@@ -1324,7 +1389,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime={POLICY_EFFECTIVE}>15 Aralık 2026</time> — Google’ın oyun verilerini nasıl işlediğini, 1.0.4 sürümündeki isteğe bağlı videoları ve iOS çökme raporlarını açıkladık.
+                <time dateTime={POLICY_EFFECTIVE}>17 Aralık 2026</time> — 1.0.4 sürümündeki League sıralamalarını,
+                hediyeleri, arkadaşlarınızın gördüklerini, günlük görevleri ve görev hatırlatıcısını açıkladık.
+              </li>
+              <li>
+                <time dateTime="2026-12-15">15 Aralık 2026</time> — Google’ın oyun verilerini nasıl işlediğini, 1.0.4 sürümündeki isteğe bağlı videoları ve iOS çökme raporlarını açıkladık.
               </li>
               <li>
                 <time dateTime="2026-12-03">3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,

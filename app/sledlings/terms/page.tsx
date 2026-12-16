@@ -29,7 +29,7 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
 
 const PAGE_PATH = "/sledlings/terms";
 /* Publish on the day 1.0.2 is submitted: set this, the shown dates, "Who we are" and the "Changes" entry to that day. */
-const TERMS_EFFECTIVE = "2026-12-15";
+const TERMS_EFFECTIVE = "2026-12-17";
 
 const LINKS = {
   appleEula: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
@@ -50,7 +50,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Terms of Service",
     meta: (
       <>
-        Sledlings: Kart Rush · Effective date: <time dateTime={TERMS_EFFECTIVE}>15 December 2026</time>
+        Sledlings: Kart Rush · Effective date: <time dateTime={TERMS_EFFECTIVE}>17 December 2026</time>
       </>
     ),
     intro: (
@@ -80,7 +80,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               Simple Ideas (“we”, “us”). Contact: {mail}.
             </p>
             <p>
-              These terms apply when you download, install or play the game. They take effect on 15 December 2026. If
+              These terms apply when you download, install or play the game. They take effect on 17 December 2026. If
               you do not agree with them, please do not use the game.
             </p>
           </>
@@ -214,7 +214,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </ul>
             <p>
               If you do any of these, your licence ends, and we may remove you from online play or suspend or delete
-              your online account.
+              your online account. We may correct League points or remove an entry that breaks these rules.
             </p>
           </>
         ),
@@ -345,6 +345,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
+                <time dateTime={TERMS_EFFECTIVE}>17 December 2026</time> — We added that League points can be corrected
+                and entries removed under fair play, in version 1.0.4.
+              </li>
+              <li>
                 <time dateTime="2026-12-15">15 December 2026</time> — We clarified how optional videos, daily quests and vehicle purchases work in version 1.0.4.
               </li>
               <li>
@@ -376,7 +380,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Yürürlük tarihi:{" "}
-        <time dateTime={TERMS_EFFECTIVE}>15 Aralık 2026</time>
+        <time dateTime={TERMS_EFFECTIVE}>17 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -406,7 +410,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               geliştirici olan Salih Salihoğlu yayımlar (“biz”). İletişim: {mail}.
             </p>
             <p>
-              Bu şartlar oyunu indirdiğinizde, kurduğunuzda veya oynadığınızda geçerlidir ve 15 Aralık 2026’da yürürlüğe
+              Bu şartlar oyunu indirdiğinizde, kurduğunuzda veya oynadığınızda geçerlidir ve 17 Aralık 2026’da yürürlüğe
               girer. Kabul etmiyorsanız lütfen oyunu kullanmayın.
             </p>
           </>
@@ -545,7 +549,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </ul>
             <p>
               Bunlardan birini yaparsanız lisansınız sona erer; sizi çevrim içi oyundan çıkarabilir, çevrim içi hesabınızı
-              askıya alabilir veya silebiliriz.
+              askıya alabilir veya silebiliriz. Bu kurallara aykırı <span lang="en">League</span> puanlarını
+              düzeltebilir ya da böyle bir kaydı sıralamadan kaldırabiliriz.
             </p>
           </>
         ),
@@ -680,6 +685,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
               etkilenmez.
             </p>
             <ul>
+              <li>
+                <time dateTime={TERMS_EFFECTIVE}>17 Aralık 2026</time> — 1.0.4 sürümünde, adil oyun kurallarına aykırı{" "}
+                <span lang="en">League</span> puanlarının düzeltilebileceğini ve kayıtların kaldırılabileceğini ekledik.
+              </li>
               <li>
                 <time dateTime="2026-12-15">15 Aralık 2026</time> — 1.0.4 sürümünde isteğe bağlı videoların, günlük görevlerin ve araç satın almanın nasıl çalıştığını açıkladık.
               </li>

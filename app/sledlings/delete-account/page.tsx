@@ -38,7 +38,7 @@ import styles from "../sledlings.module.css";
 
 const PAGE_PATH = "/sledlings/delete-account";
 /* Publish on the day 1.0.2 is submitted: set this and the two shown dates to that day. */
-const UPDATED = "2026-12-15";
+const UPDATED = "2026-12-17";
 
 const SUBJECT = { en: "Delete my Sledlings account", tr: "Sledlings hesabımı silin" };
 const mailFor = (lang: LegalLang) => (
@@ -65,7 +65,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Delete your account",
     meta: (
       <>
-        Sledlings: Kart Rush · Simple Ideas · Last updated: <time dateTime={UPDATED}>15 December 2026</time>
+        Sledlings: Kart Rush · Simple Ideas · Last updated: <time dateTime={UPDATED}>17 December 2026</time>
       </>
     ),
     intro: (
@@ -173,6 +173,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>Your Unity player account, with your name and friend code</li>
               <li>The record our name service keeps for your name</li>
               <li>Your public profile (name, rider, vehicle and costume) and the results of your races in rooms</li>
+              <li>Your League entry (name, rider, points and country)</li>
               <li>Your friends list, with its friend requests and the players you blocked</li>
               <li>The cloud backup of your progress, if you saved your progress to an account</li>
               <li>
@@ -235,7 +236,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Simple Ideas · Son güncelleme:{" "}
-        <time dateTime={UPDATED}>15 Aralık 2026</time>
+        <time dateTime={UPDATED}>17 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -353,6 +354,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>Adınız ve arkadaş kodunuzla birlikte Unity oyuncu hesabınız</li>
               <li>Ad hizmetimizin adınız için tuttuğu kayıt</li>
               <li>Herkese açık profiliniz (ad, karakter, araç ve kostüm) ve odalardaki yarışlarınızın sonuçları</li>
+              <li>
+                <span lang="en">League</span>’deki kaydınız (ad, karakter, puan ve ülke)
+              </li>
               <li>Arkadaşlık istekleri ve engellediğiniz oyuncularla birlikte arkadaş listeniz</li>
               <li>İlerlemenizi bir hesaba kaydettiyseniz ilerlemenizin bulut yedeği</li>
               <li>

@@ -169,7 +169,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
   en: {
     metaTitle: "Privacy Policy · Sledlings: Kart Rush",
     metaDescription:
-      "What Sledlings: Kart Rush does with data: an anonymous account for online play, names, an optional backup of your progress, purchases, play data in Google Analytics for Firebase, optional rewarded video ads from Google AdMob, measurement of our ads by Meta, crash reports, and your choices.",
+      "What Sledlings: Kart Rush does with data: an anonymous account for online play, names, the League rankings, an optional backup of your progress, purchases, play data in Google Analytics for Firebase, optional rewarded video ads from Google AdMob, measurement of our ads by Meta, crash reports, and your choices.",
     title: "Privacy Policy",
     meta: (
       <>
@@ -413,7 +413,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               </li>
               <li>costume pieces you try, buy and wear;</li>
               <li>video offers, playback and reported ad revenue including placement, network, value and currency,
-                plus Online, Race now and Leave actions, search outcomes and party size,</li>
+                plus Online, Race now and Leave actions, search outcomes and party size;</li>
               <li>
                 online steps: how long finding a race took, rooms opened and joined and by which way (a code, an
                 invite, your friends list), and whether the connection held;
@@ -618,7 +618,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <ul>
               <li>
                 <strong>Unity Technologies</strong> runs the online features (the player account, friends, rooms, Cloud
-                Save, the name check, the League rankings,{SIGN_IN.username ? " the username and the password check," : ""} and the cloud
+                Save, the name check, the League rankings, the gift service,{SIGN_IN.username ? " the username and the password check," : ""} and the cloud
                 backup of progress for saved accounts) and Unity Diagnostics. For
                 these services Unity handles data on our behalf, as our processor. See the{" "}
                 <a href={LINKS.unity}>Unity privacy policy for game players</a>.
@@ -665,6 +665,13 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 Online data, including your public profile, the results of your races in rooms, the name service’s
                 record and the cloud backup of your progress, is kept for as long as your player account exists.
               </li>
+              <li>
+                Your League entry is kept until you turn off <strong>{RANKINGS_PATH}</strong> or delete your account.
+              </li>
+              <li>
+                Our gift service’s records, kept under a scrambled form of your player ID, are not removed when you
+                delete your account.
+              </li>
               <li>Analytics retention is set to 14 months.</li>
               <li>Unity keeps crash reports for 90 days. For iOS reports from version 1.0.4, Google starts removing Crashlytics data after 90 days.</li>
               <li>
@@ -676,7 +683,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               To delete your account, open <strong>{DELETE_PATH}</strong> in the game, or email us. This removes your
               player account, your public profile with your name, the record the name service keeps for you, the race
-              results kept with your profile, your friends list with its requests and blocks, the cloud backup of your
+              results kept with your profile, your League entry, your friends list with its requests and blocks, the
+              cloud backup of your
               progress, and the ways you saved your account ({savingWays("all", "en", USERNAME_YOURS).join(", ")}). If
               your account was saved with Sign in with Apple, the game also asks Apple to revoke the game’s access to your Apple account; if that cannot
               be completed, the game tells you how to remove it in iOS Settings. Progress on your device stays there
@@ -779,7 +787,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
   tr: {
     metaTitle: "Gizlilik Politikası · Sledlings: Kart Rush",
     metaDescription:
-      "Sledlings: Kart Rush verilerle ne yapar: çevrim içi oyun için anonim bir hesap, adlar, ilerlemenizin isteğe bağlı yedeği, satın almalar, Google Analytics for Firebase’teki oyun verileri, Google AdMob’dan isteğe bağlı ödüllü video reklamlar, reklamlarımızın Meta ile ölçülmesi, çökme raporları ve seçimleriniz.",
+      "Sledlings: Kart Rush verilerle ne yapar: çevrim içi oyun için anonim bir hesap, adlar, League sıralamaları, ilerlemenizin isteğe bağlı yedeği, satın almalar, Google Analytics for Firebase’teki oyun verileri, Google AdMob’dan isteğe bağlı ödüllü video reklamlar, reklamlarımızın Meta ile ölçülmesi, çökme raporları ve seçimleriniz.",
     title: "Gizlilik Politikası",
     meta: (
       <>
@@ -1035,7 +1043,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               </li>
               <li>denediğiniz, satın aldığınız ve giydiğiniz kostüm parçaları;</li>
               <li>video teklifleri, oynatma, reklamın yeri, ağı, geliri ve para birimi, Online, Race now ve Leave
-                düğmelerine dokunuşlar, eşleşme sonuçları ve grup büyüklüğü,</li>
+                düğmelerine dokunuşlar, eşleşme sonuçları ve grup büyüklüğü;</li>
               <li>
                 çevrim içi adımlar: bir yarış bulmanın ne kadar sürdüğü, açılan ve katılınan odalar ve hangi yolla
                 katıldığınız (kod, davet, arkadaş listeniz) ve bağlantının sürüp sürmediği;
@@ -1246,7 +1254,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <ul>
               <li>
                 <strong>Unity Technologies</strong> çevrim içi özellikleri (oyuncu hesabı, arkadaşlar, odalar, Cloud
-                Save, ad denetimi, League sıralamaları,{SIGN_IN.username ? " kullanıcı adı ve şifre denetimi," : ""} kaydedilen hesaplar için
+                Save, ad denetimi, League sıralamaları, hediye hizmeti,{SIGN_IN.username ? " kullanıcı adı ve şifre denetimi," : ""} kaydedilen hesaplar için
                 ilerlemenin bulut yedeği) ve Unity Diagnostics’i çalıştırır. Bu
                 hizmetler için Unity verileri bizim adımıza, veri işleyen olarak işler. Bkz.{" "}
                 <a href={LINKS.unity}>Unity’nin oyunculara yönelik gizlilik politikası</a>.
@@ -1294,6 +1302,14 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 Herkese açık profiliniz, odalardaki yarışlarınızın sonuçları, ad hizmetinin kaydı ve ilerlemenizin bulut
                 yedeği dahil çevrim içi veriler, oyuncu hesabınız var olduğu sürece saklanır.
               </li>
+              <li>
+                <span lang="en">League</span>’deki kaydınız, <strong lang="en">{RANKINGS_PATH}</strong> seçeneğini
+                kapatana veya hesabınızı silene kadar saklanır.
+              </li>
+              <li>
+                Hediye hizmetimizin oyuncu kimliğinizin karıştırılmış (özetlenmiş) bir biçimiyle tuttuğu kayıtlar,
+                hesabınızı sildiğinizde kaldırılmaz.
+              </li>
               <li>Analytics saklama süresi 14 aydır.</li>
               <li>Unity çökme raporlarını 90 gün saklar. Google, iOS 1.0.4 ve sonrasında Crashlytics verilerini 90 gün sonra silmeye başlar.</li>
               <li>
@@ -1305,7 +1321,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               Hesabınızı silmek için oyunda <strong lang="en">{DELETE_PATH}</strong> yolunu açın ya da bize e-posta
               gönderin. Bu; oyuncu hesabınızı, adınızla birlikte herkese açık profilinizi, ad hizmetinin sizin için
-              tuttuğu kaydı, profilinizle tutulan yarış sonuçlarını, istekleri ve engellemeleriyle birlikte arkadaş
+              tuttuğu kaydı, profilinizle tutulan yarış sonuçlarını, <span lang="en">League</span>’deki kaydınızı,
+              istekleri ve engellemeleriyle birlikte arkadaş
               listenizi, ilerlemenizin bulut yedeğini ve hesabınızı kaydettiğiniz yolları (
               {savingWays("all", "tr", USERNAME_YOURS).join(", ")}) kaldırır. Hesabınız Apple ile Giriş Yap ile
               kaydedildiyse oyun ayrıca Apple’dan, oyunun Apple hesabınıza

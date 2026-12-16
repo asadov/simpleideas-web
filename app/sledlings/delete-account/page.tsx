@@ -78,7 +78,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summary: [
       <>In the game: {en(DELETE_PATH)}.</>,
       <>By email: write to {mailFor("en")} with your name and friend code from the game.</>,
-      `Deleting removes your player account, your public profile with your name and the results of your races in rooms, the record our name service keeps for your name, your friends list with its requests and blocks, the cloud backup of your progress, and the ways you saved your account (${WAYS.en}). It also turns play data off on your device until you turn it on again. Your single-player progress on the device stays.`,
+      `Deleting removes your player account, your public profile with your name and the results of your races in rooms, your League entry, the record our name service keeps for your name, your friends list with its requests and blocks, the cloud backup of your progress, and the ways you saved your account (${WAYS.en}). It also turns play data off on your device until you turn it on again. Your single-player progress on the device stays.`,
       <>
         Play data that Google Analytics has already received is deleted when you ask: use{" "}
         {en("Ask to delete my play data")}, also after you have deleted your account.
@@ -113,8 +113,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               Analytics already has deleted; see <a href="#play-data">the steps for your play data</a>.
             </p>
             <p>
-              If you have never gone online (with {en("Online Race")} or {en("Friends")}), you have no player account
-              to delete.
+              If you have never gone online (with {en("Online Race")} or {en("Friends")}, by opening the{" "}
+              {en("League")} or by turning on {en("Show me in rankings")}), you have no player account to delete.
             </p>
           </>
         ),
@@ -206,6 +206,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 Your purchases. Deleting your account does not refund them, and the Coin Doubler stays with your Apple
                 or Google account at the store.
               </li>
+              <li>
+                The records of our gift service, kept under a scrambled form of your player ID: when your game last
+                checked for gifts, the gifts you received and a random ID for the game on your device.
+              </li>
               <li>Unity keeps crash reports for 90 days. For iOS reports from version 1.0.4, Google starts removing Crashlytics data after 90 days.</li>
               <li>
                 Emails you exchange with us, including reports about other players, which are handled as described in
@@ -250,7 +254,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summary: [
       <>Oyunda: {en(DELETE_PATH)}.</>,
       <>E-postayla: oyundaki adınız ve arkadaş kodunuzla birlikte {mailFor("tr")} adresine yazın.</>,
-      `Silme işlemi oyuncu hesabınızı, adınız ve odalardaki yarışlarınızın sonuçlarıyla birlikte herkese açık profilinizi, ad hizmetimizin adınız için tuttuğu kaydı, istekleri ve engellemeleriyle birlikte arkadaş listenizi, ilerlemenizin bulut yedeğini ve hesabınızı kaydettiğiniz yolları (${WAYS.tr}) kaldırır. Ayrıca cihazınızda oyun verilerini siz yeniden açana kadar kapatır. Cihazdaki tek oyunculu ilerlemeniz kalır.`,
+      `Silme işlemi oyuncu hesabınızı, adınız ve odalardaki yarışlarınızın sonuçlarıyla birlikte herkese açık profilinizi, League’deki kaydınızı, ad hizmetimizin adınız için tuttuğu kaydı, istekleri ve engellemeleriyle birlikte arkadaş listenizi, ilerlemenizin bulut yedeğini ve hesabınızı kaydettiğiniz yolları (${WAYS.tr}) kaldırır. Ayrıca cihazınızda oyun verilerini siz yeniden açana kadar kapatır. Cihazdaki tek oyunculu ilerlemeniz kalır.`,
       <>
         Google Analytics’in daha önce aldığı oyun verileri siz istediğinizde silinir: hesabınızı sildikten sonra da{" "}
         {en("Ask to delete my play data")} seçeneğini kullanabilirsiniz.
@@ -293,8 +297,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <a href="#play-data">oyun verileriniz için adımlar</a>.
             </p>
             <p>
-              Hiç çevrim içi olmadıysanız ({en("Online Race")} veya {en("Friends")} ile) silinecek bir oyuncu hesabınız
-              yoktur.
+              Hiç çevrim içi olmadıysanız ({en("Online Race")} veya {en("Friends")} ile, {en("League")}’i açarak ya da{" "}
+              {en("Show me in rankings")} seçeneğini açarak) silinecek bir oyuncu hesabınız yoktur.
             </p>
           </>
         ),
@@ -385,6 +389,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>
                 Satın almalarınız. Hesabınızı silmek bunları iade etmez; <span lang="en">Coin Doubler</span> mağazada
                 Apple veya Google hesabınızla birlikte kalır.
+              </li>
+              <li>
+                Hediye hizmetimizin oyuncu kimliğinizin karıştırılmış (özetlenmiş) bir biçimiyle tuttuğu kayıtlar:
+                oyununuzun hediyeleri en son ne zaman kontrol ettiği, aldığınız hediyeler ve cihazınızdaki oyuna ait
+                rastgele bir kimlik.
               </li>
               <li>Unity çökme raporlarını 90 gün saklar. Google, iOS 1.0.4 ve sonrasında Crashlytics verilerini 90 gün sonra silmeye başlar.</li>
               <li>

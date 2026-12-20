@@ -12,7 +12,27 @@
   </url>
   <url>
     <loc>https://www.simpleideas.net/sledlings</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings?lang=tr</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings?lang=de</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings?lang=es</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings?lang=pt</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -52,17 +72,77 @@
   </url>
   <url>
     <loc>https://www.simpleideas.net/sledlings/privacy</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings/privacy?lang=tr</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings/privacy?lang=de</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings/privacy?lang=es</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings/privacy?lang=pt</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.simpleideas.net/sledlings/terms</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings/terms?lang=tr</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings/terms?lang=de</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings/terms?lang=es</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings/terms?lang=pt</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.simpleideas.net/sledlings/delete-account</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings/delete-account?lang=tr</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings/delete-account?lang=de</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings/delete-account?lang=es</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.simpleideas.net/sledlings/delete-account?lang=pt</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.3</priority>
   </url>
   <url>

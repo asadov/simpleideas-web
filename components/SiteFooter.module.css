@@ -176,3 +176,16 @@
     align-items: flex-start;
   }
 }
+
+/* Keep long translated labels and the support address inside each grid column. */
+.themed:has(a[href^="/sledlings/terms"]) .links li {
+  min-width: 0;
+}
+.themed:has(a[href^="/sledlings/terms"]) .links .link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.themed:has(a[href^="/sledlings/terms"]) .links .mail {
+  hyphens: none;
+}

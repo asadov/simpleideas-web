@@ -36,7 +36,7 @@ export function germanPolicy(brazilNotice: ReactNode, effectiveDate: string): Le
         <span key="deletion">
           Unter <strong>Einstellungen › Dienste › Datenschutz verwalten</strong> kannst du deine Auswahl ändern. Unter
           <strong>Einstellungen › Dienste › Konto löschen</strong> oder per E-Mail kannst du <a
-          href="/sledlings/delete-account">dein Konto löschen</a>.
+          href="/sledlings/delete-account?lang=de">dein Konto löschen</a>.
         </span>
       ),
     ],
@@ -165,7 +165,7 @@ export function germanPolicy(brazilNotice: ReactNode, effectiveDate: string): Le
               E-Mail-Adresse, die wir nur zur Bearbeitung nutzen.
             </p>
             <p>
-              Verstößt der Name gegen die <a href="/sledlings/terms#online">Namensregeln</a>, ersetzen wir ihn durch einen
+              Verstößt der Name gegen die <a href="/sledlings/terms?lang=de#online">Namensregeln</a>, ersetzen wir ihn durch einen
               zufälligen Listennamen. Der Spieler erfährt es beim nächsten Start. Wir bemühen uns, innerhalb eines Tages zu
               reagieren.
             </p>
@@ -520,7 +520,7 @@ export function germanPolicy(brazilNotice: ReactNode, effectiveDate: string): Le
               Apple, Google, Game Center, Google Play Spiele oder Benutzername und Passwort gelöscht. Bei Anmeldung mit
               Apple bittet das Spiel Apple auch um Widerruf des Kontozugriffs. Gelingt das nicht, zeigt es dir den Weg über
               die iOS-Einstellungen. Lokaler Fortschritt bleibt bis zur Deinstallation erhalten. Käufe werden durch die
-              Kontolöschung nicht erstattet. Siehe <a href="/sledlings/delete-account">Anleitung zur Kontolöschung</a>.
+              Kontolöschung nicht erstattet. Siehe <a href="/sledlings/delete-account?lang=de">Anleitung zur Kontolöschung</a>.
             </p>
             <p>
               Die Kontolöschung deaktiviert auch die Spieldaten auf diesem Gerät und setzt ihre Kennung zurück. Unabhängig

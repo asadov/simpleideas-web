@@ -1,9 +1,10 @@
+import { translations, UPDATED } from "./translations";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/site";
 import type { LegalLang } from "@/lib/legal";
 import { USERNAME_YOURS, savingWays } from "@/lib/sledlings-signin";
-import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams } from "../LegalDoc";
+import { LegalDoc, legalDocMetadata, readPolicyLang, type PolicyLang, type LegalCopy, type SearchParams } from "../LegalDoc";
 import styles from "../sledlings.module.css";
 
 /*
@@ -37,8 +38,6 @@ import styles from "../sledlings.module.css";
  */
 
 const PAGE_PATH = "/sledlings/delete-account";
-/* Publish on the day 1.0.2 is submitted: set this and the two shown dates to that day. */
-const UPDATED = "2026-12-17";
 
 const SUBJECT = { en: "Delete my Sledlings account", tr: "Sledlings hesabımı silin" };
 const mailFor = (lang: LegalLang) => (
@@ -51,13 +50,14 @@ const WAYS: Record<LegalLang, string> = {
   tr: savingWays("all", "tr", USERNAME_YOURS).join(", "),
 };
 
-/* In-game labels, as the game shows them (in English: the game is English only). */
+/* In-game labels, as the game shows them. */
 const en = (text: string) => <strong lang="en">{text}</strong>;
 const ASK_PATH = "Settings › Services › Ask to delete my play data";
 const CHOICES_PATH = "Settings › Services › Manage privacy choices";
 const DELETE_PATH = "Settings › Services › Delete account";
 
-const COPY: Record<LegalLang, LegalCopy> = {
+const COPY: Record<PolicyLang, LegalCopy> = {
+  ...translations,
   en: {
     metaTitle: "Delete your account · Sledlings: Kart Rush",
     metaDescription:
@@ -102,7 +102,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 The game uses this to ask Apple to revoke its access. If that cannot be completed, the account is still
                 deleted and the game tells you how to remove the game under Sign in with Apple in iOS Settings.
               </li>
-              <li>When it is done, the game shows {en("Online account deleted.")}</li>
+              <li>When it is done, the game shows {en("Online account deleted. Your progress on this device is still here.")}</li>
             </ol>
             <p>
               If the game cannot reach its name service, it deletes nothing and asks you to try again. A second try
@@ -235,7 +235,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
   tr: {
     metaTitle: "Hesabınızı silin · Sledlings: Kart Rush",
     metaDescription:
-      "Sledlings: Kart Rush oyuncu hesabınızı ve verilerini oyunda (Settings › Services › Delete account) veya e-postayla nasıl silersiniz, oyun verilerinizi nasıl sildirirsiniz ve neler silinir.",
+      "Sledlings: Kart Rush oyuncu hesabınızı ve verilerini oyunda (Ayarlar › Hizmetler › Hesabı sil) veya e-postayla nasıl silersiniz, oyun verilerinizi nasıl sildirirsiniz ve neler silinir.",
     title: "Hesabınızı silin",
     meta: (
       <>
@@ -246,18 +246,17 @@ const COPY: Record<LegalLang, LegalCopy> = {
     intro: (
       <>
         Bu sayfa, Simple Ideas’ın yayımladığı <span lang="en">Sledlings: Kart Rush</span> oyunundaki oyuncu hesabınızı
-        ve ona bağlı verileri nasıl sileceğinizi anlatır. Bunu oyunda veya e-postayla yapabilirsiniz. Oyun İngilizce
-        olduğu için oyundaki adları İngilizce yazıyoruz.
+        ve ona bağlı verileri nasıl sileceğinizi anlatır. Bunu oyunda veya e-postayla yapabilirsiniz. Menü adları oyunun Türkçe sürümündeki gibidir.
       </>
     ),
     summaryLabel: "Kısaca",
     summary: [
-      <>Oyunda: {en(DELETE_PATH)}.</>,
+      <>Oyunda: <strong>Ayarlar › Hizmetler › Hesabı sil</strong>.</>,
       <>E-postayla: oyundaki adınız ve arkadaş kodunuzla birlikte {mailFor("tr")} adresine yazın.</>,
-      `Silme işlemi oyuncu hesabınızı, adınız ve odalardaki yarışlarınızın sonuçlarıyla birlikte herkese açık profilinizi, League’deki kaydınızı, ad hizmetimizin adınız için tuttuğu kaydı, istekleri ve engellemeleriyle birlikte arkadaş listenizi, ilerlemenizin bulut yedeğini ve hesabınızı kaydettiğiniz yolları (${WAYS.tr}) kaldırır. Ayrıca cihazınızda oyun verilerini siz yeniden açana kadar kapatır. Cihazdaki tek oyunculu ilerlemeniz kalır.`,
+      `Silme işlemi oyuncu hesabınızı, adınız ve odalardaki yarışlarınızın sonuçlarıyla birlikte herkese açık profilinizi, Lig bölümündeki kaydınızı, ad hizmetimizin adınız için tuttuğu kaydı, istekleri ve engellemeleriyle birlikte arkadaş listenizi, ilerlemenizin bulut yedeğini ve hesabınızı kaydettiğiniz yolları (${WAYS.tr}) kaldırır. Ayrıca cihazınızda oyun verilerini siz yeniden açana kadar kapatır. Cihazdaki tek oyunculu ilerlemeniz kalır.`,
       <>
         Google Analytics’in daha önce aldığı oyun verileri siz istediğinizde silinir: hesabınızı sildikten sonra da{" "}
-        {en("Ask to delete my play data")} seçeneğini kullanabilirsiniz.
+        <strong>Oyun verilerimin silinmesini iste</strong> seçeneğini kullanabilirsiniz.
       </>,
     ],
     contentsLabel: "Bu sayfada",
@@ -269,23 +268,23 @@ const COPY: Record<LegalLang, LegalCopy> = {
           <>
             <ol className={styles.steps}>
               <li>
-                <span lang="en">Sledlings: Kart Rush</span>’ı açın, {en("Settings")} bölümüne gidin ve{" "}
-                {en("Services")} sekmesini açın.
+                <span lang="en">Sledlings: Kart Rush</span>’ı açın, <strong>Ayarlar</strong> bölümüne gidin ve{" "}
+                <strong>Hizmetler</strong> sekmesini açın.
               </li>
               <li>
-                {en("Services")} altında {en("Delete account")} seçeneğine dokunun.
+                <strong>Hizmetler</strong> altında <strong>Hesabı sil</strong> seçeneğine dokunun.
               </li>
               <li>
-                Oyun {en("Delete online account?")} diye sorar. Onaylamak için {en("Delete account")} düğmesine
+                Oyun <strong>Çevrimiçi hesap silinsin mi?</strong> diye sorar. Onaylamak için <strong>Hesabı sil</strong> düğmesine
                 dokunun.
               </li>
               <li>
-                Hesabınız Apple ile Giriş Yap’a (<span lang="en">Sign in with Apple</span>) bağlıysa Apple sizden Apple
+                Hesabınız Apple ile Giriş Yap’a bağlıysa Apple sizden Apple
                 hesabınızla onay ister. Oyun bunu, Apple’dan erişimini iptal etmesini istemek için kullanır. Bu
                 tamamlanamazsa hesap yine de silinir ve oyun, oyunu iOS Ayarlar’ında Apple ile Giriş Yap altından nasıl
                 kaldıracağınızı söyler.
               </li>
-              <li>İşlem bitince oyun {en("Online account deleted.")} gösterir.</li>
+              <li>İşlem bitince oyun <strong>“Çevrimiçi hesap silindi. Bu cihazdaki ilerlemen duruyor.”</strong> mesajını gösterir.</li>
             </ol>
             <p>
               Oyun ad hizmetine ulaşamazsa hiçbir şeyi silmez ve yeniden denemenizi ister. İkinci deneme genellikle
@@ -293,12 +292,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <p>
               Google Analytics’in daha önce aldığı oyun verilerinin de silinmesini istiyorsanız aynı pencere{" "}
-              {en("Ask to delete my play data")} seçeneğini sunar; bkz.{" "}
+              <strong>Oyun verilerimin silinmesini iste</strong> seçeneğini sunar; bkz.{" "}
               <a href="#play-data">oyun verileriniz için adımlar</a>.
             </p>
             <p>
-              Hiç çevrim içi olmadıysanız ({en("Online Race")} veya {en("Friends")} ile, {en("League")}’i açarak ya da{" "}
-              {en("Show me in rankings")} seçeneğini açarak) silinecek bir oyuncu hesabınız yoktur.
+              Hiç çevrim içi olmadıysanız (<strong>Çevrimiçi yarış</strong> veya <strong>Arkadaşlar</strong> ile, <strong>Lig</strong> bölümünü açarak ya da{" "}
+              <strong>Sıralamalarda beni göster</strong> seçeneğini açarak) silinecek bir oyuncu hesabınız yoktur.
             </p>
           </>
         ),
@@ -329,12 +328,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
               Oyun verileri, oyunun Google Analytics for Firebase’e gönderdiği oyun analitiğidir (bkz.{" "}
               <Link href="/sledlings/privacy?lang=tr#analytics">gizlilik politikası</Link>). Bu veriler adınıza veya
               oyuncu hesabınıza bağlı değildir; bu yüzden onları bulmak için cihazınızdaki oyunun uygulama örneği
-              kimliğine (<span lang="en">app-instance ID</span>) ihtiyacımız var.
+              kimliğine ihtiyacımız var.
             </p>
             <ol className={styles.steps}>
-              <li>{en(ASK_PATH)} yolunu açın.</li>
+              <li><strong>Ayarlar › Hizmetler › Oyun verilerimin silinmesini iste</strong> yolunu açın.</li>
               <li>
-                Oyun, {en("Sledlings play data deletion")} konulu ve uygulama örneği kimliğini içeren, sizinle ilgili
+                Oyun, <strong>Sledlings oyun verilerini silme</strong> konulu ve uygulama örneği kimliğini içeren, sizinle ilgili
                 başka hiçbir bilgi taşımayan bir e-posta açar. Bu e-postayı gönderin.
               </li>
               <li>E-postanızdan itibaren 30 gün içinde o kimliğe ait oyun verilerinin silinmesini Google’dan ister ve size yanıt veririz. Google silme işlemini yaklaşık iki ay içinde tamamlar.</li>
@@ -342,7 +341,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               Bu, oyun verileri açıkken ve onları kapattıktan veya hesabınızı sildikten sonra 90 güne kadar çalışır:
               oyun kimliği bu süre boyunca yalnızca cihazınızda tutar. E-postayı gönderdikten sonra, tutulan kimliği
-              kaldırmak için düğmenin yanındaki {en("Sent")} seçeneğine dokunun. İstek üzerine silinmeyen oyun verileri
+              kaldırmak için düğmenin yanındaki <strong>Gönderildi</strong> seçeneğine dokunun. İstek üzerine silinmeyen oyun verileri
               Google tarafından 14 ay saklanır.
             </p>
           </>
@@ -359,7 +358,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>Ad hizmetimizin adınız için tuttuğu kayıt</li>
               <li>Herkese açık profiliniz (ad, karakter, araç ve kostüm) ve odalardaki yarışlarınızın sonuçları</li>
               <li>
-                <span lang="en">League</span>’deki kaydınız (ad, karakter, puan ve ülke)
+                <span>Lig</span> bölümündeki kaydınız (ad, karakter, puan ve ülke)
               </li>
               <li>Arkadaşlık istekleri ve engellediğiniz oyuncularla birlikte arkadaş listeniz</li>
               <li>İlerlemenizi bir hesaba kaydettiyseniz ilerlemenizin bulut yedeği</li>
@@ -369,7 +368,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               </li>
               <li>
                 Cihazınızdaki oyun verileri: oyun, oyun verilerini kapatır ve kimliğini sıfırlar. Oyun verileri bundan
-                sonra, nerede olursanız olun, siz yeniden açana kadar o cihazda kapalı kalır: {en(CHOICES_PATH)} yolundan
+                sonra, nerede olursanız olun, siz yeniden açana kadar o cihazda kapalı kalır: <strong>Ayarlar › Hizmetler › Gizlilik tercihleri</strong> yolundan
                 ya da Google’ın izin formunun kullanıldığı yerlerde oradaki oyun verileri cevabınızı hayırdan evete
                 çevirerek. Formu açıp önceki cevabınızı olduğu gibi bırakmak oyun verilerini kapalı tutar.
               </li>
@@ -382,12 +381,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
               </li>
               <li>
                 Cihazınızda kalan reklam ve reklamlarımızın ölçülmesiyle ilgili seçimleriniz. Bunları{" "}
-                {en(CHOICES_PATH)} yolundan değiştirebilirsiniz. Google AdMob’un ve Meta’nın reklamlar ve ölçümleri için
+                <strong>Ayarlar › Hizmetler › Gizlilik tercihleri</strong> yolundan değiştirebilirsiniz. Google AdMob’un ve Meta’nın reklamlar ve ölçümleri için
                 aldıkları oyuncu hesabınıza bağlı değildir; onları kendi politikalarına göre saklarlar.
               </li>
               <li>Cihazdaki tek oyunculu ilerlemeniz. Cihazınızda kalır; oyunu sildiğinizde cihazdan da silinir.</li>
               <li>
-                Satın almalarınız. Hesabınızı silmek bunları iade etmez; <span lang="en">Coin Doubler</span> mağazada
+                Satın almalarınız. Hesabınızı silmek bunları iade etmez; <span>İki Kat Altın</span> mağazada
                 Apple veya Google hesabınızla birlikte kalır.
               </li>
               <li>
@@ -421,11 +420,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
 };
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
-  const lang = await readLang(searchParams);
+  const lang = await readPolicyLang(searchParams);
   return legalDocMetadata(PAGE_PATH, COPY[lang], lang);
 }
 
 export default async function SledlingsDeleteAccountPage({ searchParams }: { searchParams: SearchParams }) {
-  const lang = await readLang(searchParams);
+  const lang = await readPolicyLang(searchParams);
   return <LegalDoc path={PAGE_PATH} copy={COPY[lang]} lang={lang} />;
 }

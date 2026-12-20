@@ -1,8 +1,12 @@
 import { RoomInvite, roomInviteMetadata } from "../../Invite";
+import { readPolicyLang, type SearchParams } from "../../LegalDoc";
 
-/* Room-code fallback: /sledlings/join/4826. See ../../Invite.tsx. */
-export const metadata = roomInviteMetadata;
+type Props = { params: Promise<{ code?: string[] }>; searchParams: SearchParams };
 
-export default function SledlingsJoinPage({ params }: { params: Promise<{ code?: string[] }> }) {
-  return <RoomInvite params={params} />;
+export async function generateMetadata({ searchParams }: Props) {
+  return roomInviteMetadata(await readPolicyLang(searchParams));
+}
+
+export default function SledlingsJoinPage(props: Props) {
+  return <RoomInvite {...props} />;
 }

@@ -1,3 +1,4 @@
+import { brazilNotice } from "./BrazilNotice";
 import { germanPolicy } from "./de";
 import { spanishPolicy } from "./es";
 import { portuguesePolicy } from "./pt";
@@ -109,76 +110,10 @@ const KEEP_PATH = "Settings › Services › Keep your account";
 const RANKINGS_PATH = "Settings › Services › Show me in rankings";
 const RESTORE_PATH = "Settings › Services";
 
-const brazilNotice = (
-  <div lang="pt-BR">
-    <p>
-      <strong>Resumo de privacidade para o Brasil</strong>
-    </p>
-    <p>
-      Sledlings é um jogo de corrida para o público em geral. Menores de 13 anos precisam da permissão dos pais
-      ou responsáveis para jogar. Para jogar sozinho, você não precisa
-      criar uma conta. O progresso e as preferências ficam no aparelho.
-    </p>
-    <ul>
-      <li>A Unity cria uma conta anônima para jogar online. Outros jogadores veem seu nome, piloto,
-        veículo e visual. Se você escolher um nome próprio, também aparece nos rankings da{" "}
-        <span lang="en">League</span> com seus pontos e a bandeira do país definido na região do aparelho. Você pode
-        se ocultar em <span lang="en">Settings</span>. As mensagens são frases prontas e emotes. Você pode silenciar,
-        bloquear ou denunciar.</li>
-      <li>Você pode vincular a conta para recuperar o progresso em outro aparelho pelo Unity Cloud Save.
-        Para excluir a conta, use <strong>Ajustes › Serviços › Excluir conta</strong> ou escreva para {mail}.</li>
-      <li>A Apple ou o Google processa compras de pacotes de gemas e do Coin Doubler. Recebemos o resultado
-        da compra para entregar os itens. Não recebemos os dados do cartão.</li>
-      <li>Os vídeos do AdMob são opcionais. Na versão 1.0.4, você pode dobrar as moedas de uma corrida
-        em até 20 ofertas por dia ou ganhar 80 moedas quando faltarem moedas na Garage ou no Wardrobe,
-        até duas vezes por dia. Você pode continuar jogando sem assistir.</li>
-      <li>Na versão 1.0.4, quando o aparelho ou a loja da Apple indica Brasil, pedimos anúncios sem
-        personalização. No Android também verificamos o país informado pelo telefone. Nessas condições,
-        desativamos a medição da Meta e não solicitamos rastreamento pela Apple.</li>
-      <li>O Unity Diagnostics recebe relatórios técnicos independentemente do compartilhamento de dados de jogo.
-        A partir da versão 1.0.4 no iOS, o Firebase Crashlytics também pode receber relatórios de falhas
-        enquanto esse compartilhamento estiver ativo. Com o Analytics ativo, os relatórios podem incluir ações
-        realizadas logo antes da falha. O Google começa a remover os relatórios após 90 dias.</li>
-    </ul>
-    <p>
-      Usamos os dados necessários para executar o jogo e entregar compras, para proteger o serviço,
-      resolver falhas e cumprir obrigações legais. No iOS 26.4 ou posterior, o jogo só solicita a faixa
-      etária quando a Apple indica que isso é obrigatório. No Android, o Google Play pode informar a faixa etária. Usamos a informação
-      apenas no aparelho para limitar anúncios para menores de 18 anos. Quando pedimos consentimento, você pode retirá-lo.
-      Se você é pai, mãe ou responsável e acredita que seu filho ou sua filha menor de 13 anos nos forneceu
-      dados pessoais, escreva para {mail} e nós os excluiremos.
-    </p>
-    <p>
-      <strong>Transferência internacional</strong>
-    </p>
-    <p>
-      Para fornecer o jogo, a Unity trata dados online e de diagnóstico. O Google trata dados de jogo,
-      anúncios e, no iOS, falhas. A Apple e o Google operam as lojas. Esses serviços podem processar
-      dados nos Estados Unidos e em outros países. Nosso atendimento fica na Turquia.
-    </p>
-    <p>
-      O controlador é {DATA_CONTROLLER}, na Turquia. O Google Analytics para Firebase processa eventos de jogo
-      em nosso nome para entendermos as corridas, a loja e os vídeos opcionais. Esses dados podem ser processados
-      fora do Brasil. Incluem um identificador da instalação, detalhes do dispositivo e localização aproximada.
-      Não usamos esses eventos para direcionar anúncios.
-    </p>
-    <p>
-      A retenção no Analytics está configurada para 14 meses. No Brasil, a coleta de dados de jogo começa por
-      padrão. Para interromper novos envios, use <strong>Ajustes › Serviços › Gerenciar opções de privacidade</strong>.
-    </p>
-    <p>
-      Para solicitar acesso, correção, exclusão, informações sobre o compartilhamento ou uma cópia das garantias
-      aplicáveis, ou para se opor ao tratamento, escreva para {mail}. Para localizar eventos no Analytics,
-      use <strong>Ajustes › Serviços › Pedir exclusão dos dados de jogo</strong> e envie o e-mail gerado. Você também pode apresentar
-      uma petição à <a href="https://www.gov.br/anpd/pt-br">ANPD</a>.
-    </p>
-  </div>
-);
-
 const COPY: Record<PolicyLang, LegalCopy> = {
-  de: germanPolicy(brazilNotice, POLICY_EFFECTIVE),
-  es: spanishPolicy(brazilNotice, POLICY_EFFECTIVE),
-  pt: portuguesePolicy(brazilNotice, POLICY_EFFECTIVE),
+  de: germanPolicy(brazilNotice.de, POLICY_EFFECTIVE),
+  es: spanishPolicy(brazilNotice.es, POLICY_EFFECTIVE),
+  pt: portuguesePolicy(brazilNotice.pt, POLICY_EFFECTIVE),
   en: {
     metaTitle: "Privacy Policy · Sledlings: Kart Rush",
     metaDescription:
@@ -198,7 +133,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
     ),
     summaryLabel: "In short",
     summary: [
-      <a key="transfers" href="#transfers">How Google processes play data. <span lang="pt-BR">Aviso para o Brasil</span></a>,
+      <a key="transfers" href="#transfers">How Google processes play data. Notice for Brazil</a>,
       "You can play alone without an account. Your progress, settings and choices stay on your device.",
       "Online play needs no sign-up: the game asks once, then Unity creates an anonymous account for you. Other players see your name and your rider, vehicle and costume. The game gives you a name of two words from a list; you can keep it or type one of your own, which is checked before it is saved. If you choose a name of your own, you also appear in the League rankings with your points and your country’s flag; you can hide your entry in Settings. In Online Race you meet players you do not know, and you can block, mute or report any of them. There is no free-text chat.",
       `If you want to keep your progress on a new phone, you can save it to an account: ${joinList(savingWays("ios", "en", USERNAME_OWN), "en")} (on Android, from version 1.0.2: ${joinList(savingWays("android", "en", USERNAME_ANY), "en")}). This is optional.`,
@@ -480,7 +415,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
               in the United States and other countries. Contact {mail} for details of the destinations,
               transfer arrangements and copies of applicable safeguards.
             </p>
-            {brazilNotice}
+            {brazilNotice.en}
           </>
         ),
       },
@@ -816,7 +751,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
   tr: {
     metaTitle: "Gizlilik Politikası · Sledlings: Kart Rush",
     metaDescription:
-      "Sledlings: Kart Rush verilerle ne yapar: çevrim içi oyun için anonim bir hesap, adlar, League sıralamaları, ilerlemenizin isteğe bağlı yedeği, satın almalar, Google Analytics for Firebase’teki oyun verileri, Google AdMob’dan isteğe bağlı ödüllü video reklamlar, reklamlarımızın Meta ile ölçülmesi, çökme raporları ve seçimleriniz.",
+      "Sledlings: Kart Rush verilerle ne yapar: çevrim içi oyun için anonim bir hesap, adlar, Lig sıralamaları, ilerlemenizin isteğe bağlı yedeği, satın almalar, Google Analytics for Firebase’teki oyun verileri, Google AdMob’dan isteğe bağlı ödüllü video reklamlar, reklamlarımızın Meta ile ölçülmesi, çökme raporları ve seçimleriniz.",
     title: "Gizlilik Politikası",
     meta: (
       <>
@@ -828,20 +763,19 @@ const COPY: Record<PolicyLang, LegalCopy> = {
       <>
         <span lang="en">Sledlings: Kart Rush</span>, Simple Ideas (“biz”) tarafından yayımlanan, iOS ve Android için
         bir kart ve kızak yarışı oyunudur. Simple Ideas, Türkiye’de bağımsız geliştirici olarak çalışan Salih
-        Salihoğlu’dur. Bu politika, oyunun verilerle ne yaptığını sade bir dille açıklar. Oyun İngilizce olduğu için
-        oyundaki adları İngilizce yazıyoruz.
+        Salihoğlu’dur. Bu politika, oyunun verilerle ne yaptığını sade bir dille açıklar. Menü adları oyunun Türkçe sürümündeki gibidir.
       </>
     ),
     summaryLabel: "Kısaca",
     summary: [
-      <a key="transfers" href="#transfers">Google oyun verilerini nasıl işler? <span lang="pt-BR">Aviso para o Brasil</span></a>,
+      <a key="transfers" href="#transfers">Google oyun verilerini nasıl işler? Brezilya için bilgilendirme</a>,
       "Hesap olmadan tek başınıza oynayabilirsiniz. İlerlemeniz, ayarlarınız ve seçimleriniz cihazınızda kalır.",
-      "Çevrim içi oyun için kayıt gerekmez: oyun bir kez sorar, sonra Unity sizin için anonim bir hesap oluşturur. Diğer oyuncular adınızı, karakterinizi, aracınızı ve kostümünüzü görür. Oyun size bir listeden iki kelimelik bir ad verir; bu adı tutabilir ya da kendiniz bir ad yazabilirsiniz; yazdığınız ad kaydedilmeden önce denetlenir. Kendi adınızı seçtiyseniz League sıralamalarında puanınız ve cihazınızın bölge ayarından alınan ülke bayrağıyla da görünürsünüz; bunu Settings’ten kapatabilirsiniz. Online Race’te tanımadığınız oyuncularla karşılaşırsınız; herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Serbest metinli sohbet yoktur.",
+      "Çevrim içi oyun için kayıt gerekmez: oyun bir kez sorar, sonra Unity sizin için anonim bir hesap oluşturur. Diğer oyuncular adınızı, karakterinizi, aracınızı ve kostümünüzü görür. Oyun size bir listeden iki kelimelik bir ad verir; bu adı tutabilir ya da kendiniz bir ad yazabilirsiniz; yazdığınız ad kaydedilmeden önce denetlenir. Kendi adınızı seçtiyseniz Lig sıralamalarında puanınız ve cihazınızın bölge ayarından alınan ülke bayrağıyla da görünürsünüz; bunu Ayarlar’dan kapatabilirsiniz. Çevrimiçi yarışta tanımadığınız oyuncularla karşılaşırsınız; herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Serbest metinli sohbet yoktur.",
       `İlerlemenizi yeni bir telefonda da sürdürmek isterseniz onu bir hesaba kaydedebilirsiniz: ${joinList(savingWays("ios", "tr", USERNAME_OWN), "tr")} (Android’de 1.0.2 sürümünden itibaren: ${joinList(savingWays("android", "tr", USERNAME_ANY), "tr")}). Bu isteğe bağlıdır.`,
       "Oyunun nasıl oynandığına dair oyun verileri Google Analytics for Firebase’e gider. Yasanın gerektirdiği yerlerde oyun önce size sorar; diğer yerlerde siz kapatana kadar açıktır. Size reklam göstermek veya reklam hedeflemek için asla kullanılmaz.",
-      "Google AdMob videoları isteğe bağlıdır. Yarış jetonlarını ikiye katlayabilir, 1.0.4 sürümünden itibaren jetonunuz eksikse ek jeton kazandırabilir. iPhone ve iPad’de bir reklamın reklam tanımlayıcınızı kullanabilmesi için önce Apple’ın izleme sorusu size sorulur.",
+      "Google AdMob videoları isteğe bağlıdır. Yarış altınlarını ikiye katlayabilir, 1.0.4 sürümünden itibaren altınınız eksikse ek altın kazandırabilir. iPhone ve iPad’de bir reklamın reklam tanımlayıcınızı kullanabilmesi için önce Apple’ın izleme sorusu size sorulur.",
       "Meta, kendi reklamlarımızı Facebook ve Instagram’da ölçmek için oyunun kurulumunu, iPhone ve iPad’de ayrıca oturumlarını, yalnızca izin verilen yerlerde alır.",
-      "Çökme raporları Unity’ye gider. iOS 1.0.4 sürümünden itibaren oyun verisi paylaşımı açıksa Google Firebase Crashlytics de rapor alır. Mağaza mücevher (gem) paketleri ve bir Coin Doubler satar. Ödemeyi Apple veya Google alır; kart bilgilerinizi hiçbir zaman görmeyiz.",
+      "Çökme raporları Unity’ye gider. iOS 1.0.4 sürümünden itibaren oyun verisi paylaşımı açıksa Google Firebase Crashlytics de rapor alır. Mağaza elmas paketleri ve İki Kat Altın ürününü sunar. Ödemeyi Apple veya Google alır; kart bilgilerinizi hiçbir zaman görmeyiz.",
       <>
         Seçimlerinizi <strong>Ayarlar › Hizmetler › Gizlilik tercihleri</strong> yolundan değiştirin. Hesabınızı{" "}
         <strong>Ayarlar › Hizmetler › Hesabı sil</strong> yolundan veya e-postayla silebilirsiniz: bkz.{" "}
@@ -862,8 +796,8 @@ const COPY: Record<PolicyLang, LegalCopy> = {
             </p>
             <p>
               Yasanın gerektirdiği yerlerde Apple, bir oyuncunun 18 yaşından küçük olduğunu oyuna bildirebilir (iOS 26.4
-              ve üzerinde <span lang="en">Declared Age Range</span>). Bu durumda oyun izleme yapmaz: reklamlar
-              kişiselleştirilmez, Apple’ın izleme sorusunda <span lang="en">Allow</span> (İzin Ver) seçeneğine
+              ve üzerinde Apple’ın beyan edilen yaş aralığı özelliği). Bu durumda oyun izleme yapmaz: reklamlar
+              kişiselleştirilmez, Apple’ın izleme sorusunda <strong>İzin Ver</strong> seçeneğine
               dokunsanız bile reklam tanımlayıcısı kullanılmaz ve Meta ölçümü kapalı kalır. Anne, baba veya veli olarak
               13 yaşından küçük çocuğunuzun bize kişisel veri verdiğini düşünüyorsanız {mail} adresine yazın; bu
               verileri sileriz.
@@ -878,7 +812,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
           <p>
             Hesap olmadan oynayabilirsiniz. İlerlemeniz, ayarlarınız ve gizlilik seçimleriniz cihazınızda saklanır.
             Bir kez çevrim içi olduktan sonra oyun, arkadaşlarınız durumunuzu görebilsin, hediyeler size ulaşabilsin
-            ve League’deki kaydınız güncel kalsın diye her açılışta oyuncu hesabınıza arka planda bağlanır. Tek
+            ve Lig bölümündeki kaydınız güncel kalsın diye her açılışta oyuncu hesabınıza arka planda bağlanır. Tek
             oyunculu ilerlemeniz ise yalnızca onu bir hesaba kaydettiyseniz çevrim içi olarak yedeklenir (bkz.{" "}
             <a href="#account">ilerlemenizi bir hesaba kaydetmek</a>). Oyun verileri, isteğe bağlı reklam videosu ve
             çökme raporları tek oyunculu yarışlarda da, her biri kendi seçimine bağlı olarak, sonraki bölümlerde
@@ -892,9 +826,9 @@ const COPY: Record<PolicyLang, LegalCopy> = {
         body: (
           <>
             <p>
-              Çevrim içi oyun, <strong lang="en">Online Race</strong> veya <strong lang="en">Friends</strong> düğmesine
-              ilk bastığınızda, bir davet açtığınızda, <strong lang="en">League</strong>’i açtığınızda ya da{" "}
-              <strong lang="en">Show me in rankings</strong> seçeneğini açtığınızda başlar. Oyun önce <strong lang="en">Play online</strong>{" "}
+              Çevrim içi oyun, <strong>Çevrimiçi yarış</strong> veya <strong>Arkadaşlar</strong> düğmesine
+              ilk bastığınızda, bir davet açtığınızda, <strong>Lig</strong> bölümünü açtığınızda ya da{" "}
+              <strong>Sıralamalarda beni göster</strong> seçeneğini açtığınızda başlar. Oyun önce <strong>Çevrimiçi oyna</strong>{" "}
               diye sorar: çevrim içi olmak anonim bir hesap oluşturur ve diğer oyuncular adınızı, karakterinizi ve
               aracınızı görebilir. Devam ettiğinizde Unity Authentication sizin için bir oyuncu kimliğiyle tanınan
               anonim bir oyuncu hesabı oluşturur. E-posta adresi veya şifre vermezsiniz. Bundan sonra oyun, siz hesabı
@@ -909,7 +843,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
                   denetler; saldırgan olan veya oyunun ekibinden biri gibi görünmeye çalışan adları reddeder. Unity
                   adınıza birkaç rakam ekler; rakamlarıyla birlikte bu ad <strong>arkadaş kodunuzdur</strong>. Adınızı
                   değiştirdiğinizde rakamlar da değişir. Seçtiğiniz ilk ad ücretsizdir. Sonra adınızı değiştirmek 50
-                  mücevhere mal olur ve ücretli bir değişiklikten sonra bir sonrakini yapmak için yedi gün beklersiniz.
+                  elmasa mal olur ve ücretli bir değişiklikten sonra bir sonrakini yapmak için yedi gün beklersiniz.
                 </p>
                 <p>
                   Ad hizmeti, hesabınızla birlikte en son onayladığı adı, henüz bir ad seçip seçmediğinizi, adınızı bir
@@ -923,7 +857,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
               </li>
               <li>
                 <strong>Odalardaki yarışlarınızın sonuçları:</strong> varış sırası ve süreler, yarışçıların oyuncu
-                kimlikleri karıştırılmış (özetlenmiş, <span lang="en">hash</span>) biçimde. Profilinizle birlikte, aynı
+                kimlikleri karıştırılmış (özetlenmiş) biçimde. Profilinizle birlikte, aynı
                 herkese açık alanda tutulur.
               </li>
               <li>
@@ -937,8 +871,8 @@ const COPY: Record<PolicyLang, LegalCopy> = {
                 iletilir.
               </li>
               <li>
-                <strong><span lang="en">League</span> sıralamaları.</strong> Kendi adınızı seçtiğinizde{" "}
-                <span lang="en">League</span> sıralamalarına eklenirsiniz. Her oyuncu dünyadaki ilk 100 kaydı görebilir:
+                <strong><span>Lig</span> sıralamaları.</strong> Kendi adınızı seçtiğinizde{" "}
+                <span>Lig</span> sıralamalarına eklenirsiniz. Her oyuncu dünyadaki ilk 100 kaydı görebilir:
                 her kaydın adını, karakterini, lig puanını, dünya ve ülke sıralamasını ve ülkesinin bayrağını. Ülke,
                 sıralamaya girdiğinizde bir kez cihazınızın bölge ayarından okunur; konumunuzdan, SIM kartınızdan veya
                 IP adresinizden okunmaz. Puanların gerçek olduğunu denetlemek için kaç yarış oynadığınızı da tutarız;
@@ -970,25 +904,24 @@ const COPY: Record<PolicyLang, LegalCopy> = {
       },
       {
         id: "other-players",
-        title: "Online Race ve diğer oyuncular",
+        title: "Çevrimiçi yarış ve diğer oyuncular",
         body: (
           <>
             <p>
-              <strong lang="en">Online Race</strong> sizi aynı anda arama yapan, tanımıyor olabileceğiniz oyuncularla
+              <strong>Çevrimiçi yarış</strong> sizi aynı anda arama yapan, tanımıyor olabileceğiniz oyuncularla
               aynı yarışa koyar. Bu oyuncular adınızı, karakterinizi, aracınızı ve kostümünüzü görür ve size arkadaşlık
               isteği gönderebilir. Arkadaş odalarında odanın koduna veya bir davete sahip kişilerle yarışırsınız; oda
-              sahibi Online Race oyuncularını da odaya alabilir.
+              sahibi Çevrimiçi yarış oyuncularını da odaya alabilir.
             </p>
             <p>
               Bir yarışta veya odada, arkadaş listenizde ya da birlikte yarıştığınız oyuncular listesinde bir oyuncuya
-              dokunarak onu <strong lang="en">Block</strong> (engelle), <strong lang="en">Mute</strong> (sessize al)
-              veya <strong lang="en">Report</strong> (bildir) seçenekleriyle yönetebilirsiniz. Oda sahibi bir oyuncuyu o
-              odadan da çıkarabilir. <strong lang="en">Report</strong> sizden bir neden ister, oyuncuyu hemen engeller ve
+              dokunarak onu <strong>Engelle</strong>, <strong>Sessize al</strong>
+              veya <strong>Bildir</strong> seçenekleriyle yönetebilirsiniz. Oda sahibi bir oyuncuyu o
+              odadan da çıkarabilir. <strong>Bildir</strong> sizden bir neden ister, oyuncuyu hemen engeller ve
               sessize alır, ardından kendi e-posta uygulamanızda bize gönderilecek bir e-posta açar; içinde bildirilen
               oyuncunun adı ve arkadaş kodu, iki oyuncunun kimliği, neden ve uygulama sürümü bulunur. Nedenler{" "}
-              <strong lang="en">Offensive name</strong> (saldırgan ad), <strong lang="en">Harassment</strong> (taciz),{" "}
-              <strong lang="en">Cheating</strong> (hile) ve <strong lang="en">Other conduct</strong> (diğer
-              davranışlar) seçenekleridir. Siz bu e-postayı gönderene kadar hiçbir şey gönderilmez; gönderdiğinizde
+              <strong>Uygunsuz ad</strong>, <strong>Taciz</strong>,{" "}
+              <strong>Hile</strong> ve <strong>Başka davranış</strong> seçenekleridir. Siz bu e-postayı gönderene kadar hiçbir şey gönderilmez; gönderdiğinizde
               e-posta adresinizi de alırız ve onu yalnızca bildirimi ele almak için kullanırız.
             </p>
             <p>
@@ -998,8 +931,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
             </p>
             <p>
               Serbest metinli sohbet yoktur. Bir oyuncunun yazıp başkalarının gördüğü tek
-              şey, kaydedilmeden önce denetlenen adıdır. Mesajlar hazır ifadelerden ve <span lang="en">emote</span>’lardan
-              (animasyonlu tepkiler) oluşur.
+              şey, kaydedilmeden önce denetlenen adıdır. Mesajlar hazır ifadelerden ve animasyonlu tepkilerden oluşur.
             </p>
           </>
         ),
@@ -1038,8 +970,8 @@ const COPY: Record<PolicyLang, LegalCopy> = {
               </p>
             )}
             <p>
-              Bundan sonra ilerlemeniz Unity Cloud Save’e yedeklenir: madalyalar, süreler, jetonlar ve mücevherler, sahip
-              olduğunuz öğeler, kıyafetiniz, görevler ve Coin Doubler. Hesap başına bir yedek vardır ve onu yalnızca kendi
+              Bundan sonra ilerlemeniz Unity Cloud Save’e yedeklenir: madalyalar, süreler, altınlar ve elmaslar, sahip
+              olduğunuz öğeler, kıyafetiniz, görevler ve İki Kat Altın. Hesap başına bir yedek vardır ve onu yalnızca kendi
               hesabınız okuyabilir. Cihazınızdaki ilerleme ile yedek farklıysa oyun hangisini tutacağınızı sorar.
             </p>
           </>
@@ -1072,12 +1004,12 @@ const COPY: Record<PolicyLang, LegalCopy> = {
               </li>
               <li>yoldaki ilerlemeniz ve ilerleme aşamaları;</li>
               <li>
-                günlük görevler: hangi görevin ödülünü aldığınız ve kazandığınız jetonlar, görev hatırlatıcısına izin
+                günlük görevler: hangi görevin ödülünü aldığınız ve kazandığınız altınlar, görev hatırlatıcısına izin
                 verip vermediğiniz ve oyunu bu hatırlatıcıdan açıp açmadığınız;
               </li>
               <li>değiştirdiğiniz ayarlar ve açtığınız sayfalar, mağazanın hangi sekmesi dahil;</li>
               <li>
-                kazandığınız ve harcadığınız jetonlar ve mücevherler, almaya gücünüzün yetmediği şeyler ve bir satın
+                kazandığınız ve harcadığınız altınlar ve elmaslar, almaya gücünüzün yetmediği şeyler ve bir satın
                 almanın adımları (açıldı, tamamlandı, iptal edildi veya başarısız oldu); ödeme bilgileriniz asla;
               </li>
               <li>denediğiniz, satın aldığınız ve giydiğiniz kostüm parçaları;</li>
@@ -1105,7 +1037,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
             </p>
             <p>
               Google Analytics bu olaylarla birlikte, oyun için cihazınızda oluşturulan rastgele bir kimlik olan uygulama
-              örneği kimliğini (<span lang="en">app-instance ID</span>); iPhone ve iPad’de ayrıca satıcı tanımlayıcısını
+              örneği kimliğini; iPhone ve iPad’de ayrıca satıcı tanımlayıcısını
               (IDFV); Android’de ise kampanyalarımızın ölçülmesine izin verildiği sürece cihazın reklam kimliğini de
               kullanır. İlk açılış, oturumlar, ekranlar, görüntülenen reklamlar ve uygulama güncellemeleri gibi bazı olayları kendisi kaydeder;
               uygulama sürümü, cihaz modeli, işletim sistemi ve dili ile yaklaşık konumunuz (ülke, bölge, şehir) gibi
@@ -1127,7 +1059,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
               başka ülkelerde işlenebilir. Aktarım yapılan ülkeler, aktarım düzenlemeleri ve uygulanan
               güvencelerin örnekleri için {mail} adresine yazabilirsiniz.
             </p>
-            {brazilNotice}
+            {brazilNotice.tr}
           </>
         ),
       },
@@ -1137,14 +1069,14 @@ const COPY: Record<PolicyLang, LegalCopy> = {
         body: (
           <>
             <p>
-              Oyunda tek tür reklam vardır: izlemeyi sizin seçtiğiniz bir video. Jeton kazandıran bir yarıştan sonra,
-              çevrim içi ve oda yarışları da dahil, sonuç ekranı kısa bir video izlerseniz o yarışın jetonlarını ikiye
-              katlamayı önerir. Sonuna kadar izlerseniz jetonlar ikiye katlanır; erken kapatırsanız hiçbir şey değişmez.
+              Oyunda tek tür reklam vardır: izlemeyi sizin seçtiğiniz bir video. Altın kazandıran bir yarıştan sonra,
+              çevrim içi ve oda yarışları da dahil, sonuç ekranı kısa bir video izlerseniz o yarışın altınlarını ikiye
+              katlamayı önerir. Sonuna kadar izlerseniz altınlar ikiye katlanır; erken kapatırsanız hiçbir şey değişmez.
               Banner reklam yoktur ve hiçbir reklam kendiliğinden başlamaz. Reklamlar{" "}
               <strong>Google AdMob</strong>’dan gelir.
             </p>
             <p>
-              1.0.4 sürümünden itibaren Garaj veya Gardırop’ta jetonunuz yetmediğinde günde iki kez video izleyip her seferinde 80 jeton
+              1.0.4 sürümünden itibaren Garaj veya Gardırop’ta altınınız yetmediğinde günde iki kez video izleyip her seferinde 80 altın
               kazanabilirsiniz. Yarış sonu teklifi günde en fazla 20 kez görünür. Bunun yerine yarışmaya devam edebilirsiniz.
             </p>
             <p>
@@ -1158,7 +1090,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
             </p>
             <p>
               <strong>Apple’ın izleme sorusu.</strong> iPhone ve iPad’de reklam tanımlayıcısı (IDFA) yalnızca Apple’ın
-              kendi sorusunda <span lang="en">Allow</span> (İzin Ver) seçeneğine dokunursanız kullanılır. Oyun bundan
+              kendi sorusunda <strong>İzin Ver</strong> seçeneğine dokunursanız kullanılır. Oyun bundan
               önce kendine ait bir ekran göstermez. Soru, oyunu ilk açtığınızda çıkar. Google’ın izin formunun gerektiği
               yerlerde bu formdan sonra ve yalnızca orada kişiselleştirilmiş reklamlara izin verirseniz çıkar. Oyunun
               izleme yapmadığı Brezilya’da çıkmaz. Video ve ödülü, cevabınız ne olursa olsun aynıdır.
@@ -1184,7 +1116,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
               buna izin veriyorsa çalışır. Oyunun size kendisinin sorduğu yerlerde yalnızca reklamlara ve ölçüme izin
               verirseniz çalışır. 1.0.4 sürümünde Brezilya için Meta ölçümü kapalıdır. Ölçümün varsayılan olarak
               açık olduğu diğer bölgelerde Sınırlı Veri Kullanımı talep ederiz. Meta bu ayarı desteklediği yerlerde uygular. iPhone ve iPad’de Apple’ın sorusunda{" "}
-              <span lang="en">Ask App Not to Track</span> (Uygulamadan İzlememesini İste) derseniz ya da izlemeyi
+              <strong>Uygulamadan İzlememesini İste</strong> derseniz ya da izlemeyi
               sonradan kapatırsanız Meta, kampanyalarımızı toplu olarak ölçmek için kurulum ve uygulama oturumu
               kayıtlarını yine alır; bu kayıtlar Sınırlı Veri Kullanımı ile ve reklam tanımlayıcısı olmadan gönderilir.
             </p>
@@ -1273,16 +1205,16 @@ const COPY: Record<PolicyLang, LegalCopy> = {
         title: "Satın almalar",
         body: (
           <p>
-            Mağaza üç mücevher (<span lang="en">gem</span>) paketi ve bir <span lang="en">Coin Doubler</span> satar.
-            Mücevherlerle kostüm parçaları, jeton paketleri ve 1.0.4 sürümünden itibaren bazı araçlar alınır. Satın aldığınız hiçbir şey rastgele değildir. Ödeme, kartınızı ve
+            Mağaza üç elmas paketi ve <span>İki Kat Altın</span> ürününü satar.
+            Elmaslarla kostüm parçaları, altın paketleri ve 1.0.4 sürümünden itibaren bazı araçlar alınır. Satın aldığınız hiçbir şey rastgele değildir. Ödeme, kartınızı ve
             makbuzu yöneten Apple’a veya Google’a yapılır; kart bilgileri bize hiç ulaşmaz. Oyun, mağazadan satın
             almanın sonucunu alır ve aynı satın almanın iki kez yüklenmemesi için teslim edilen her satın almanın tek
             yönlü (geri çözülemeyen) bir kimliğini tutar. Bakiyeleriniz ve satın aldıklarınız cihazınızdaki kayıtta ve,
             ilerlemenizi bir hesaba kaydettiyseniz, geri yüklenebilmeleri için o hesabın bulut yedeğinde tutulur. Oyun
             verilerine izin verdiğiniz yerlerde satın alma (hangi ürün, fiyatı ve para birimi) Google Analytics for
             Firebase’e de kaydedilir ve oyun verileriyle aynı kurallar altında kendi kampanyalarımızı ölçmek için
-            kullanılabilir. <strong lang="en">Restore purchases</strong> (satın almaları geri yükle){" "}
-            <strong>Ayarlar › Hizmetler</strong> yolunda ve mağazada (<span lang="en">Shop</span>) bulunur.
+            kullanılabilir. <strong>Alımları geri yükle</strong>{" "}
+            <strong>Ayarlar › Hizmetler</strong> yolunda ve mağazada bulunur.
           </p>
         ),
       },
@@ -1294,7 +1226,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
             <ul>
               <li>
                 <strong>Unity Technologies</strong> çevrim içi özellikleri (oyuncu hesabı, arkadaşlar, odalar, Cloud
-                Save, ad denetimi, League sıralamaları, hediye hizmeti,{SIGN_IN.username ? " kullanıcı adı ve şifre denetimi," : ""} kaydedilen hesaplar için
+                Save, ad denetimi, Lig sıralamaları, hediye hizmeti,{SIGN_IN.username ? " kullanıcı adı ve şifre denetimi," : ""} kaydedilen hesaplar için
                 ilerlemenin bulut yedeği) ve Unity Diagnostics’i çalıştırır. Bu
                 hizmetler için Unity verileri bizim adımıza, veri işleyen olarak işler. Bkz.{" "}
                 <a href={LINKS.unity}>Unity’nin oyunculara yönelik gizlilik politikası</a>.
@@ -1343,7 +1275,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
                 yedeği dahil çevrim içi veriler, oyuncu hesabınız var olduğu sürece saklanır.
               </li>
               <li>
-                <span lang="en">League</span>’deki kaydınız, <strong>Ayarlar › Hizmetler › Sıralamalarda beni göster</strong> seçeneğini
+                <span>Lig</span> bölümündeki kaydınız, <strong>Ayarlar › Hizmetler › Sıralamalarda beni göster</strong> seçeneğini
                 kapatana veya hesabınızı silene kadar saklanır.
               </li>
               <li>
@@ -1361,7 +1293,7 @@ const COPY: Record<PolicyLang, LegalCopy> = {
             <p>
               Hesabınızı silmek için oyunda <strong>Ayarlar › Hizmetler › Hesabı sil</strong> yolunu açın ya da bize e-posta
               gönderin. Bu; oyuncu hesabınızı, adınızla birlikte herkese açık profilinizi, ad hizmetinin sizin için
-              tuttuğu kaydı, profilinizle tutulan yarış sonuçlarını, <span lang="en">League</span>’deki kaydınızı,
+              tuttuğu kaydı, profilinizle tutulan yarış sonuçlarını, <span>Lig</span> bölümündeki kaydınızı,
               istekleri ve engellemeleriyle birlikte arkadaş
               listenizi, ilerlemenizin bulut yedeğini ve hesabınızı kaydettiğiniz yolları (
               {savingWays("all", "tr", USERNAME_YOURS).join(", ")}) kaldırır. Hesabınız Apple ile Giriş Yap ile
@@ -1449,10 +1381,10 @@ const COPY: Record<PolicyLang, LegalCopy> = {
                 <time dateTime={POLICY_EFFECTIVE}>20 Aralık 2026</time> — Sledlings genel kitleye yöneliktir ve App
                 Store’da 9+ olarak derecelendirilmiştir. Apple bir oyuncunun 18 yaşından küçük olduğunu bildirdiğinde
                 oyunun ne yaptığını, 1.0.4 sürümünde Apple’ın izleme sorusunun ne zaman çıktığını ve{" "}
-                <span lang="en">Ask App Not to Track</span> cevabından sonra Meta’nın ne aldığını açıkladık.
+                <strong>Uygulamadan İzlememesini İste</strong> cevabından sonra Meta’nın ne aldığını açıkladık.
               </li>
               <li>
-                <time dateTime="2026-12-17">17 Aralık 2026</time> — 1.0.4 sürümündeki League sıralamalarını,
+                <time dateTime="2026-12-17">17 Aralık 2026</time> — 1.0.4 sürümündeki Lig sıralamalarını,
                 hediyeleri, arkadaşlarınızın gördüklerini, günlük görevleri ve görev hatırlatıcısını açıkladık.
               </li>
               <li>

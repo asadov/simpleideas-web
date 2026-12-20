@@ -1,3 +1,4 @@
+import { address, navigation, type PolicyLang } from "@/lib/sledlings-languages";
 import Link from "next/link";
 import { NavScroll } from "./NavScroll";
 import styles from "./StudioNav.module.css";
@@ -27,31 +28,36 @@ export function PixelMark({ size = 18 }: { size?: number }) {
 export function StudioNav({
   variant = "space",
   current,
+  lang = "en",
 }: {
   /** space: Almost in Orbit and studio pages; museum: Pixel Art Collect; themed: follows the host page's palette. */
   variant?: "space" | "museum" | "themed";
   /** Pathname of the current page, used for aria-current. */
   current: string;
+  lang?: PolicyLang;
 }) {
+  const labels = navigation[lang];
+  const game = current === "/sledlings";
   return (
-    // lang="en": the labels are English, and on Turkish pages uppercase would otherwise turn "i" into "İ".
-    <header className={`${styles.header} ${styles[variant]}`} lang="en">
+    <header className={`${styles.header} ${styles[variant]}`} lang={lang}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.brand} aria-label="Simple Ideas — home">
+        <Link href="/" className={styles.brand} lang="en" aria-label={`Simple Ideas — ${labels.home}`}>
           <span className={styles.mark}>
             <PixelMark />
           </span>
           <span>Simple Ideas</span>
         </Link>
-        <NavScroll label="Studio" className={styles.nav}>
+        <NavScroll label={labels.studio} className={styles.nav}>
           {LINKS.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              href={game && link.href === "/support" ? address("/sledlings#support", lang)
+                : link.href === "/sledlings" ? address(link.href, lang) : link.href}
+              lang={link.href === "/press" || link.href === "/support" ? lang : "en"}
               className={styles.link}
               aria-current={link.href === current ? "page" : undefined}
             >
-              {link.label}
+              {link.href === "/press" ? labels.press : link.href === "/support" ? labels.support : link.label}
             </Link>
           ))}
         </NavScroll>

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { DocumentLang } from "@/components/DocumentLang";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StudioNav } from "@/components/StudioNav";
-import type { PolicyLang } from "./LegalDoc";
+import { LANGUAGES, type PolicyLang } from "@/lib/sledlings-languages";
 import styles from "./sledlings.module.css";
 
 /** The studio frame and navigation shared by all Sledlings pages. */
@@ -11,11 +11,11 @@ export function SledlingsShell({ children, hero, lang = "en" }: {
   hero?: ReactNode;
   lang?: PolicyLang;
 }) {
-  const locale = lang === "pt" ? "pt-BR" : lang === "es" ? "es-MX" : lang === "de" ? "de-DE" : lang;
+  const locale = LANGUAGES[lang][1];
   return (
     <div className={styles.page} lang={locale}>
       <DocumentLang lang={locale} />
-      <StudioNav variant="themed" current="/sledlings" />
+      <StudioNav variant="themed" current="/sledlings" lang={lang} />
 
       <main className={`${styles.wrap} ${styles.main} spine-heads${hero ? ` ${styles.landing}` : ""}`}>
         <div className="spine" aria-hidden="true" />
@@ -25,9 +25,9 @@ export function SledlingsShell({ children, hero, lang = "en" }: {
 
       <SiteFooter
         variant="themed"
-        privacyHref={lang === "tr" || lang === "en" ? "/sledlings/privacy" : `/sledlings/privacy?lang=${lang}`}
+        privacyHref="/sledlings/privacy"
         termsHref="/sledlings/terms"
-        lang={lang === "tr" ? "tr" : "en"}
+        lang={lang} sledlings
       />
     </div>
   );

@@ -4,7 +4,7 @@ export const COOKIE_NOTICE_VERSION = 1;
 export const COOKIE_NOTICE_MAX_AGE_DAYS = 180;
 export const COOKIE_NOTICE_MAX_AGE_MS = COOKIE_NOTICE_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
 
-export type CookieLanguage = "en" | "tr";
+export type { PolicyLang as CookieLanguage } from "./sledlings-languages";
 
 export interface CookieNoticeRecord {
   version: typeof COOKIE_NOTICE_VERSION;

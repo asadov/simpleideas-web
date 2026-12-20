@@ -36,7 +36,7 @@ export function portuguesePolicy(brazilNotice: ReactNode, effectiveDate: string)
         <span key="deletion">
           Mude suas preferências em <strong>Ajustes › Serviços › Gerenciar opções de privacidade</strong>. Use
           <strong>Ajustes › Serviços › Excluir conta</strong> ou envie um e-mail para <a
-          href="/sledlings/delete-account">excluir sua conta</a>.
+          href="/sledlings/delete-account?lang=pt">excluir sua conta</a>.
         </span>
       ),
     ],
@@ -162,7 +162,7 @@ export function portuguesePolicy(brazilNotice: ReactNode, effectiveDate: string)
               endereço, usado apenas para tratar a denúncia.
             </p>
             <p>
-              Se o nome violar as <a href="/sledlings/terms#online">regras para nomes</a>, vamos substituí-lo por um nome
+              Se o nome violar as <a href="/sledlings/terms?lang=pt#online">regras para nomes</a>, vamos substituí-lo por um nome
               aleatório da lista e avisar o jogador na próxima abertura. Procuramos agir em até um dia.
             </p>
             <p>
@@ -515,7 +515,7 @@ export function portuguesePolicy(brazilNotice: ReactNode, effectiveDate: string)
               Center, Google Play Games, usuário e senha). Se usou Iniciar sessão com a Apple, o jogo também pede à Apple
               que revogue o acesso à conta Apple. Se não conseguir, mostra como removê-lo nos Ajustes do iOS. O progresso
               local permanece até desinstalar o jogo. Excluir a conta não gera reembolso. Veja o passo a passo na <a
-              href="/sledlings/delete-account">página de exclusão da conta</a>.
+              href="/sledlings/delete-account?lang=pt">página de exclusão da conta</a>.
             </p>
             <p>
               Excluir a conta também desativa os dados de jogo no aparelho e redefine seu identificador. Eles continuam

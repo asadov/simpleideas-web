@@ -35,7 +35,7 @@ export function spanishPolicy(brazilNotice: ReactNode, effectiveDate: string): L
       (
         <span key="deletion">
           Cambia tus preferencias en <strong>Ajustes › Servicios › Opciones de privacidad</strong>. Usa <strong>Ajustes
-          › Servicios › Eliminar cuenta</strong> o escribe por correo para <a href="/sledlings/delete-account">eliminar
+          › Servicios › Eliminar cuenta</strong> o escribe por correo para <a href="/sledlings/delete-account?lang=es">eliminar
           tu cuenta</a>.
         </span>
       ),
@@ -162,7 +162,7 @@ export function spanishPolicy(brazilNotice: ReactNode, effectiveDate: string): L
               reporte.
             </p>
             <p>
-              Si el nombre infringe las <a href="/sledlings/terms#online">reglas de nombres</a>, lo cambiamos por uno
+              Si el nombre infringe las <a href="/sledlings/terms?lang=es#online">reglas de nombres</a>, lo cambiamos por uno
               aleatorio de la lista y avisamos al jugador al abrir el juego de nuevo. Procuramos atender los reportes en un
               día.
             </p>
@@ -517,7 +517,7 @@ export function spanishPolicy(brazilNotice: ReactNode, effectiveDate: string): L
               Game Center, Google Play Juegos, usuario y contraseña). Si usaste Apple, el juego le pide revocar el acceso a
               tu cuenta de Apple. Si falla, te indica cómo quitarlo en Ajustes de iOS. El progreso local permanece hasta
               desinstalar el juego. Eliminar la cuenta no reembolsa compras. Consulta los pasos en la <a
-              href="/sledlings/delete-account">página de eliminación de cuenta</a>.
+              href="/sledlings/delete-account?lang=es">página de eliminación de cuenta</a>.
             </p>
             <p>
               Al eliminar la cuenta también se desactivan los datos de juego en el dispositivo y se restablece su

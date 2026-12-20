@@ -56,6 +56,7 @@
 .main {
   position: relative;
   flex: 1;
+  overflow-wrap: anywhere;
   padding: 88px var(--frame-gutter) 72px var(--frame-indent);
 }
 .main > :not(:global(.spine), .landingHero, .gameIntro) {
@@ -230,7 +231,7 @@
 /* ── the Adventure road: its four emblems, sunrise to nightfall ── */
 .main .road {
   display: grid;
-  grid-template-columns: repeat(4, 88px);
+  grid-template-columns: repeat(4, minmax(88px, 132px));
   gap: 16px 24px;
   margin: 20px 0 0;
   padding: 0;
@@ -246,6 +247,7 @@
   display: block;
   width: 100%;
   height: auto;
+  max-width: 88px;
   margin: 0 auto 6px;
 }
 /* phones: the four emblems stay on one row */
@@ -255,11 +257,21 @@
     gap: 12px;
   }
   .main .road li {
+    hyphens: auto;
     font-size: 0.8rem;
   }
 }
 
+@media (max-width: 520px) {
+  .main .road:lang(de), .main .road:lang(pt), .main .road:lang(es), .main .road:lang(tr) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ── legal pages ───────────────────────────────────────── */
+.landingHero ~ .languages {
+  margin-top: 20px;
+}
 .languages {
   display: flex;
   flex-wrap: wrap;

@@ -1,10 +1,11 @@
+import type { PolicyLang } from "@/lib/sledlings-languages";
 import { headers } from "next/headers";
 import { SLEDLINGS_STORE } from "@/lib/site";
 
 export const SLEDLINGS_URL = "https://www.simpleideas.net/sledlings";
 export const PLAY_TEST_URL = "https://play.google.com/apps/testing/com.sledlings.kartrush";
 
-export type LandingLanguage = "tr" | "en";
+export type LandingLanguage = PolicyLang;
 export type LandingSurface = "friend" | "game";
 export type Platform = "ios" | "android" | "desktop";
 

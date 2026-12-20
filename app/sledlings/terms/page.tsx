@@ -1,9 +1,10 @@
+import { translations } from "./translations";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/site";
-import type { LegalLang } from "@/lib/legal";
+import { LINKS, TERMS_EFFECTIVE } from "./references";
 import { SIGN_IN } from "@/lib/sledlings-signin";
-import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams } from "../LegalDoc";
+import { LegalDoc, legalDocMetadata, readPolicyLang, type PolicyLang, type LegalCopy, type SearchParams } from "../LegalDoc";
 
 /*
  * Sledlings: Kart Rush terms of service. This address goes into Google Play and App Store Connect: never move it
@@ -28,21 +29,10 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
  */
 
 const PAGE_PATH = "/sledlings/terms";
-/* Publish on the day 1.0.2 is submitted: set this, the shown dates, "Who we are" and the "Changes" entry to that day. */
-const TERMS_EFFECTIVE = "2026-12-20";
-
-const LINKS = {
-  appleEula: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-  appleMediaTerms: "https://www.apple.com/legal/internet-services/itunes/",
-  appleMediaTermsTr: "https://www.apple.com/legal/internet-services/itunes/tr/terms.html",
-  playTerms: "https://play.google.com/about/play-terms/",
-  appleRefund: "https://support.apple.com/118223",
-  playRefund: "https://support.google.com/googleplay/answer/2479637",
-};
-
 const mail = <a href={`mailto:${CONTACT_EMAIL}?subject=Sledlings%20terms`}>{CONTACT_EMAIL}</a>;
 
-const COPY: Record<LegalLang, LegalCopy> = {
+const COPY: Record<PolicyLang, LegalCopy> = {
+  ...translations,
   en: {
     metaTitle: "Terms of Service · Sledlings: Kart Rush",
     metaDescription:
@@ -91,10 +81,6 @@ const COPY: Record<LegalLang, LegalCopy> = {
         title: "Your licence to play",
         body: (
           <>
-            <p>
-              <span lang="pt-BR">Consulte a classificação indicativa na loja brasileira. O jogo é destinado
-              ao público em geral. Menores de 13 anos precisam da permissão dos pais ou responsáveis para jogar.</span>
-            </p>
             <p>
               The game is for a general audience and is rated 9+ on the App Store. Players under 13 need the permission of a parent or guardian to play. Check your store listing for the age rating in Brazil. We give you a personal, non-commercial and
               non-transferable licence to install and play it on devices you own or control. The game, including its
@@ -379,7 +365,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
   tr: {
     metaTitle: "Kullanım Şartları · Sledlings: Kart Rush",
     metaDescription:
-      "Sledlings: Kart Rush’ı iOS ve Android’de oynamanın şartları: kullanım lisansı, Online Race ve arkadaş odalarıyla çevrim içi oyun, adlar, adil oyun, jetonlar, mücevherler ve satın almalar, reklamlar ve haklarınız.",
+      "Sledlings: Kart Rush’ı iOS ve Android’de oynamanın şartları: kullanım lisansı, Çevrimiçi yarış ve arkadaş odalarıyla çevrim içi oyun, adlar, adil oyun, altınlar, elmaslar ve satın almalar, reklamlar ve haklarınız.",
     title: "Kullanım Şartları",
     meta: (
       <>
@@ -396,9 +382,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
     summaryLabel: "Kısaca",
     summary: [
       "Oyun genel kitleye yöneliktir ve App Store’da 9+ olarak derecelendirilmiştir. 13 yaşından küçük oyuncular ancak anne babalarının veya velilerinin izniyle oynayabilir. Oyun kişisel ve ticari olmayan kullanım içindir; App Store veya Google Play şartları da geçerlidir.",
-      "Ücretsiz oynanır. Yarışlardan, görevlerden ve isteğe bağlı videolardan jeton kazanabilirsiniz. Jetonların ve mücevherlerin oyun dışında değeri yoktur.",
-      "Çevrim içi oyun isteğe bağlıdır. Online Race’te tanımadığınız oyuncularla karşılaşırsınız: herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Adil yarışın: hile, sizin yerinize oynayan programlar veya oyunun değiştirilmiş sürümleri yok.",
-      "Mağaza mücevher (gem) paketleri ve bir Coin Doubler satar. Ödeme ve iadeler Apple veya Google üzerinden yürür.",
+      "Ücretsiz oynanır. Yarışlardan, görevlerden ve isteğe bağlı videolardan altın kazanabilirsiniz. Altınların ve elmasların oyun dışında değeri yoktur.",
+      "Çevrim içi oyun isteğe bağlıdır. Çevrimiçi yarışta tanımadığınız oyuncularla karşılaşırsınız: herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Adil yarışın: hile, sizin yerinize oynayan programlar veya oyunun değiştirilmiş sürümleri yok.",
+      "Mağaza elmas paketleri ve İki Kat Altın ürününü sunar. Ödeme ve iadeler Apple veya Google üzerinden yürür.",
       "Buradaki hiçbir şey yasanın size tanıdığı tüketici haklarını ortadan kaldırmaz.",
       <>Sorularınız için: {mail}</>,
     ],
@@ -425,10 +411,6 @@ const COPY: Record<LegalLang, LegalCopy> = {
         title: "Oynama lisansınız",
         body: (
           <>
-            <p>
-              <span lang="pt-BR">Consulte a classificação indicativa na loja brasileira. O jogo é destinado
-              ao público em geral. Menores de 13 anos precisam da permissão dos pais ou responsáveis para jogar.</span>
-            </p>
             <p>
               Oyun genel kitleye yöneliktir ve App Store’da 9+ olarak derecelendirilmiştir. 13 yaşından küçük oyuncular ancak anne babalarının veya velilerinin izniyle oynayabilir. Brezilya’daki yaş sınıflandırması için mağaza sayfasına bakın. Size, sahip olduğunuz veya kontrol ettiğiniz cihazlarda oyunu
               kurup oynamanız için kişisel, ticari olmayan ve devredilemez bir lisans veriyoruz. Kodu, karakterleri,
@@ -490,26 +472,26 @@ const COPY: Record<LegalLang, LegalCopy> = {
       },
       {
         id: "online",
-        title: "Çevrim içi oyun, Online Race ve arkadaş odaları",
+        title: "Çevrim içi oyun, Çevrimiçi yarış ve arkadaş odaları",
         body: (
           <>
             <p>
-              Çevrim içi oyun isteğe bağlıdır. Oyunda <span lang="en">Online Race</span> veya{" "}
-              <span lang="en">Friends</span> düğmesine ilk bastığınızda, oyun onayınızı istedikten sonra başlar. Size
+              Çevrim içi oyun isteğe bağlıdır. Oyunda <span>Çevrimiçi yarış</span> veya{" "}
+              <span>Arkadaşlar</span> düğmesine ilk bastığınızda onay vermenizle başlar. Size
               anonim bir oyuncu hesabı ve bir ad verir: listeden iki kelime ya da kendiniz yazdığınız bir ad. Ayrıca bir
               arkadaş kodu ve bir arkadaş listesi verir.
             </p>
             <p>
-              <strong lang="en">Online Race</strong> sizi aynı anda arama yapan, tanımıyor olabileceğiniz oyuncularla
+              <strong>Çevrimiçi yarış</strong> sizi aynı anda arama yapan, tanımıyor olabileceğiniz oyuncularla
               hızlı bir yarışa koyar. Bu oyuncular adınızı, karakterinizi, aracınızı ve kostümünüzü görür ve size
               arkadaşlık isteği gönderebilir.
             </p>
             <p>
-              <strong>Arkadaş odaları.</strong> <span lang="en">Friends</span> bölümünden bir oda açabilir ya da koduyla
+              <strong>Arkadaş odaları.</strong> <span>Arkadaşlar</span> bölümünden bir oda açabilir ya da koduyla
               veya bir davetle bir odaya katılabilirsiniz. Bir odanın kodunu bilen herkes odaya katılabilir; bu yüzden
-              kodları yalnızca birlikte yarışmak istediğiniz kişilerle paylaşın. <strong lang="en">Private room</strong>{" "}
+              kodları yalnızca birlikte yarışmak istediğiniz kişilerle paylaşın. <strong>Özel oda</strong>{" "}
               açıkken arkadaşlarınız odaya artık arkadaş listelerinden katılamaz, ama kod ve davetler yine çalışır.{" "}
-              <strong lang="en">Open to others</strong> açıkken Online Race oyuncuları da katılabilir. Oda sahibi, kodla
+              <strong>Herkese açık</strong> seçeneği etkinse Çevrimiçi yarış oyuncuları da katılabilir. Oda sahibi, kodla
               veya davetle gelen bir oyuncuyu odadan çıkarabilir.
             </p>
             <p>
@@ -522,12 +504,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
               nefret içeren veya cinsel olmamalı, başka bir kişiye saldırmamalı veya onu taklit etmemeli ve oyunun ya da
               stüdyonun ekibinden biri gibi görünmeye çalışmamalıdır. Adlar kaydedilmeden önce denetlenir. Her oyuncu
               bir adı oyuncu kartından bildirebilir. Bir adı reddedebilir ya da bu kurallara aykırı bir adı rastgele bir
-              adla değiştirebiliriz; değiştirmek zorunda kaldığımız bir ad için harcanan mücevherleri iade etmeyiz.
-              Seçtiğiniz ilk ad ücretsizdir; sonraki bir değişiklik 50 mücevhere mal olur ve ücretli bir değişiklikten
+              adla değiştirebiliriz; değiştirmek zorunda kaldığımız bir ad için harcanan elmasları iade etmeyiz.
+              Seçtiğiniz ilk ad ücretsizdir; sonraki bir değişiklik 50 elmasa mal olur ve ücretli bir değişiklikten
               sonra yedi gün beklersiniz.
             </p>
             <p>
-              Serbest metinli sohbet yoktur. Oyuncular hazır mesaj ve <span lang="en">emote</span> (animasyonlu tepki)
+              Serbest metinli sohbet yoktur. Oyuncular hazır mesaj ve animasyonlu tepki
               gönderebilir. Sizin yazıp başkalarının gördüğü tek şey adınızdır. Çevrim içi oyun internet bağlantısı
               gerektirir ve Unity’nin çevrim içi hizmetleri üzerinde çalışır; bu yüzden her zaman kullanılamayabilir.
             </p>
@@ -553,7 +535,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </ul>
             <p>
               Bunlardan birini yaparsanız lisansınız sona erer; sizi çevrim içi oyundan çıkarabilir, çevrim içi hesabınızı
-              askıya alabilir veya silebiliriz. Bu kurallara aykırı <span lang="en">League</span> puanlarını
+              askıya alabilir veya silebiliriz. Bu kurallara aykırı <span>Lig</span> puanlarını
               düzeltebilir ya da böyle bir kaydı sıralamadan kaldırabiliriz.
             </p>
           </>
@@ -565,22 +547,22 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <>
             <p>
-              Oyun ücretsiz oynanır. Jetonları yarışlarda kazanırsınız. Jeton kazandıran bir yarıştan sonra, o yarışın
-              jetonlarını ikiye katlamak için kısa bir reklam videosu izlemeyi seçebilirsiniz; oyun hiçbir reklamı
-              kendiliğinden başlatmaz. Mağaza mücevher (<span lang="en">gem</span>) paketleri ve her yarışın jetonlarını
-              ikiye katlayan bir <span lang="en">Coin Doubler</span> satar. Mücevherlerle kostüm parçaları ve jeton
-              paketleri alınır. 1.0.4 sürümünden itibaren bazı araçları da mücevherle alabilir, üç günlük görev ödülünü
-              topladığınızda mücevher kazanabilirsiniz. Garaj veya Gardırop’ta jetonunuz yetmediğinde günde iki kez
-              video izleyip her seferinde 80 jeton kazanabilirsiniz. Yarış sonu teklifi günde en fazla 20 kez görünür. Jetonlarla karakterler, araçlar ve bazı kostüm parçaları alınır. Jetonlar hiçbir zaman
+              Oynamak ücretsizdir. Yarışlarda altın kazanırsınız. Altın kazandıran bir yarıştan sonra, o yarışın
+              altınlarını ikiye katlamak için kısa bir reklam videosu izlemeyi seçebilirsiniz; oyun hiçbir reklamı
+              kendiliğinden başlatmaz. Mağaza elmas paketleri ve her yarışın altınlarını
+              ikiye katlayan <span>İki Kat Altın</span> ürününü satar. Elmaslarla kostüm parçaları ve altın
+              paketleri alınır. 1.0.4 sürümünden itibaren bazı araçları da elmasla alabilir, günlük üç görev ödülünü
+              topladığınızda elmas kazanabilirsiniz. Garaj veya Gardırop’ta altınınız yetmediğinde günde iki kez
+              video izleyip her seferinde 80 altın kazanabilirsiniz. Yarış sonu teklifi günde en fazla 20 kez görünür. Altınlarla karakterler, araçlar ve bazı kostüm parçaları alınır. Altınlar hiçbir zaman
               parayla satılmaz. Satın aldığınız hiçbir şey rastgele değildir.
             </p>
             <p>
-              Jetonlar, mücevherler ve onlarla alınanlar, oyunda kullanmanız için verilen bir lisanstır. Parasal
+              Altınlar, elmaslar ve onlarla alınanlar, oyunda kullanmanız için verilen bir lisanstır. Parasal
               değerleri yoktur; nakde çevrilemez, başka bir oyuncuya devredilemez veya satılamazlar. Ödeme, iade ve
               faturalandırmayı ödemeyi alan mağaza, yani Apple veya Google, kendi şartlarına göre yürütür. İade istemek
               için <a href={LINKS.appleRefund}>Apple’ın iade talebini</a> veya{" "}
               <a href={LINKS.playRefund}>Google Play’in iade sürecini</a> kullanın. Oyun ödeme bilgilerinizi hiçbir
-              zaman görmez. Satın aldığınız mücevherler cihazınızdaki kayıtta tutulur; ilerlemenizi bir hesaba
+              zaman görmez. Satın aldığınız elmaslar cihazınızdaki kayıtta tutulur; ilerlemenizi bir hesaba
               kaydetmek onları o hesabın yedeğinde de tutar.
             </p>
             <p>
@@ -596,9 +578,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             Tek oyunculu ilerlemeniz cihazınızda saklanır. İlerlemenizi{" "}
-            <span lang="en">Settings › Services › Keep your account</span> yolundan bir hesaba kaydedebilirsiniz. Bunu
-            yapmazsanız ilerlemeniz, mücevherleriniz ve onlarla aldıklarınız yalnızca cihazınızda bulunur;{" "}
-            <span lang="en">Coin Doubler</span> mağazadan geri yüklenebilir. Yalnızca cihazınızda bulunan ilerleme,
+            <strong>Ayarlar › Hizmetler › Hesabını koru</strong> yolundan bir hesaba kaydedebilirsiniz. Bunu
+            yapmazsanız ilerlemeniz, elmaslarınız ve onlarla aldıklarınız yalnızca cihazınızda bulunur;{" "}
+            <span>İki Kat Altın</span> mağazadan geri yüklenebilir. Yalnızca cihazınızda bulunan ilerleme,
             oyunu silerseniz, verilerini temizlerseniz veya cihazınızı kaybederseniz kaybolabilir ve onu geri
             getiremeyiz.
             {SIGN_IN.username &&
@@ -626,7 +608,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <p>
             İstediğiniz zaman oynamayı bırakabilirsiniz. Çevrim içi hesabınızı oyunda{" "}
-            <span lang="en">Settings › Services › Delete account</span> yolundan veya e-postayla silebilirsiniz; bkz.{" "}
+            <strong>Ayarlar › Hizmetler › Hesabı sil</strong> yolundan veya e-postayla silebilirsiniz; bkz.{" "}
             <Link href="/sledlings/delete-account?lang=tr">hesabınızı nasıl silersiniz</Link>. Hesabınızı silmek,
             ilerlemenizin bulut yedeğini de onunla birlikte kaldırır. Satın almaları iade etmez. Bu şartları ihlal
             ederseniz lisansınız sona erer; çevrim içi hesabınızı askıya alabilir veya silebiliriz.
@@ -696,14 +678,14 @@ const COPY: Record<LegalLang, LegalCopy> = {
               </li>
               <li>
                 <time dateTime="2026-12-17">17 Aralık 2026</time> — 1.0.4 sürümünde, adil oyun kurallarına aykırı{" "}
-                <span lang="en">League</span> puanlarının düzeltilebileceğini ve kayıtların kaldırılabileceğini ekledik.
+                <span>Lig</span> puanlarının düzeltilebileceğini ve kayıtların kaldırılabileceğini ekledik.
               </li>
               <li>
                 <time dateTime="2026-12-15">15 Aralık 2026</time> — 1.0.4 sürümünde isteğe bağlı videoların, günlük görevlerin ve araç satın almanın nasıl çalıştığını açıkladık.
               </li>
               <li>
                 <time dateTime="2026-12-03">3 Aralık 2026</time>, 1.0.2 sürümü: mağazadaki satın almalar,
-                ilerlemenin bir hesaba kaydedilmesi, kendiniz yazabileceğiniz adlar, mücevherle alınan jeton paketleri ve
+                ilerlemenin bir hesaba kaydedilmesi, kendiniz yazabileceğiniz adlar, elmasla alınan altın paketleri ve
                 hesap silmenin kaldırdıkları.
               </li>
             </ul>
@@ -725,11 +707,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
 };
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
-  const lang = await readLang(searchParams);
+  const lang = await readPolicyLang(searchParams);
   return legalDocMetadata(PAGE_PATH, COPY[lang], lang);
 }
 
 export default async function SledlingsTermsPage({ searchParams }: { searchParams: SearchParams }) {
-  const lang = await readLang(searchParams);
+  const lang = await readPolicyLang(searchParams);
   return <LegalDoc path={PAGE_PATH} copy={COPY[lang]} lang={lang} />;
 }

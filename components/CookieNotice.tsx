@@ -7,6 +7,7 @@ import {
   parseCookieNoticeRecord,
   type CookieLanguage,
 } from "@/lib/cookie-preferences";
+import { language, studioLanguage } from "@/lib/sledlings-languages";
 import { usePathname } from "next/navigation";
 import styles from "./CookieNotice.module.css";
 
@@ -63,10 +64,88 @@ const COPY = {
     close: "Kapat",
     dismissForNow: "Bu ziyaret için kapat",
   },
+  de: {
+    title: "Datenschutz und Cookies",
+    notice: "Diese Website verwendet keine Werbe- oder Analyse-Cookies.",
+    noticeDetail: "Wenn du den Hinweis bestätigst, speichern wir deine Auswahl nur in diesem Browser für bis zu 180 Tage.",
+    acknowledge: "Verstanden",
+    settings: "Cookie-Einstellungen",
+    policy: "Cookie-Hinweis",
+    kvkk: "Datenschutzhinweis (KVKK)",
+    settingsTitle: "Daten in deinem Browser",
+    intro: "Es gibt keine optionalen Cookies, die du annehmen oder ablehnen musst. Dieser Hinweis erteilt keine Einwilligung zur Datenverarbeitung in unseren Apps.",
+    requiredTitle: "Bestätigung des Hinweises",
+    requiredStatus: "Erst nach deiner Auswahl gespeichert",
+    requiredBody: "Mit „Verstanden“ speichert der Browser die Version des Hinweises, den Zeitpunkt der Bestätigung und das Ablaufdatum lokal. Der Eintrag enthält keine Kennung und wird nicht an unseren Server gesendet.",
+    analyticsTitle: "Analyse und Werbung",
+    analyticsBody: "Die Spiel- und Einladungsseiten von Sledlings zählen Besuche und Klicks ohne Analyse-Cookies. Namen und Freundescodes werden dabei nicht erfasst. Es werden keine externen Analyseskripte oder Werbepixel geladen.",
+    duration: "Der Eintrag bleibt bis zu 180 Tage gespeichert. Nach Ablauf wird er beim nächsten Besuch gelöscht.",
+    saved: "Deine Bestätigung ist in diesem Browser gespeichert.",
+    unsaved: "In diesem Browser ist keine Bestätigung gespeichert.",
+    unavailable: "Dein Browser blockiert die lokale Speicherung. Du kannst die Website weiter nutzen. Der Hinweis erscheint eventuell beim nächsten Besuch erneut.",
+    clear: "Auswahl löschen",
+    cleared: "Die Auswahl wurde gelöscht. Der Hinweis wird erneut angezeigt.",
+    clearFailed: "Der Browser hat das Löschen verhindert. Du kannst die Websitedaten in den Browsereinstellungen entfernen.",
+    close: "Schließen",
+    dismissForNow: "Für diesen Besuch schließen",
+  },
+  es: {
+    title: "Privacidad y cookies",
+    notice: "Este sitio no usa cookies de publicidad ni de análisis.",
+    noticeDetail: "Si confirmas que leíste el aviso, guardamos tu elección solo en este navegador hasta por 180 días.",
+    acknowledge: "Entendido",
+    settings: "Configuración de cookies",
+    policy: "Aviso de cookies",
+    kvkk: "Aviso de privacidad (KVKK)",
+    settingsTitle: "Datos guardados en tu navegador",
+    intro: "Este sitio no tiene cookies opcionales que debas aceptar o rechazar. Este aviso no autoriza el tratamiento de datos en nuestras aplicaciones.",
+    requiredTitle: "Preferencia del aviso",
+    requiredStatus: "Solo se guarda después de que elijas",
+    requiredBody: "Al seleccionar «Entendido», se guardan en el navegador la versión del aviso, la hora de confirmación y la fecha de vencimiento. El registro no incluye identificadores ni se envía a nuestro servidor.",
+    analyticsTitle: "Análisis y publicidad",
+    analyticsBody: "Las páginas del juego y de invitaciones de Sledlings cuentan las visitas y los toques en botones sin cookies de análisis. Los registros no incluyen nombres ni códigos de amistad. No se cargan programas externos de análisis ni píxeles publicitarios.",
+    duration: "El registro se conserva hasta 180 días. Al vencer, se elimina en tu siguiente visita.",
+    saved: "Se guardó tu confirmación en este navegador.",
+    unsaved: "No hay una confirmación guardada en este navegador.",
+    unavailable: "Tu navegador bloqueó el almacenamiento local. Puedes usar el sitio, aunque es posible que el aviso vuelva a aparecer en tu siguiente visita.",
+    clear: "Borrar mi elección",
+    cleared: "Se borró tu elección. Volverás a ver el aviso.",
+    clearFailed: "Tu navegador impidió borrar el registro. Puedes eliminar los datos del sitio desde la configuración del navegador.",
+    close: "Cerrar",
+    dismissForNow: "Cerrar durante esta visita",
+  },
+  pt: {
+    title: "Privacidade e cookies",
+    notice: "Este site não usa cookies de publicidade ou análise.",
+    noticeDetail: "Se você confirmar a leitura do aviso, guardaremos sua escolha somente neste navegador por até 180 dias.",
+    acknowledge: "Entendi",
+    settings: "Configurações de cookies",
+    policy: "Aviso de cookies",
+    kvkk: "Aviso de privacidade (KVKK)",
+    settingsTitle: "Dados armazenados no navegador",
+    intro: "Não há cookies opcionais para aceitar ou recusar neste site. Este aviso não autoriza o tratamento de dados em nossos aplicativos.",
+    requiredTitle: "Preferência do aviso",
+    requiredStatus: "Só é salva após sua escolha",
+    requiredBody: "Ao selecionar “Entendi”, você salva a versão do aviso, o horário da confirmação e a data de validade no armazenamento local do navegador. O registro não contém identificadores nem é enviado ao nosso servidor.",
+    analyticsTitle: "Análise e publicidade",
+    analyticsBody: "As páginas do jogo e de convites do Sledlings contam visitas e toques nos botões sem cookies de análise. Os registros não incluem nomes nem códigos de amizade. As páginas não carregam scripts externos de análise nem pixels de publicidade.",
+    duration: "O registro é mantido por até 180 dias. Após o vencimento, ele é apagado na próxima visita.",
+    saved: "Há uma confirmação salva neste navegador.",
+    unsaved: "Não há confirmação salva neste navegador.",
+    unavailable: "O navegador bloqueou o armazenamento local. Você ainda pode usar o site, mas o aviso pode aparecer de novo na próxima visita.",
+    clear: "Apagar escolha",
+    cleared: "Sua escolha foi apagada. O aviso aparecerá de novo.",
+    clearFailed: "O navegador não permitiu apagar o registro. Você pode remover os dados deste site nas configurações do navegador.",
+    close: "Fechar",
+    dismissForNow: "Fechar nesta visita",
+  },
 } as const;
 
 function browserLanguage(): CookieLanguage {
   const explicit = new URLSearchParams(window.location.search).get("lang");
+  if (/^\/sledlings(?:\/|$)/.test(window.location.pathname)) {
+    return language(explicit ?? undefined, window.location.pathname.startsWith("/sledlings/friend") ? "tr" : "en");
+  }
   if (explicit === "en" || explicit === "tr") return explicit;
   return navigator.language.toLowerCase().startsWith("tr") ? "tr" : "en";
 }
@@ -244,9 +323,9 @@ export function CookieNotice() {
             <p>
               {copy.notice} <span className={styles.noticeDetail}>{copy.noticeDetail}</span>
             </p>
-            <a href={`/cookies?lang=${lang}`}>{copy.policy}</a>
+            <a href={`/cookies?lang=${studioLanguage(lang)}`}>{copy.policy}</a>
             <span aria-hidden="true"> · </span>
-            <a href={`/kvkk?lang=${lang}`}>{copy.kvkk}</a>
+            <a href={`/kvkk?lang=${studioLanguage(lang)}`}>{copy.kvkk}</a>
             {storageUnavailable ? <p className={styles.status} role="status">{copy.unavailable}</p> : null}
           </div>
           <div className={styles.actions}>
@@ -295,8 +374,8 @@ export function CookieNotice() {
           {storageUnavailable ? <p className={styles.status} role="status">{copy.unavailable}</p> : null}
           {feedback ? <p className={styles.status} role="status">{copy[feedback]}</p> : null}
           <div className={styles.policyLinks}>
-            <a href={`/cookies?lang=${lang}`}>{copy.policy}</a>
-            <a href={`/kvkk?lang=${lang}`}>{copy.kvkk}</a>
+            <a href={`/cookies?lang=${studioLanguage(lang)}`}>{copy.policy}</a>
+            <a href={`/kvkk?lang=${studioLanguage(lang)}`}>{copy.kvkk}</a>
           </div>
           <div className={styles.dialogActions}>
             <button type="button" className={styles.button} onClick={clearRecord}>{copy.clear}</button>

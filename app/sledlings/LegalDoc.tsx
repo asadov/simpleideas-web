@@ -1,36 +1,19 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { shareMetadata } from "@/lib/share";
-import type { LegalLang } from "@/lib/legal";
+import { LANGUAGES, codes, address, language, type PolicyLang } from "@/lib/sledlings-languages";
 import { SledlingsShell } from "./SledlingsShell";
 import styles from "./sledlings.module.css";
 
+export type { PolicyLang } from "@/lib/sledlings-languages";
+
 /*
  * The layout of the Sledlings legal pages (privacy policy, terms of service, account deletion): title, language
- * switch, effective date, a short summary, the list of sections and the sections themselves. English is the
- * default and `?lang=tr` serves Turkish, with extra locales on the privacy page only.
+ * switch, effective date, a short summary, the list of sections and the sections themselves. English is the default on legal pages.
  */
 
-const LANGUAGES = {
-  en: ["English", "en", "Language"],
-  tr: ["Türkçe", "tr", "Dil"],
-  de: ["Deutsch", "de-DE", "Sprache"],
-  es: ["Español", "es-MX", "Idioma"],
-  pt: ["Português", "pt-BR", "Idioma"],
-} as const;
-
-export type PolicyLang = keyof typeof LANGUAGES;
-function supported(path: string): PolicyLang[] {
-  return path === "/sledlings/privacy" ? ["en", "tr", "de", "es", "pt"] : ["en", "tr"];
-}
-function address(path: string, lang: PolicyLang) {
-  return lang === "en" ? path : `${path}?lang=${lang}`;
-}
-
 export async function readPolicyLang(searchParams: SearchParams): Promise<PolicyLang> {
-  const value = (await searchParams).lang;
-  const code = (Array.isArray(value) ? value[0] : value)?.toLowerCase().split("-")[0];
-  return supported("/sledlings/privacy").find((key) => key === code) ?? "en";
+  return language((await searchParams).lang);
 }
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
@@ -50,14 +33,9 @@ export type LegalCopy = {
 
 export type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
-export async function readLang(searchParams: SearchParams): Promise<LegalLang> {
-  const value = (await searchParams).lang;
-  return (Array.isArray(value) ? value[0] : value) === "tr" ? "tr" : "en";
-}
-
-export function legalDocMetadata(path: string, copy: LegalCopy, lang: PolicyLang): Metadata {
+export function legalDocMetadata(path: string, copy: Pick<LegalCopy, "metaTitle" | "metaDescription">, lang: PolicyLang): Metadata {
   const url = `https://www.simpleideas.net${path}`;
-  const languages = Object.fromEntries(supported(path).map((key) => [LANGUAGES[key][1], address(url, key)]));
+  const languages = Object.fromEntries(codes.map((key) => [LANGUAGES[key][1], address(url, key)]));
   return {
     title: copy.metaTitle,
     description: copy.metaDescription,
@@ -75,22 +53,28 @@ export function legalDocMetadata(path: string, copy: LegalCopy, lang: PolicyLang
   };
 }
 
+export function LanguageMenu({ path, lang, defaultLang = "en" }: { path: string; lang: PolicyLang; defaultLang?: PolicyLang }) {
+  return (
+    <nav className={styles.languages} aria-label={LANGUAGES[lang][2]}>
+      {codes.map((key) => {
+        const [label, locale] = LANGUAGES[key];
+        return (
+          <a key={key} href={key === defaultLang ? path : path + "?lang=" + key} hrefLang={locale} lang={locale}
+            aria-current={lang === key ? "page" : undefined}>
+            {label}
+          </a>
+        );
+      })}
+    </nav>
+  );
+}
+
 export function LegalDoc({ path, copy, lang }: { path: string; copy: LegalCopy; lang: PolicyLang }) {
   return (
     <SledlingsShell lang={lang}>
       <article>
         <h1>{copy.title}</h1>
-        <nav className={styles.languages} aria-label={LANGUAGES[lang][2]}>
-          {supported(path).map((key) => {
-            const [label, locale] = LANGUAGES[key];
-            return (
-              <a key={key} href={address(path, key)} hrefLang={locale} lang={locale}
-                aria-current={lang === key ? "page" : undefined}>
-                {label}
-              </a>
-            );
-          })}
-        </nav>
+        <LanguageMenu path={path} lang={lang} />
         <p className={styles.meta}>{copy.meta}</p>
 
         <p>{copy.intro}</p>

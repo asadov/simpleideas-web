@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { shareMetadata } from "@/lib/share";
-import { CONTACT_EMAIL, SLEDLINGS_APP_STORE_ID, SLEDLINGS_STORE } from "@/lib/site";
+import { address } from "@/lib/sledlings-languages";
+import { legalDocMetadata, LanguageMenu, readPolicyLang, type SearchParams } from "./LegalDoc";
+import { gamePages } from "./game-pages";
+import { SLEDLINGS_APP_STORE_ID, SLEDLINGS_STORE } from "@/lib/site";
 import { AppScreens } from "@/components/AppScreens";
 import { MENU_SCREENS, RACE_SCREENS } from "./media";
 import { SledlingsLanding } from "./SledlingsLanding";
@@ -40,29 +42,22 @@ const COURSES: Course[] = [
   { slug: "pumice-loop", name: "Pumice Loop", world: "Volcano", kind: "Three-lap circuit" },
 ];
 
-const SUPPORT_MAIL = `mailto:${CONTACT_EMAIL}?subject=Sledlings%3A%20Kart%20Rush%20%E2%80%94%20support`;
+type Props = { searchParams: SearchParams };
 
-const TITLE = "Sledlings: Kart Rush — Race friends on iPhone and iPad";
-const DESCRIPTION =
-  "Open a room, share a code and race friends on iPhone and iPad. Pick an animal rider, throw snowballs and race across five worlds. Free to play.";
-
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  referrer: "no-referrer",
-  alternates: { canonical: SLEDLINGS_URL },
-  itunes: { appId: SLEDLINGS_APP_STORE_ID, appArgument: SLEDLINGS_URL },
-  ...shareMetadata({ card: "sledlings", title: TITLE, description: DESCRIPTION, url: SLEDLINGS_URL }),
-};
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const lang = await readPolicyLang(searchParams);
+  return {
+    ...legalDocMetadata("/sledlings", gamePages[lang], lang),
+    referrer: "no-referrer",
+    itunes: { appId: SLEDLINGS_APP_STORE_ID, appArgument: address(SLEDLINGS_URL, lang) },
+  };
+}
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["VideoGame", "MobileApplication"],
   name: "Sledlings: Kart Rush",
-  url: SLEDLINGS_URL,
   image: "https://www.simpleideas.net/sledlings/og.jpg",
-  description:
-    "A kart and sled racer for phones: seven animal riders, karts and sleds, eleven courses across five worlds, items to throw, drop and block with, an Adventure road of 34 stops, Online Race and rooms to race friends by code.",
   genre: ["Racing", "Kart racing"],
   gamePlatform: ["iOS", "iPadOS"],
   applicationCategory: "GameApplication",
@@ -74,51 +69,33 @@ const jsonLd = {
   publisher: { "@type": "Organization", name: "Simple Ideas" },
 };
 
-export default function SledlingsPage() {
+export default async function SledlingsPage({ searchParams }: Props) {
+  const lang = await readPolicyLang(searchParams);
+  const copy = gamePages[lang];
+  const structured = { ...jsonLd, url: address(SLEDLINGS_URL, lang), description: copy.metaDescription };
+  const screens = [...RACE_SCREENS, ...MENU_SCREENS].map((item, i) => ({ ...item, ...copy.captions[i] }));
+
   return (
-    <SledlingsShell hero={<SledlingsLanding lang="en" />}>
+    <SledlingsShell lang={lang} hero={<SledlingsLanding lang={lang} />}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }}
       />
+      <LanguageMenu path="/sledlings" lang={lang} />
       <section className={styles.gameIntro} aria-labelledby="race-with-friends">
-        <h2 id="race-with-friends">Race with friends</h2>
+        <h2 id="race-with-friends">{copy.friends}</h2>
         <ol className={styles.steps}>
-          <li>Open <strong>Friends</strong> and tap <strong>Create room</strong>.</li>
-          <li>Share the room code with your friends. They enter it under <strong>Friends</strong> → <strong>Join with code</strong>.</li>
-          <li>Pick a course and race together. Rooms fit up to six players, including the host.</li>
+          {copy.steps.map((step, index) => <li key={index}>{step}</li>)}
         </ol>
-        <p>Online play needs no sign-up. Rooms use fixed phrases and emotes.</p>
-        <AppScreens items={RACE_SCREENS} shape="phone169" label="Sledlings: Kart Rush screenshots" />
-        <p className={styles.pressLink}><Link href="/press#sledlings">Press kit</Link></p>
+        <p>{copy.rooms}</p>
+        <AppScreens items={screens.slice(0, RACE_SCREENS.length)} shape="phone169" label={copy.images} />
+        <p className={styles.pressLink}><Link href="/press#sledlings">{copy.press}</Link></p>
       </section>
-
-      <h2>The game</h2>
-      <ul>
-        <li>
-          Seven cute animal riders: Cinnamon the fox, Button the husky, Cotton the snow hare, Chestnut the reindeer,
-          Nimbus the snow leopard, Dumpling the elephant and Nutmeg the squirrel
-        </li>
-        <li>In version 1.0.4, start with three riders and the Classic Sled. Unlock six more vehicles with coins or gems.</li>
-        <li>Eleven courses across five worlds: snow, city, dunes, candy and volcano</li>
-        <li>Downhill runs and three-lap circuits, at four times of day</li>
-        <li>
-          Items to throw, drop and block with: snowballs (one of them homing), an ice slick, an icicle, a snow globe
-          shield, and hot cocoa for a boost
-        </li>
-        <li>An Adventure road of 34 stops with medals to win</li>
-        <li>Free races, Online Race for a quick race with whoever is searching, and rooms to race your friends by code</li>
-        <li>Choose your own name for online races</li>
-        <li>Save your progress to an account and pick it up on a new phone</li>
-        <li>
-          Free to play, with optional purchases and rewarded videos. You can earn coins and gems by playing.
-        </li>
-        <li>Version 1.0.4 supports English, Brazilian Portuguese, Mexican Spanish, Turkish and German.</li>
-      </ul>
-
-      <h2>Eleven courses, five worlds</h2>
-      <p>Every world has a downhill run and a three-lap circuit. The city has one more run.</p>
-      <ul className={styles.courses} aria-label="Courses">
+      <h2>{copy.game}</h2>
+      <ul>{copy.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+      <h2>{copy.courses}</h2>
+      <p>{copy.overview}</p>
+      <ul className={styles.courses} aria-label={copy.courseLabel}>
         {COURSES.map((course) => (
           <li key={course.slug}>
             <figure className={styles.course}>
@@ -131,9 +108,9 @@ export default function SledlingsPage() {
                 sizes="(max-width: 720px) 44vw, 243px"
               />
               <figcaption className={styles.courseCap}>
-                <span className={styles.courseName}>{course.name}</span>
+                <span className={styles.courseName}>{copy.names[course.name]}</span>
                 <span className={styles.courseKind}>
-                  {course.world} · {course.kind}
+                  {copy.names[course.world]} · {course.kind === "Downhill run" ? copy.downhill : copy.circuit}
                 </span>
               </figcaption>
             </figure>
@@ -141,13 +118,9 @@ export default function SledlingsPage() {
         ))}
       </ul>
 
-      <h2>Adventure and races</h2>
-      <p>
-        The Adventure is a road of 34 stops with medals to win, from sunrise to nightfall. Free races let you pick a
-        course and go. Online Race gives you a quick race with whoever is searching right then, six racers on the grid.
-        To race friends, open a room from Friends and share its short code.
-      </p>
-      <ul className={styles.road} aria-label="The Adventure road">
+      <h2>{copy.races}</h2>
+      <p>{copy.adventure}</p>
+      <ul className={styles.road} aria-label={copy.road}>
         {ROAD.map((stage) => (
           <li key={stage}>
             <Image
@@ -158,63 +131,22 @@ export default function SledlingsPage() {
               height={176}
               sizes="88px"
             />
-            {stage}
+            {copy.names[stage]}
           </li>
         ))}
       </ul>
-      <AppScreens items={MENU_SCREENS} shape="phone169" label="Sledlings: Kart Rush menus" className={styles.pair} />
+      <AppScreens items={screens.slice(RACE_SCREENS.length)} shape="phone169" label={copy.menus} className={styles.pair} />
 
-      <h2>Common questions</h2>
-      <h3>Does it cost anything?</h3>
-      <p>
-        Races earn coins. In version 1.0.4, claim all three daily quest rewards to earn five extra gems.
-        Spend coins and gems on riders, vehicles or costumes. The shop sells gem packs and a Coin Doubler.
-        You can also exchange gems for coins. Every purchase shows what you get.
-      </p>
-      <h3>Are there ads?</h3>
-      <p>
-        Videos are optional. After a race that pays coins, you may be offered a video to double your winnings.
-        In version 1.0.4, you can see up to 20 race offers a day. When you’re short of coins in the Garage or
-        Wardrobe, you can also earn 80 coins per video up to twice a day. You can skip either offer and keep playing.
-        There are no banners or automatic ads. See how Google AdMob uses data in our{" "}
-        <Link href="/sledlings/privacy#ads">privacy policy</Link>.
-      </p>
-      <h3>Do I need an account?</h3>
-      <p>
-        No. Playing alone needs no account: your progress is saved on your device. Racing online needs no sign-up
-        either: the first time you press Online Race or Friends, the game asks once and then gives you an anonymous
-        player account. If you want to keep your progress on a new phone, you can save it to an account at Settings ›
-        Services › Keep your account (on Android, from version 1.0.2).
-      </p>
-      <h3>Can I chat with other players?</h3>
-      <p>
-        You can send preset messages and emotes in rooms. In version 1.0.4, tap the smile and then More
-        to see the extra phrases. Each player reads the message in their game language. There is no free-text chat. The only thing you type that others see
-        is your name, which is checked before it is saved. You can block, mute or report any player: tap them in a race
-        or a room, in your friends list or in the list of players you raced with.
-      </p>
-      <h3>How do I delete my account?</h3>
-      <p>
-        In the game at Settings › Services › Delete account, or by email. The steps are on the{" "}
-        <Link href="/sledlings/delete-account">account deletion page</Link>.
-      </p>
-      <h3>What data does the game collect?</h3>
-      <p>
-        Play data about how the game is played, sent to Google Analytics without names or codes; a record of what you
-        bought in the shop; the ad network’s data for the optional video; a record of the install (and on iPhone, the
-        app’s sessions) for Meta, to measure our own ads; and crash reports. Where the law asks for it, the game asks
-        you first, and everyone can change these choices at Settings › Services › Manage privacy choices. Online play
-        uses an anonymous player account, which keeps your name, including a name you type yourself. The details are
-        in the <Link href="/sledlings/privacy">privacy policy</Link>.
-      </p>
-      <h3 id="support">Something is not working</h3>
-      <p>
-        Email <a href={SUPPORT_MAIL}>{CONTACT_EMAIL}</a> with your device model and system version. Every message gets a
-        personal answer.
-      </p>
-      <p className={styles.meta}>
-        Your email and message are used to answer your request. <Link href="/kvkk?lang=en#processing">Personal data notice</Link>.
-      </p>
+      <h2>{copy.faq}</h2>
+      {copy.questions.map(({ question, answer }) => (
+        <section key={question}>
+          <h3>{question}</h3>
+          <p>{answer}</p>
+        </section>
+      ))}
+      <h3 id="support">{copy.support}</h3>
+      <p>{copy.contact}</p>
+      <p className={styles.meta}>{copy.notice}</p>
     </SledlingsShell>
   );
 }

@@ -1,35 +1,28 @@
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/site";
-import type { LegalLang } from "@/lib/legal";
+import { address, navigation, studioLanguage, type PolicyLang } from "@/lib/sledlings-languages";
 import { StoreBadges } from "./StoreBadges";
 import { CookieSettingsButton } from "./CookieNotice";
 import styles from "./SiteFooter.module.css";
 
-type FooterLink = {
-  href: string;
-  /** Product names stay English (and lang="en", so Turkish uppercase does not turn "i" into "İ"). */
-  label: string | Record<LegalLang, string>;
-  /** The page has a Turkish version at ?lang=tr. */
-  localized?: boolean;
-  /** Plain <a> with an explicit ?lang: these pages default to Turkish and read the language on the server. */
-  plain?: boolean;
-};
+const LINKS = [
+  { href: "/", name: "Almost in Orbit" },
+  { href: "/collect-pixel-art", name: "Pixel Art Collect" },
+  { href: "/sledlings", name: "Sledlings" },
+  { href: "/tempo", name: "Tempo" },
+  { href: "/tuner", name: "Tuner Pro Studio" },
+  { href: "/press", key: "press" },
+  { href: "/privacy", key: "privacy" },
+  { href: "/terms", key: "terms" },
+  { href: "/support", key: "support" },
+  { href: "/kvkk", key: "notice" },
+  { href: "/cookies", key: "cookies" },
+] as const;
 
-const LINKS: FooterLink[] = [
-  { href: "/", label: "Almost in Orbit" },
-  { href: "/collect-pixel-art", label: "Pixel Art Collect" },
-  { href: "/sledlings", label: "Sledlings" },
-  { href: "/tempo", label: "Tempo" },
-  { href: "/tuner", label: "Tuner Pro Studio" },
-  { href: "/press", label: { en: "Press kit", tr: "Basın kiti" } },
-  { href: "/privacy", label: { en: "Privacy", tr: "Gizlilik" }, localized: true },
-  { href: "/terms", label: { en: "Terms", tr: "Kullanım şartları" }, localized: true },
-  { href: "/support", label: { en: "Support", tr: "Destek" } },
-  { href: "/kvkk", label: { en: "KVKK data notice", tr: "KVKK aydınlatma metni" }, localized: true, plain: true },
-  { href: "/cookies", label: { en: "Cookies", tr: "Çerezler" }, localized: true, plain: true },
-];
-
-const FINE: Record<LegalLang, string> = {
+const FINE: Record<PolicyLang, string> = {
+  de: "© 2026 Simple Ideas. Apple und App Store sind Marken von Apple Inc. Google Play ist eine Marke von Google LLC.",
+  es: "© 2026 Simple Ideas. Apple y App Store son marcas comerciales de Apple Inc. Google Play es una marca comercial de Google LLC.",
+  pt: "© 2026 Simple Ideas. Apple e App Store são marcas comerciais da Apple Inc. Google Play é uma marca comercial da Google LLC.",
   en: "© 2026 Simple Ideas. Apple and the App Store are trademarks of Apple Inc. Google Play is a trademark of Google LLC.",
   tr: "© 2026 Simple Ideas. Apple ve App Store, Apple Inc.’in ticari markalarıdır. Google Play, Google LLC’nin ticari markasıdır.",
 };
@@ -50,17 +43,22 @@ export function SiteFooter({
   termsHref = "/terms",
   showTerms = true,
   lang = "en",
+  sledlings = false,
 }: {
   variant?: "space" | "museum" | "themed";
   privacyHref?: string;
   termsHref?: string;
   showTerms?: boolean;
-  lang?: LegalLang;
+  lang?: PolicyLang;
+  sledlings?: boolean;
 }) {
-  const hrefFor = (link: FooterLink) => {
-    const base = link.href === "/privacy" ? privacyHref : link.href === "/terms" ? termsHref : link.href;
-    if (link.plain) return `${base}?lang=${lang}`;
-    return link.localized && lang === "tr" ? `${base}?lang=tr` : base;
+  const hrefFor = (link: (typeof LINKS)[number]) => {
+    if (link.href === "/privacy") return address(privacyHref, lang);
+    if (link.href === "/terms") return address(termsHref, lang);
+    if (sledlings && link.href === "/support") return address("/sledlings#support", lang);
+    if (sledlings && link.href === "/sledlings") return address(link.href, lang);
+    if (link.href === "/kvkk" || link.href === "/cookies") return link.href + "?lang=" + studioLanguage(lang);
+    return link.href;
   };
 
   return (
@@ -79,11 +77,11 @@ export function SiteFooter({
         </div>
         <ul className={styles.links}>
           {LINKS.filter((link) => showTerms || link.href !== "/terms").map((link) => {
-            const name = typeof link.label === "string";
-            const label = typeof link.label === "string" ? link.label : link.label[lang];
+            const name = "name" in link;
+            const label = "name" in link ? link.name : navigation[lang][link.key];
             return (
               <li key={link.href}>
-                {link.plain ? (
+                {link.href === "/kvkk" || link.href === "/cookies" ? (
                   <a href={hrefFor(link)} className={styles.link}>
                     {label}
                   </a>
@@ -97,7 +95,7 @@ export function SiteFooter({
           })}
           <li>
             {/* English pages leave the dialog to the browser's language, as before */}
-            <CookieSettingsButton className={styles.link} lang={lang === "tr" ? "tr" : undefined} />
+            <CookieSettingsButton className={styles.link} lang={sledlings || lang === "tr" ? lang : undefined} />
           </li>
           <li>
             <a href={`mailto:${CONTACT_EMAIL}`} className={`${styles.link} ${styles.mail}`}>

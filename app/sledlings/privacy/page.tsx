@@ -1,7 +1,10 @@
+import { germanPolicy } from "./de";
+import { spanishPolicy } from "./es";
+import { portuguesePolicy } from "./pt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/site";
-import { DATA_CONTROLLER, type LegalLang } from "@/lib/legal";
+import { DATA_CONTROLLER } from "@/lib/legal";
 import {
   SIGN_IN,
   USERNAME_ANY,
@@ -13,12 +16,12 @@ import {
   providerWays,
   savingWays,
 } from "@/lib/sledlings-signin";
-import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams } from "../LegalDoc";
+import { LegalDoc, legalDocMetadata, readPolicyLang, type PolicyLang, type LegalCopy, type SearchParams } from "../LegalDoc";
 
 /*
  * Sledlings: Kart Rush privacy policy. This address is the game's Privacy Policy URL in App Store Connect and
  * Google Play, and the game itself links here: never move it without a 301. English is the default; `?lang=tr`
- * serves Turkish (for KVKK).
+ * serves Turkish. The game also links here with lang=de, es and pt.
  *
  * Matched to store version 1.0.2 (iOS build 60, submitted to Apple; Google Play gets it after the App Store, so
  * every "on Android" sentence keeps "from version 1.0.2"). Facts: Race docs/site/store-build-pages.md brought to 1.0.2
@@ -78,7 +81,7 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
  *   guardian's permission. An under-18 answer or a failed required age check (PlayDataConsent.RestrictAds) gives
  *   non-personalised ads, no ad ID and no Meta; Apple's prompt can still appear, its answer is not used.
  * Unity's role, from the owner's Unity Developer Data settings (25 November 2026): see "Unity's own use of the data".
- * If the game changes what it sends, update both languages, the account deletion page, the KVKK entry and
+ * If the game changes what it sends, update all five languages, the account deletion page, the KVKK entry and
  * POLICY_EFFECTIVE.
  */
 
@@ -97,7 +100,7 @@ const LINKS = {
 
 const mail = <a href={`mailto:${CONTACT_EMAIL}?subject=Sledlings%20privacy`}>{CONTACT_EMAIL}</a>;
 
-/* In-game paths and labels, as the game shows them (in English: the game is English only). */
+/* English in-game paths. */
 const CHOICES_PATH = "Settings › Services › Manage privacy choices";
 const TRACKING_PATH = "Settings › Services › Tracking settings";
 const ASK_PATH = "Settings › Services › Ask to delete my play data";
@@ -123,7 +126,7 @@ const brazilNotice = (
         se ocultar em <span lang="en">Settings</span>. As mensagens são frases prontas e emotes. Você pode silenciar,
         bloquear ou denunciar.</li>
       <li>Você pode vincular a conta para recuperar o progresso em outro aparelho pelo Unity Cloud Save.
-        Para excluir a conta, use <strong lang="en">{DELETE_PATH}</strong> ou escreva para {mail}.</li>
+        Para excluir a conta, use <strong>Ajustes › Serviços › Excluir conta</strong> ou escreva para {mail}.</li>
       <li>A Apple ou o Google processa compras de pacotes de gemas e do Coin Doubler. Recebemos o resultado
         da compra para entregar os itens. Não recebemos os dados do cartão.</li>
       <li>Os vídeos do AdMob são opcionais. Na versão 1.0.4, você pode dobrar as moedas de uma corrida
@@ -161,18 +164,21 @@ const brazilNotice = (
     </p>
     <p>
       A retenção no Analytics está configurada para 14 meses. No Brasil, a coleta de dados de jogo começa por
-      padrão. Para interromper novos envios, use <strong lang="en">{CHOICES_PATH}</strong>.
+      padrão. Para interromper novos envios, use <strong>Ajustes › Serviços › Gerenciar opções de privacidade</strong>.
     </p>
     <p>
       Para solicitar acesso, correção, exclusão, informações sobre o compartilhamento ou uma cópia das garantias
       aplicáveis, ou para se opor ao tratamento, escreva para {mail}. Para localizar eventos no Analytics,
-      use <strong lang="en">{ASK_PATH}</strong> e envie o e-mail gerado. Você também pode apresentar
+      use <strong>Ajustes › Serviços › Pedir exclusão dos dados de jogo</strong> e envie o e-mail gerado. Você também pode apresentar
       uma petição à <a href="https://www.gov.br/anpd/pt-br">ANPD</a>.
     </p>
   </div>
 );
 
-const COPY: Record<LegalLang, LegalCopy> = {
+const COPY: Record<PolicyLang, LegalCopy> = {
+  de: germanPolicy(brazilNotice, POLICY_EFFECTIVE),
+  es: spanishPolicy(brazilNotice, POLICY_EFFECTIVE),
+  pt: portuguesePolicy(brazilNotice, POLICY_EFFECTIVE),
   en: {
     metaTitle: "Privacy Policy · Sledlings: Kart Rush",
     metaDescription:
@@ -442,8 +448,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>saving your account: which way you chose and whether it worked (never the account).</li>
             </ul>
             <p>
-              On iPhone and iPad, <strong>Remind me</strong> asks iOS for permission and schedules one reminder on your
-              device; nothing is sent to deliver it.
+              From version 1.0.4, iOS may ask for notification permission after the second completed race or in Settings.
+              <strong> Remind me</strong> schedules one reminder on your device. No data is sent to deliver it.
             </p>
             <p>
               Google Analytics also keeps a few facts about your game with these events, such as how far you have got
@@ -556,16 +562,16 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 measurement of our ads and Meta. Nothing in that list starts before you answer.
               </li>
               <li>
-                <strong>Where the game asks you itself</strong>: if your device’s region setting or your App Store or
-                Google Play country is in Türkiye or China, or in the European Economic Area, the United Kingdom or
-                Switzerland when Google’s form does not appear, or if the game cannot tell either. On Android, from
-                version 1.0.2, the game uses the country of your phone’s SIM card instead of your Google Play country,
-                or the country of the mobile network if there is no SIM. It reads that country on your device for this
-                decision only and does not send it anywhere. On Android the game also asks if it cannot tell your region
-                setting or that country, for example on a tablet that uses Wi-Fi only. A choice you have already made is
-                kept. On iPhone and iPad the game asks two questions, <strong>Share play data?</strong> and{" "}
-                <strong>Allow ads and measurement?</strong>; on Android one <strong>Privacy choices</strong> window
-                with two boxes, both unticked. Nothing starts without your yes.
+                <strong>On Android</strong>, the game asks for permission in Türkiye and China, and in the regions above
+                if Google’s form does not appear. From version 1.0.2 it checks the device region and the SIM country
+                (or the mobile network country if there is no SIM) instead of the Google Play country. This check
+                stays on your device. If either is unknown, for example on a Wi-Fi tablet, the game also asks.
+                Both boxes in Privacy choices start unchecked. Nothing starts until you agree. The game remembers your choices.
+              </li>
+              <li>
+                <strong>On iPhone and iPad</strong>, version 1.0.4 no longer opens two separate game prompts on launch.
+                Where Google’s form is not required, play data is on by default subject to regional restrictions and
+                earlier choices. You can change this in Settings. Apple’s tracking request is separate.
               </li>
               <li>
                 <strong>Brazil</strong> in version 1.0.4. When the device region or Apple storefront indicates
@@ -575,8 +581,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               </li>
               <li>
                 <strong>Elsewhere</strong>, play data is on by default. Personalised ads and campaign measurement
-                are also on by default where permitted. On iPhone and iPad these still require permission in Apple’s
-                tracking prompt. Age restrictions take priority over ad choices. If the game receives an under-18
+                are also on by default where permitted. On iPhone and iPad personalised ads require Apple’s tracking permission.
+                Limited campaign measurement without the advertising identifier is described above. Age restrictions take priority over ad choices. If the game receives an under-18
                 signal or a required age check fails, it disables ad personalisation and Meta measurement.
               </li>
             </ul>
@@ -837,8 +843,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
       "Meta, kendi reklamlarımızı Facebook ve Instagram’da ölçmek için oyunun kurulumunu, iPhone ve iPad’de ayrıca oturumlarını, yalnızca izin verilen yerlerde alır.",
       "Çökme raporları Unity’ye gider. iOS 1.0.4 sürümünden itibaren oyun verisi paylaşımı açıksa Google Firebase Crashlytics de rapor alır. Mağaza mücevher (gem) paketleri ve bir Coin Doubler satar. Ödemeyi Apple veya Google alır; kart bilgilerinizi hiçbir zaman görmeyiz.",
       <>
-        Seçimlerinizi <strong lang="en">{CHOICES_PATH}</strong> yolundan değiştirin. Hesabınızı{" "}
-        <strong lang="en">{DELETE_PATH}</strong> yolundan veya e-postayla silebilirsiniz: bkz.{" "}
+        Seçimlerinizi <strong>Ayarlar › Hizmetler › Gizlilik tercihleri</strong> yolundan değiştirin. Hesabınızı{" "}
+        <strong>Ayarlar › Hizmetler › Hesabı sil</strong> yolundan veya e-postayla silebilirsiniz: bkz.{" "}
         <Link href="/sledlings/delete-account?lang=tr">hesabınızı nasıl silersiniz</Link>.
       </>,
     ],
@@ -936,7 +942,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 her kaydın adını, karakterini, lig puanını, dünya ve ülke sıralamasını ve ülkesinin bayrağını. Ülke,
                 sıralamaya girdiğinizde bir kez cihazınızın bölge ayarından okunur; konumunuzdan, SIM kartınızdan veya
                 IP adresinizden okunmaz. Puanların gerçek olduğunu denetlemek için kaç yarış oynadığınızı da tutarız;
-                diğer oyuncular bunu görmez. Sıralamalardan çıkmak için <strong lang="en">{RANKINGS_PATH}</strong>{" "}
+                diğer oyuncular bunu görmez. Sıralamalardan çıkmak için <strong>Ayarlar › Hizmetler › Sıralamalarda beni göster</strong>{" "}
                 seçeneğini kapatın: kaydınız kaldırılır ve bu seçim hesabınızla birlikte saklanır. Hesabınızı silmek de
                 kaydınızı kaldırır.
               </li>
@@ -1004,7 +1010,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
         body: (
           <>
             <p>
-              <strong lang="en">{KEEP_PATH}</strong> yolundan çevrim içi hesabınızı bir veya daha fazla yolla
+              <strong>Ayarlar › Hizmetler › Hesabını koru</strong> yolundan çevrim içi hesabınızı bir veya daha fazla yolla
               kaydedebilirsiniz: iPhone ve iPad’de {joinList(savingWays("ios", "tr", USERNAME_WITH), "tr")}; Android’de
               1.0.2 sürümünden itibaren {joinList(savingWays("android", "tr", USERNAME_WITH), "tr")}. Oyunda hiçbir şey
               bunu gerektirmez. {joinList(providerWays("tr"), "tr", "and")} için, yeni bir cihazda hesabınıza geri
@@ -1089,8 +1095,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>hesabınızı kaydetmek: hangi yolu seçtiğiniz ve işe yarayıp yaramadığı (hesabın kendisi asla).</li>
             </ul>
             <p>
-              iPhone ve iPad’de <strong lang="en">Remind me</strong> (bana hatırlat) iOS’tan izin ister ve cihazınızda
-              tek bir hatırlatıcı planlar; bu hatırlatıcıyı iletmek için hiçbir şey gönderilmez.
+              1.0.4 sürümünden itibaren iOS, ikinci yarış tamamlandığında veya Ayarlar’da bildirim izni isteyebilir.
+              <strong> Bana hatırlat</strong> cihazınızda tek bir hatırlatıcı planlar. İletmek için veri gönderilmez.
             </p>
             <p>
               Google Analytics bu olaylarla birlikte oyununuzla ilgili birkaç bilgiyi de tutar; örneğin yolda ne kadar
@@ -1204,17 +1210,17 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 ölçülmesini ve Meta’yı belirler. Bunların hiçbiri siz cevap vermeden başlamaz.
               </li>
               <li>
-                <strong>Oyunun size kendisinin sorduğu yerler:</strong> cihazınızın bölge ayarı ya da App Store veya
-                Google Play ülkeniz Türkiye veya Çin ise, Google’ın formu çıkmadığında Avrupa Ekonomik Alanı, Birleşik
-                Krallık veya İsviçre ise ya da oyun ikisini de anlayamazsa. Android’de 1.0.2 sürümünden itibaren oyun,
-                Google Play ülkeniz yerine telefonunuzdaki SIM kartın ülkesini, SIM yoksa mobil ağın ülkesini kullanır. Bu
-                ülkeyi yalnızca bu karar için cihazınızda okur ve hiçbir yere göndermez. Android’de oyun, bölge ayarınızı
-                veya bu ülkeyi anlayamazsa da sorar; örneğin yalnızca Wi-Fi kullanan bir tablette. Daha önce yaptığınız bir
-                seçim korunur. iPhone ve iPad’de oyun iki soru sorar:{" "}
-                <strong lang="en">Share play data?</strong> (oyun verilerini paylaş) ve{" "}
-                <strong lang="en">Allow ads and measurement?</strong> (reklamlara ve ölçüme izin ver); Android’de ise
-                ikisi de işaretsiz iki kutulu tek bir <strong lang="en">Privacy choices</strong> penceresi açılır. Siz
-                evet demeden hiçbiri başlamaz.
+                <strong>Android’de</strong> oyun Türkiye ve Çin’de, ayrıca Google formunun çıkmadığı yukarıdaki
+                bölgelerde izin ister. 1.0.2 sürümünden itibaren cihazın bölgesini ve Google Play ülkesi yerine SIM kartın
+                ülkesini (SIM yoksa mobil ağın ülkesini) kontrol eder. Bu bilgi cihazdan çıkmaz. Bunlardan biri
+                bilinmiyorsa, örneğin yalnızca Wi-Fi kullanan bir tablette, oyun yine sorar. Gizlilik tercihlerindeki
+                iki kutu başlangıçta boş gelir. Siz onay vermeden ilgili işlemler başlamaz. Oyun seçimlerinizi hatırlar.
+              </li>
+              <li>
+                <strong>iPhone ve iPad’de</strong> 1.0.4 sürümü açılışta oyuna ait iki ayrı izin penceresi göstermez.
+                Google formunun gerekmediği yerlerde bölgesel kısıtlamalar ve önceki tercihleriniz saklı kalmak üzere
+                oyun verilerinin paylaşımı başlangıçta açıktır. Bunu Ayarlar’dan değiştirebilirsiniz. Apple’ın takip
+                izni ayrıdır.
               </li>
               <li>
                 <strong>Brezilya</strong> için 1.0.4 sürümünde cihaz veya Apple mağaza bölgesi Brezilya ise
@@ -1224,16 +1230,16 @@ const COPY: Record<LegalLang, LegalCopy> = {
               </li>
               <li>
                 <strong>Diğer bölgelerde</strong> oyun verileri başlangıçta açıktır. İzin verilen yerlerde reklam
-                kişiselleştirmesi ve kampanya ölçümü de başlangıçta açıktır. iPhone ve iPad’de bunlar için ayrıca
-                Apple’ın izleme izni gerekir. Yaş kısıtlamaları reklam tercihlerinden önce gelir. Oyuna 18 yaşından
+                kişiselleştirmesi ve kampanya ölçümü de başlangıçta açıktır. iPhone ve iPad’de reklam kişiselleştirmesi için Apple’ın takip izni gerekir.
+                Reklam kimliği olmadan yapılan sınırlı kampanya ölçümünü yukarıda açıkladık. Yaş kısıtlamaları reklam tercihlerinden önce gelir. Oyuna 18 yaşından
                 küçük olduğunuz bildirilirse veya zorunlu yaş kontrolü başarısız olursa reklam kişiselleştirmesi
                 ve Meta ölçümü kapatılır.
               </li>
             </ul>
             <p>
-              Seçimlerinizi istediğiniz zaman <strong lang="en">{CHOICES_PATH}</strong> yolundan değiştirebilirsiniz;
+              Seçimlerinizi istediğiniz zaman <strong>Ayarlar › Hizmetler › Gizlilik tercihleri</strong> yolundan değiştirebilirsiniz;
               bu yol Google’ın formunu ya da oyunun kendi seçimlerini açar. iPhone ve iPad’de{" "}
-              <strong lang="en">{TRACKING_PATH}</strong> yolu, iOS Ayarlar’ında oyunun izleme anahtarını açar. Oyun
+              <strong>Ayarlar › Hizmetler › Takip ayarları</strong> yolu, iOS Ayarlar’ında oyunun izleme anahtarını açar. Oyun
               verilerini kapattığınızda toplama hemen durur ve cihazınızdaki analitik veriler yeni bir uygulama örneği
               kimliğiyle sıfırlanır.
             </p>
@@ -1276,7 +1282,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
             verilerine izin verdiğiniz yerlerde satın alma (hangi ürün, fiyatı ve para birimi) Google Analytics for
             Firebase’e de kaydedilir ve oyun verileriyle aynı kurallar altında kendi kampanyalarımızı ölçmek için
             kullanılabilir. <strong lang="en">Restore purchases</strong> (satın almaları geri yükle){" "}
-            <strong lang="en">{RESTORE_PATH}</strong> yolunda ve mağazada (<span lang="en">Shop</span>) bulunur.
+            <strong>Ayarlar › Hizmetler</strong> yolunda ve mağazada (<span lang="en">Shop</span>) bulunur.
           </p>
         ),
       },
@@ -1337,7 +1343,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
                 yedeği dahil çevrim içi veriler, oyuncu hesabınız var olduğu sürece saklanır.
               </li>
               <li>
-                <span lang="en">League</span>’deki kaydınız, <strong lang="en">{RANKINGS_PATH}</strong> seçeneğini
+                <span lang="en">League</span>’deki kaydınız, <strong>Ayarlar › Hizmetler › Sıralamalarda beni göster</strong> seçeneğini
                 kapatana veya hesabınızı silene kadar saklanır.
               </li>
               <li>
@@ -1353,7 +1359,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               <li>Cihazınızda saklanan ilerleme orada kalır.</li>
             </ul>
             <p>
-              Hesabınızı silmek için oyunda <strong lang="en">{DELETE_PATH}</strong> yolunu açın ya da bize e-posta
+              Hesabınızı silmek için oyunda <strong>Ayarlar › Hizmetler › Hesabı sil</strong> yolunu açın ya da bize e-posta
               gönderin. Bu; oyuncu hesabınızı, adınızla birlikte herkese açık profilinizi, ad hizmetinin sizin için
               tuttuğu kaydı, profilinizle tutulan yarış sonuçlarını, <span lang="en">League</span>’deki kaydınızı,
               istekleri ve engellemeleriyle birlikte arkadaş
@@ -1367,13 +1373,13 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               Hesabınızı silmek ayrıca cihazınızda oyun verilerini kapatır ve kimliğini sıfırlar; oyun verileri bundan
               sonra, nerede olursanız olun, siz yeniden açana kadar o cihazda kapalı kalır:{" "}
-              <strong lang="en">{CHOICES_PATH}</strong> yolundan ya da Google’ın izin formunun kullanıldığı yerlerde
+              <strong>Ayarlar › Hizmetler › Gizlilik tercihleri</strong> yolundan ya da Google’ın izin formunun kullanıldığı yerlerde
               oradaki oyun verileri cevabınızı hayırdan evete çevirerek. Formu açıp önceki cevabınızı olduğu gibi
               bırakmak oyun verilerini kapalı tutar. Reklam ve Meta seçimleriniz olduğu gibi kalır.
             </p>
             <p>
               <strong>Google’ın daha önce aldığı oyun verileri</strong> adınıza veya oyuncu hesabınıza bağlı değildir:
-              onları ancak uygulama örneği kimliğiyle bulabiliriz. <strong lang="en">{ASK_PATH}</strong> yolunu açın:
+              onları ancak uygulama örneği kimliğiyle bulabiliriz. <strong>Ayarlar › Hizmetler › Oyun verilerimin silinmesini iste</strong> yolunu açın:
               oyun ilgili kimliklerle bir e-posta hazırlar. Gönderdiğinizde Google’dan silme işlemini ister ve size
               haber veririz. Google silme işlemini yaklaşık iki ay içinde tamamlar. Bu, oyun verilerini
               kapattıktan veya hesabınızı sildikten sonra da 90 güne kadar çalışır.
@@ -1467,11 +1473,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
 };
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
-  const lang = await readLang(searchParams);
+  const lang = await readPolicyLang(searchParams);
   return legalDocMetadata(PAGE_PATH, COPY[lang], lang);
 }
 
 export default async function SledlingsPrivacyPage({ searchParams }: { searchParams: SearchParams }) {
-  const lang = await readLang(searchParams);
+  const lang = await readPolicyLang(searchParams);
   return <LegalDoc path={PAGE_PATH} copy={COPY[lang]} lang={lang} />;
 }

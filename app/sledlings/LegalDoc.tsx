@@ -8,8 +8,30 @@ import styles from "./sledlings.module.css";
 /*
  * The layout of the Sledlings legal pages (privacy policy, terms of service, account deletion): title, language
  * switch, effective date, a short summary, the list of sections and the sections themselves. English is the
- * default and `?lang=tr` serves Turkish, both rendered on the server, like the site's other policies.
+ * default and `?lang=tr` serves Turkish, with extra locales on the privacy page only.
  */
+
+const LANGUAGES = {
+  en: ["English", "en", "Language"],
+  tr: ["Türkçe", "tr", "Dil"],
+  de: ["Deutsch", "de-DE", "Sprache"],
+  es: ["Español", "es-MX", "Idioma"],
+  pt: ["Português", "pt-BR", "Idioma"],
+} as const;
+
+export type PolicyLang = keyof typeof LANGUAGES;
+function supported(path: string): PolicyLang[] {
+  return path === "/sledlings/privacy" ? ["en", "tr", "de", "es", "pt"] : ["en", "tr"];
+}
+function address(path: string, lang: PolicyLang) {
+  return lang === "en" ? path : `${path}?lang=${lang}`;
+}
+
+export async function readPolicyLang(searchParams: SearchParams): Promise<PolicyLang> {
+  const value = (await searchParams).lang;
+  const code = (Array.isArray(value) ? value[0] : value)?.toLowerCase().split("-")[0];
+  return supported("/sledlings/privacy").find((key) => key === code) ?? "en";
+}
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
 
@@ -33,38 +55,41 @@ export async function readLang(searchParams: SearchParams): Promise<LegalLang> {
   return (Array.isArray(value) ? value[0] : value) === "tr" ? "tr" : "en";
 }
 
-export function legalDocMetadata(path: string, copy: LegalCopy, lang: LegalLang): Metadata {
+export function legalDocMetadata(path: string, copy: LegalCopy, lang: PolicyLang): Metadata {
   const url = `https://www.simpleideas.net${path}`;
-  const urls: Record<LegalLang, string> = { en: url, tr: `${url}?lang=tr` };
+  const languages = Object.fromEntries(supported(path).map((key) => [LANGUAGES[key][1], address(url, key)]));
   return {
     title: copy.metaTitle,
     description: copy.metaDescription,
     alternates: {
-      canonical: urls[lang],
-      languages: { en: urls.en, tr: urls.tr, "x-default": urls.en },
+      canonical: address(url, lang),
+      languages: { ...languages, "x-default": url },
     },
     ...shareMetadata({
       card: "sledlings",
       title: copy.metaTitle,
       description: copy.metaDescription,
-      url: urls[lang],
+      url: address(url, lang),
       lang,
     }),
   };
 }
 
-export function LegalDoc({ path, copy, lang }: { path: string; copy: LegalCopy; lang: LegalLang }) {
+export function LegalDoc({ path, copy, lang }: { path: string; copy: LegalCopy; lang: PolicyLang }) {
   return (
     <SledlingsShell lang={lang}>
       <article>
         <h1>{copy.title}</h1>
-        <nav className={styles.languages} aria-label="Language / Dil">
-          <a href={path} hrefLang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>
-            English
-          </a>
-          <a href={`${path}?lang=tr`} hrefLang="tr" lang="tr" aria-current={lang === "tr" ? "page" : undefined}>
-            Türkçe
-          </a>
+        <nav className={styles.languages} aria-label={LANGUAGES[lang][2]}>
+          {supported(path).map((key) => {
+            const [label, locale] = LANGUAGES[key];
+            return (
+              <a key={key} href={address(path, key)} hrefLang={locale} lang={locale}
+                aria-current={lang === key ? "page" : undefined}>
+                {label}
+              </a>
+            );
+          })}
         </nav>
         <p className={styles.meta}>{copy.meta}</p>
 

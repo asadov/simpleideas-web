@@ -27,7 +27,7 @@ export function shareMetadata({
   title: string;
   description: string;
   url: string;
-  lang?: "en" | "tr";
+  lang?: "en" | "tr" | "de" | "es" | "pt";
 }): Pick<Metadata, "openGraph" | "twitter"> {
   const image = `${SITE}${CARDS[card].path}`;
   return {
@@ -35,7 +35,7 @@ export function shareMetadata({
       type: "website",
       url,
       siteName: "Simple Ideas",
-      locale: lang === "tr" ? "tr_TR" : "en_US",
+      locale: ({ en: "en_US", tr: "tr_TR", de: "de_DE", es: "es_MX", pt: "pt_BR" })[lang],
       title,
       description,
       images: [{ url: image, width: 1200, height: 630, alt: CARDS[card].alt }],

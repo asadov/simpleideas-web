@@ -29,7 +29,7 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
 
 const PAGE_PATH = "/sledlings/terms";
 /* Publish on the day 1.0.2 is submitted: set this, the shown dates, "Who we are" and the "Changes" entry to that day. */
-const TERMS_EFFECTIVE = "2026-12-17";
+const TERMS_EFFECTIVE = "2026-12-20";
 
 const LINKS = {
   appleEula: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
@@ -50,7 +50,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Terms of Service",
     meta: (
       <>
-        Sledlings: Kart Rush · Effective date: <time dateTime={TERMS_EFFECTIVE}>17 December 2026</time>
+        Sledlings: Kart Rush · Effective date: <time dateTime={TERMS_EFFECTIVE}>20 December 2026</time>
       </>
     ),
     intro: (
@@ -61,7 +61,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     ),
     summaryLabel: "In short",
     summary: [
-      "The game is for players aged 13 and over, for personal, non-commercial use. The App Store or Google Play terms also apply.",
+      "The game is for a general audience and is rated 9+ on the App Store. Players under 13 need a parent’s or guardian’s permission to play. It is for personal, non-commercial use, and the App Store or Google Play terms also apply.",
       "It is free to play. Earn coins in races, through quests or by watching optional videos. Coins and gems have no value outside the game.",
       "Online play is optional. In Online Race you meet players you do not know: you can block, mute or report any of them. Race fair: no cheats, no programs that play for you and no modified versions of the game.",
       "The shop sells gem packs and a Coin Doubler. Payments and refunds go through Apple or Google.",
@@ -80,7 +80,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               Simple Ideas (“we”, “us”). Contact: {mail}.
             </p>
             <p>
-              These terms apply when you download, install or play the game. They take effect on 17 December 2026. If
+              These terms apply when you download, install or play the game. They take effect on 20 December 2026. If
               you do not agree with them, please do not use the game.
             </p>
           </>
@@ -93,10 +93,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
           <>
             <p>
               <span lang="pt-BR">Consulte a classificação indicativa na loja brasileira. O jogo é destinado
-              a pessoas a partir de 13 anos.</span>
+              ao público em geral. Menores de 13 anos precisam da permissão dos pais ou responsáveis para jogar.</span>
             </p>
             <p>
-              The game is meant for players aged 13 and over. Check your store listing for the age rating in Brazil. We give you a personal, non-commercial and
+              The game is for a general audience and is rated 9+ on the App Store. Players under 13 need the permission of a parent or guardian to play. Check your store listing for the age rating in Brazil. We give you a personal, non-commercial and
               non-transferable licence to install and play it on devices you own or control. The game, including its
               code, characters, art, music and text, belongs to Simple Ideas or its licensors. The licence lets you play
               it; it does not give you ownership of it.
@@ -345,7 +345,11 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime={TERMS_EFFECTIVE}>17 December 2026</time> — We added that League points can be corrected
+                <time dateTime={TERMS_EFFECTIVE}>20 December 2026</time> — The game is for a general audience and is
+                rated 9+ on the App Store; players under 13 need a parent’s or guardian’s permission to play.
+              </li>
+              <li>
+                <time dateTime="2026-12-17">17 December 2026</time> — We added that League points can be corrected
                 and entries removed under fair play, in version 1.0.4.
               </li>
               <li>
@@ -380,7 +384,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Yürürlük tarihi:{" "}
-        <time dateTime={TERMS_EFFECTIVE}>17 Aralık 2026</time>
+        <time dateTime={TERMS_EFFECTIVE}>20 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -391,7 +395,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     ),
     summaryLabel: "Kısaca",
     summary: [
-      "Oyun 13 yaş ve üzeri oyuncular içindir; kişisel ve ticari olmayan kullanım içindir. App Store veya Google Play şartları da geçerlidir.",
+      "Oyun genel kitleye yöneliktir ve App Store’da 9+ olarak derecelendirilmiştir. 13 yaşından küçük oyuncular ancak anne babalarının veya velilerinin izniyle oynayabilir. Oyun kişisel ve ticari olmayan kullanım içindir; App Store veya Google Play şartları da geçerlidir.",
       "Ücretsiz oynanır. Yarışlardan, görevlerden ve isteğe bağlı videolardan jeton kazanabilirsiniz. Jetonların ve mücevherlerin oyun dışında değeri yoktur.",
       "Çevrim içi oyun isteğe bağlıdır. Online Race’te tanımadığınız oyuncularla karşılaşırsınız: herhangi birini engelleyebilir, sessize alabilir veya bildirebilirsiniz. Adil yarışın: hile, sizin yerinize oynayan programlar veya oyunun değiştirilmiş sürümleri yok.",
       "Mağaza mücevher (gem) paketleri ve bir Coin Doubler satar. Ödeme ve iadeler Apple veya Google üzerinden yürür.",
@@ -410,7 +414,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
               geliştirici olan Salih Salihoğlu yayımlar (“biz”). İletişim: {mail}.
             </p>
             <p>
-              Bu şartlar oyunu indirdiğinizde, kurduğunuzda veya oynadığınızda geçerlidir ve 17 Aralık 2026’da yürürlüğe
+              Bu şartlar oyunu indirdiğinizde, kurduğunuzda veya oynadığınızda geçerlidir ve 20 Aralık 2026’da yürürlüğe
               girer. Kabul etmiyorsanız lütfen oyunu kullanmayın.
             </p>
           </>
@@ -423,10 +427,10 @@ const COPY: Record<LegalLang, LegalCopy> = {
           <>
             <p>
               <span lang="pt-BR">Consulte a classificação indicativa na loja brasileira. O jogo é destinado
-              a pessoas a partir de 13 anos.</span>
+              ao público em geral. Menores de 13 anos precisam da permissão dos pais ou responsáveis para jogar.</span>
             </p>
             <p>
-              Oyun 13 yaş ve üzeri oyuncular içindir. Brezilya’daki yaş sınıflandırması için mağaza sayfasına bakın. Size, sahip olduğunuz veya kontrol ettiğiniz cihazlarda oyunu
+              Oyun genel kitleye yöneliktir ve App Store’da 9+ olarak derecelendirilmiştir. 13 yaşından küçük oyuncular ancak anne babalarının veya velilerinin izniyle oynayabilir. Brezilya’daki yaş sınıflandırması için mağaza sayfasına bakın. Size, sahip olduğunuz veya kontrol ettiğiniz cihazlarda oyunu
               kurup oynamanız için kişisel, ticari olmayan ve devredilemez bir lisans veriyoruz. Kodu, karakterleri,
               görselleri, müziği ve metinleriyle oyun Simple Ideas’a veya lisans verenlerine aittir. Lisans oyunu
               oynamanızı sağlar; size oyunun mülkiyetini vermez.
@@ -686,7 +690,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime={TERMS_EFFECTIVE}>17 Aralık 2026</time> — 1.0.4 sürümünde, adil oyun kurallarına aykırı{" "}
+                <time dateTime={TERMS_EFFECTIVE}>20 Aralık 2026</time> — Oyunun genel kitleye yönelik olduğunu, App
+                Store’da 9+ olarak derecelendirildiğini ve 13 yaşından küçük oyuncuların anne babalarının veya
+                velilerinin izniyle oynayabileceğini belirttik.
+              </li>
+              <li>
+                <time dateTime="2026-12-17">17 Aralık 2026</time> — 1.0.4 sürümünde, adil oyun kurallarına aykırı{" "}
                 <span lang="en">League</span> puanlarının düzeltilebileceğini ve kayıtların kaldırılabileceğini ekledik.
               </li>
               <li>

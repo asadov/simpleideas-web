@@ -45,9 +45,11 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
  *   on Android the AD_ID permission is present and Firebase's ad ID collection is on, gated by ad_storage.
  *   Retention 14 months, Google signals and remarketing off (the owner's property settings, reported 26 Nov).
  * - AdMob: optional results and coin-shortage videos, rated G, npa=1 unless personalisation allowed.
- *   ATT prompt with no screen of ours, first video only, only where personalised ads are allowed.
+ *   ATT prompt with no screen of ours; from 1.0.4 (103) at first launch, after Google's form where it is required
+ *   and only on a grant there, never in Brazil (RewardedAds.IosPrivacy).
  * - Meta (store builds): install on both platforms, iOS also activate/deactivate (sessions); ad ID only where
- *   allowed (iOS: ATT authorised); LDU where nobody is asked; on iOS "Ask App Not to Track" stops Meta entirely.
+ *   allowed (iOS: ATT authorised); LDU where nobody is asked; from 1.0.4 (103) on iOS "Ask App Not to Track" keeps
+ *   install and sessions under LDU without the ad ID (SledMetaAttribution.mm).
  * - Delete account (from 1.0.1, game commit 226a9d81 on online/rooms, report docs/store/report-1.0.1.md): a successful
  *   deletion stores a device-local stop for play data, in every region, until an explicit local opt-in or a no-to-yes
  *   change of the play-data answer in Google's form (PlayDataConsent.StopAfterAccountDeletion,
@@ -72,6 +74,9 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
  * - 1.0.4 (17 December 2026, the advisor's text): the League rankings (Race tools/cloud/RaceLeague), gifts (Race
  *   tools/cloud/RaceGifts, records kept after account deletion), friends' status with rider and open room code, and
  *   the daily quest events and reminder. Labels "Show me in rankings" and "Remind me" as in the game's code.
+ * - 20 December 2026 (1.0.4 build 103, rated 9+ on the App Store): a general audience, under 13 with a parent's or
+ *   guardian's permission. An under-18 answer or a failed required age check (PlayDataConsent.RestrictAds) gives
+ *   non-personalised ads, no ad ID and no Meta; Apple's prompt can still appear, its answer is not used.
  * Unity's role, from the owner's Unity Developer Data settings (25 November 2026): see "Unity's own use of the data".
  * If the game changes what it sends, update both languages, the account deletion page, the KVKK entry and
  * POLICY_EFFECTIVE.
@@ -79,7 +84,7 @@ import { LegalDoc, legalDocMetadata, readLang, type LegalCopy, type SearchParams
 
 const PAGE_PATH = "/sledlings/privacy";
 /* Check the effective date against publication. Keep earlier revisions dated separately. */
-const POLICY_EFFECTIVE = "2026-12-17";
+const POLICY_EFFECTIVE = "2026-12-20";
 
 const LINKS = {
   unity: "https://unity.com/legal/game-player-and-app-user-privacy-policy",
@@ -107,7 +112,8 @@ const brazilNotice = (
       <strong>Resumo de privacidade para o Brasil</strong>
     </p>
     <p>
-      Sledlings é um jogo de corrida para pessoas a partir de 13 anos. Para jogar sozinho, você não precisa
+      Sledlings é um jogo de corrida para o público em geral. Menores de 13 anos precisam da permissão dos pais
+      ou responsáveis para jogar. Para jogar sozinho, você não precisa
       criar uma conta. O progresso e as preferências ficam no aparelho.
     </p>
     <ul>
@@ -136,7 +142,8 @@ const brazilNotice = (
       resolver falhas e cumprir obrigações legais. No iOS 26.4 ou posterior, o jogo só solicita a faixa
       etária quando a Apple indica que isso é obrigatório. No Android, o Google Play pode informar a faixa etária. Usamos a informação
       apenas no aparelho para limitar anúncios para menores de 18 anos. Quando pedimos consentimento, você pode retirá-lo.
-      Se uma criança menor de 13 anos tiver uma conta ou dados de jogo, entre em contato conosco.
+      Se você é pai, mãe ou responsável e acredita que seu filho ou sua filha menor de 13 anos nos forneceu
+      dados pessoais, escreva para {mail} e nós os excluiremos.
     </p>
     <p>
       <strong>Transferência internacional</strong>
@@ -173,7 +180,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     title: "Privacy Policy",
     meta: (
       <>
-        Sledlings: Kart Rush · Effective date: <time dateTime={POLICY_EFFECTIVE}>17 December 2026</time>
+        Sledlings: Kart Rush · Effective date: <time dateTime={POLICY_EFFECTIVE}>20 December 2026</time>
       </>
     ),
     intro: (
@@ -204,11 +211,20 @@ const COPY: Record<LegalLang, LegalCopy> = {
         id: "players",
         title: "Who the game is for",
         body: (
-          <p>
-            Sledlings is meant for players aged 13 and over. It is not directed at children, and the ads in it are
-            limited to those suitable for general audiences. If you think we hold an account or play data for a child
-            under 13, write to {mail} so we can locate and delete the data.
-          </p>
+          <>
+            <p>
+              Sledlings is made for a general audience and is rated 9+ on the App Store. Players under 13 need the
+              permission of a parent or guardian to play. The ads in the game are limited to those suitable for general
+              audiences.
+            </p>
+            <p>
+              Where the law requires it, Apple can tell the game that a player is under 18 (Declared Age Range, on
+              iOS 26.4 or later). The game then does not track: ads are not personalised, the advertising identifier is
+              not used even if you tap Allow in Apple’s tracking prompt, and Meta measurement stays off. If you are a
+              parent or guardian and believe your child under 13 has given us personal data, write to {mail} and we
+              will delete it.
+            </p>
+          </>
         ),
       },
       {
@@ -489,8 +505,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               <strong>Apple’s tracking prompt.</strong> On iPhone and iPad, the advertising identifier (IDFA) is used
               only if you tap Allow in Apple’s own prompt. The game shows no screen of its own before it. The prompt
-              appears the first time you choose to watch a video, and only where personalised ads are allowed. The
-              video and its reward are the same whatever you answer.
+              appears when you first open the game. Where Google’s consent form is required, it comes after that form,
+              and only if you allow personalised ads there. It does not appear in Brazil, where the game does not
+              track. The video and its reward are the same whatever you answer.
             </p>
           </>
         ),
@@ -514,7 +531,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               measurement. In Brazil the game disables Meta measurement in version 1.0.4. In other default-on
               regions we request Limited Data Use. Meta applies this setting where supported. On
               iPhone and iPad, if you answer Ask App Not to Track in Apple’s prompt, or later turn tracking off, Meta
-              stops recording.
+              still receives the install and app-session records, with Limited Data Use and without the advertising
+              identifier, to measure our campaigns in aggregate.
             </p>
             <p>
               When you withdraw your choice, the game stops new Meta recording and requests no further sends. A send
@@ -767,7 +785,12 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime={POLICY_EFFECTIVE}>17 December 2026</time> — We described the League rankings, gifts,
+                <time dateTime={POLICY_EFFECTIVE}>20 December 2026</time> — Sledlings is for a general audience and is
+                rated 9+ on the App Store. We described what the game does when Apple tells it a player is under 18,
+                when Apple’s tracking prompt appears in version 1.0.4, and what Meta receives after Ask App Not to Track.
+              </li>
+              <li>
+                <time dateTime="2026-12-17">17 December 2026</time> — We described the League rankings, gifts,
                 what your friends see, daily quests and the quest reminder in version 1.0.4.
               </li>
               <li>
@@ -792,7 +815,7 @@ const COPY: Record<LegalLang, LegalCopy> = {
     meta: (
       <>
         <span lang="en">Sledlings: Kart Rush</span> · Yürürlük tarihi:{" "}
-        <time dateTime={POLICY_EFFECTIVE}>17 Aralık 2026</time>
+        <time dateTime={POLICY_EFFECTIVE}>20 Aralık 2026</time>
       </>
     ),
     intro: (
@@ -825,11 +848,21 @@ const COPY: Record<LegalLang, LegalCopy> = {
         id: "players",
         title: "Oyun kimler için",
         body: (
-          <p>
-            Sledlings 13 yaş ve üzeri oyuncular içindir; çocuklara yönelik değildir ve içindeki reklamlar genel
-            izleyiciye uygun olanlarla sınırlıdır. 13 yaşından küçük bir çocuğa ait hesap veya oyun verisi
-            tuttuğumuzu düşünüyorsanız {mail} adresine yazın. İlgili kayıtları bulup silelim.
-          </p>
+          <>
+            <p>
+              Sledlings genel kitleye yönelik bir oyundur ve App Store’da 9+ olarak derecelendirilmiştir. 13 yaşından
+              küçük oyuncular ancak anne babalarının veya velilerinin izniyle oynayabilir. Oyundaki reklamlar genel
+              izleyiciye uygun olanlarla sınırlıdır.
+            </p>
+            <p>
+              Yasanın gerektirdiği yerlerde Apple, bir oyuncunun 18 yaşından küçük olduğunu oyuna bildirebilir (iOS 26.4
+              ve üzerinde <span lang="en">Declared Age Range</span>). Bu durumda oyun izleme yapmaz: reklamlar
+              kişiselleştirilmez, Apple’ın izleme sorusunda <span lang="en">Allow</span> (İzin Ver) seçeneğine
+              dokunsanız bile reklam tanımlayıcısı kullanılmaz ve Meta ölçümü kapalı kalır. Anne, baba veya veli olarak
+              13 yaşından küçük çocuğunuzun bize kişisel veri verdiğini düşünüyorsanız {mail} adresine yazın; bu
+              verileri sileriz.
+            </p>
+          </>
         ),
       },
       {
@@ -1120,9 +1153,9 @@ const COPY: Record<LegalLang, LegalCopy> = {
             <p>
               <strong>Apple’ın izleme sorusu.</strong> iPhone ve iPad’de reklam tanımlayıcısı (IDFA) yalnızca Apple’ın
               kendi sorusunda <span lang="en">Allow</span> (İzin Ver) seçeneğine dokunursanız kullanılır. Oyun bundan
-              önce kendine ait bir ekran göstermez. Soru, bir videoyu izlemeyi ilk seçtiğinizde ve yalnızca
-              kişiselleştirilmiş reklamlara izin verilen yerlerde çıkar. Video ve ödülü, cevabınız ne olursa olsun
-              aynıdır.
+              önce kendine ait bir ekran göstermez. Soru, oyunu ilk açtığınızda çıkar. Google’ın izin formunun gerektiği
+              yerlerde bu formdan sonra ve yalnızca orada kişiselleştirilmiş reklamlara izin verirseniz çıkar. Oyunun
+              izleme yapmadığı Brezilya’da çıkmaz. Video ve ödülü, cevabınız ne olursa olsun aynıdır.
             </p>
           </>
         ),
@@ -1146,7 +1179,8 @@ const COPY: Record<LegalLang, LegalCopy> = {
               verirseniz çalışır. 1.0.4 sürümünde Brezilya için Meta ölçümü kapalıdır. Ölçümün varsayılan olarak
               açık olduğu diğer bölgelerde Sınırlı Veri Kullanımı talep ederiz. Meta bu ayarı desteklediği yerlerde uygular. iPhone ve iPad’de Apple’ın sorusunda{" "}
               <span lang="en">Ask App Not to Track</span> (Uygulamadan İzlememesini İste) derseniz ya da izlemeyi
-              sonradan kapatırsanız Meta kayıt yapmayı bırakır.
+              sonradan kapatırsanız Meta, kampanyalarımızı toplu olarak ölçmek için kurulum ve uygulama oturumu
+              kayıtlarını yine alır; bu kayıtlar Sınırlı Veri Kullanımı ile ve reklam tanımlayıcısı olmadan gönderilir.
             </p>
             <p>
               Seçiminizi geri aldığınızda oyun yeni Meta kayıtlarını durdurur ve başka gönderim istemez. Meta’nın
@@ -1406,7 +1440,13 @@ const COPY: Record<LegalLang, LegalCopy> = {
             </p>
             <ul>
               <li>
-                <time dateTime={POLICY_EFFECTIVE}>17 Aralık 2026</time> — 1.0.4 sürümündeki League sıralamalarını,
+                <time dateTime={POLICY_EFFECTIVE}>20 Aralık 2026</time> — Sledlings genel kitleye yöneliktir ve App
+                Store’da 9+ olarak derecelendirilmiştir. Apple bir oyuncunun 18 yaşından küçük olduğunu bildirdiğinde
+                oyunun ne yaptığını, 1.0.4 sürümünde Apple’ın izleme sorusunun ne zaman çıktığını ve{" "}
+                <span lang="en">Ask App Not to Track</span> cevabından sonra Meta’nın ne aldığını açıkladık.
+              </li>
+              <li>
+                <time dateTime="2026-12-17">17 Aralık 2026</time> — 1.0.4 sürümündeki League sıralamalarını,
                 hediyeleri, arkadaşlarınızın gördüklerini, günlük görevleri ve görev hatırlatıcısını açıkladık.
               </li>
               <li>
